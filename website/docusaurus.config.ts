@@ -4,7 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 import relativeDocLinks from './src/remark/relativeDocLinks';
 
 const config: Config = {
-  title: 'Simmuse Agent',
+  title: 'Saju Rai',
   tagline: 'The self-improving AI agent',
   favicon: 'img/favicon.ico',
 
@@ -124,9 +124,9 @@ const config: Config = {
       },
     },
     navbar: {
-      title: 'Simmuse Agent',
+      title: 'Saju Rai',
       logo: {
-        alt: 'Simmuse Agent',
+        alt: 'Saju Rai',
         src: 'img/logo.png',
         srcDark: 'img/logo-dark.png',
       },
@@ -191,7 +191,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Simmuse Agent, based on <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> by Nous Research · MIT License · ${new Date().getFullYear()}`,
+      copyright: `Saju Rai, based on <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> by Nous Research · MIT License · ${new Date().getFullYear()}`,
     },
     prism: {
       theme: prismThemes.github,

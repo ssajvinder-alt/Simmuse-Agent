@@ -109,7 +109,7 @@ const RECENT_LIMIT = 3
 
 export type SetupStatus = { tone: 'ok' | 'pending' | 'problem'; text: string }
 
-/** One plain-language line about whether Simmuse is ready to work. */
+/** One plain-language line about whether Saju Rai is ready to work. */
 export function setupStatus(connection: string, model: string): SetupStatus {
   if (connection === 'open') {
     return model.trim()
@@ -118,7 +118,7 @@ export function setupStatus(connection: string, model: string): SetupStatus {
   }
 
   if (connection === 'closed' || connection === 'error') {
-    return { tone: 'problem', text: 'Not connected · Simmuse is not running yet' }
+    return { tone: 'problem', text: 'Not connected · Saju Rai is not running yet' }
   }
 
   return { tone: 'pending', text: 'Starting up…' }
@@ -284,7 +284,7 @@ function HomeView({ navigate }: { navigate?: OpenSessionNavigate }) {
           AI workspace
         </p>
 
-        <Wordmark className="relative mb-5 dark:text-midground" text="SIMMUSE" />
+        <Wordmark className="relative mb-5 dark:text-midground" text="SAJU RAI" />
 
         <h2 className="relative m-0 text-xl font-medium tracking-tight text-foreground">What would you like to work on?</h2>
         <p className="mt-1 mb-2 text-muted-foreground">Pick a starting point, or just type below.</p>

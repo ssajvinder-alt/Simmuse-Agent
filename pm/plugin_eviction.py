@@ -403,14 +403,14 @@ def _outcome_notices(entries: list[Entry], recorded: dict[Entry, dict], reasons:
         key = plugin_dir.resolve()
         if key in reasons:
             notices.append(f"Disabled plugin '{name}' in {plugins_dir.parent}: {reasons[key]}; {_RETRY} and turns it "
-                           f"back on once it fits, or run `hermes plugins enable {name}` sooner")
+                           f"back on once it fits, or run `sajurai plugins enable {name}` sooner")
         elif key in waiting:
             notices.append(f"Left plugin '{name}' in {plugins_dir.parent} out of this update: {waiting[key]}; "
-                           "it stays enabled and rejoins once Simmuse reports a version it accepts")
+                           "it stays enabled and rejoins once Saju Rai reports a version it accepts")
     for entry, record in recorded.items():
         plugins_dir, name, plugin_dir = entry
         if entry in joined:
-            notices.append(f"Turned plugin '{name}' in {plugins_dir.parent} back on: it fits this Simmuse again")
+            notices.append(f"Turned plugin '{name}' in {plugins_dir.parent} back on: it fits this Saju Rai again")
             continue
         why = reasons.get(plugin_dir.resolve()) or waiting.get(plugin_dir.resolve()) or record.get("reason") or "unknown"
         notices.append(f"Plugin '{name}' in {plugins_dir.parent} is still disabled: {why}; {_RETRY}")

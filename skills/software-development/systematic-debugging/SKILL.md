@@ -359,11 +359,11 @@ If you catch yourself thinking:
 | **3. Hypothesis** | Form theory, test minimally, one variable at a time | Confirmed or new hypothesis |
 | **4. Implementation** | Create regression test, fix root cause, verify | Bug resolved, all tests pass |
 
-## Simmuse Agent Integration
+## Saju Rai Integration
 
 ### Investigation Tools
 
-Use these Simmuse tools during Phase 1:
+Use these Saju Rai tools during Phase 1:
 
 - **`search_files`** — Find error strings, trace function calls, locate patterns
 - **`read_file`** — Read source code with line numbers for precise analysis

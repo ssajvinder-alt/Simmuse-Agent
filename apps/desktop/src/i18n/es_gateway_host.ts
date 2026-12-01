@@ -4,13 +4,13 @@ import type { GatewayHostTranslations } from './types_gateway_host'
 export const esGatewayHost: GatewayHostTranslations = {
   unavailableTitle: 'Ajustes del gateway no disponibles',
   unavailableDesc:
-    'Los ajustes de conexión solo se pueden cambiar desde la app Simmuse Desktop en el equipo que la ejecuta.',
-  webappHostTitle: 'Host de Simmuse',
+    'Los ajustes de conexión solo se pueden cambiar desde la app Saju Rai Desktop en el equipo que la ejecuta.',
+  webappHostTitle: 'Host de Saju Rai',
   webappHostDesc:
-    'La Webapp siempre usa el host de Simmuse que la sirve. Para cambiar de gateway, iniciar sesión en Simmuse Cloud o gestionar conexiones guardadas, usa la app Simmuse Desktop.',
+    'La Webapp siempre usa el host de Saju Rai que la sirve. Para cambiar de gateway, iniciar sesión en Saju Rai Cloud o gestionar conexiones guardadas, usa la app Saju Rai Desktop.',
   webAccess: {
     title: 'Acceso web',
-    intro: 'Abre Simmuse de este ordenador desde tu teléfono u otro ordenador, con tu cuenta de Nous. Quien inicie sesión puede ejecutar comandos en este ordenador.',
+    intro: 'Abre Saju Rai de este ordenador desde tu teléfono u otro ordenador, con tu cuenta de Nous. Quien inicie sesión puede ejecutar comandos en este ordenador.',
     failed: 'No se pudo cambiar el acceso web',
     running: 'En ejecución',
     stopped: 'Detenido',
@@ -18,7 +18,7 @@ export const esGatewayHost: GatewayHostTranslations = {
     stopping: 'Deteniendo',
     restartNeeded: 'Reinicio necesario',
     unavailable: 'No disponible',
-    notRunningDetail: 'Inícialo para abrir Simmuse desde otro dispositivo.',
+    notRunningDetail: 'Inícialo para abrir Saju Rai desde otro dispositivo.',
     needsNous: 'Primero inicia sesión en tu cuenta de Nous en Proveedores.',
     runningLan: 'Abre esta dirección en un dispositivo de la misma red.',
     runningPublic: 'Servido a través de tu URL.',

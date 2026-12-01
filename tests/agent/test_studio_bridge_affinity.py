@@ -1,7 +1,7 @@
-"""Affinity contract on Simmuse Studio's group-chat bridge shape (#96811).
+"""Affinity contract on Saju Rai Studio's group-chat bridge shape (#96811).
 
 Studio's group chat is the reproduction reported on #96811, and it reaches
-Simmuse as a LIBRARY rather than through the gateway: its Python bridge
+Saju Rai as a LIBRARY rather than through the gateway: its Python bridge
 constructs ``AIAgent(...)`` directly with a fresh physical ``session_id`` for
 every reply, and only then persists the session row.
 

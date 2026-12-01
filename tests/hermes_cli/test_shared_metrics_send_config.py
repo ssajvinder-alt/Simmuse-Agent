@@ -149,7 +149,7 @@ class TestTransportSafety:
 
 
 class TestNousUploadIsDisabled:
-    """Simmuse never uploads usage metrics to Nous Research, whatever the config says."""
+    """Saju Rai never uploads usage metrics to Nous Research, whatever the config says."""
 
     def test_default_endpoint_is_never_sent_to_even_when_requested(self):
         resolved = resolve_send_config(_config(enabled=True, send=True))
@@ -191,5 +191,5 @@ class TestNousUploadIsDisabled:
         with caplog.at_level(logging.WARNING):
             resolve_send_config(_config(enabled=True, send=True))
             resolve_send_config(_config(enabled=True, send=True))
-        notes = [r for r in caplog.records if "disabled in Simmuse" in r.getMessage()]
+        notes = [r for r in caplog.records if "disabled in Saju Rai" in r.getMessage()]
         assert len(notes) == 1

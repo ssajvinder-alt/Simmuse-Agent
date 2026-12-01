@@ -73,7 +73,7 @@ def test_how_simmuse_works_uses_this_install_reads_no_website_and_builds_three_s
 
     assert text.split("\n")[1] == ("Load these skills with skill_view first: hermes-agent, claude-design, p5js, "
                                    "humanizer.")
-    # Simmuse does not send the first task to another company's website.
+    # Saju Rai does not send the first task to another company's website.
     assert "nousresearch" not in text.lower() and "web_extract" not in text
     assert "Read no website" in text and "from this install" in text
     assert all(f"Screen {n}" in text for n in (1, 2, 3)) and "~/Simmuse/first-task/" in text

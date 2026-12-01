@@ -3,7 +3,7 @@
  *
  * Why this exists
  * ───────────────
- * Simmuse desktop can request a "repair" of its bundled backend when the
+ * Saju Rai desktop can request a "repair" of its bundled backend when the
  * renderer observes a transient backend failure (see issue #74874). The
  * classic failure fingerprint:
  *

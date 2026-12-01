@@ -29,13 +29,13 @@ is actually available in the session (FAL video/image models via
 the whisper/STT tooling, ffmpeg for everything deterministic).
 
 > Ported from cclank/lanshu-create-ai-presenter-video (MIT). Upstream body
-> kept substantively verbatim in `references/`; Simmuse adaptations live in
+> kept substantively verbatim in `references/`; Saju Rai adaptations live in
 > this hub file. Scripts are deterministic (no network, no credentials).
 
-## Simmuse adaptations (read first)
+## Saju Rai adaptations (read first)
 
 - **Skill dir resolution** — upstream hardcoded its own agent's skills path.
-  In Simmuse the loader expands `${HERMES_SKILL_DIR}` to this skill's installed
+  In Saju Rai the loader expands `${HERMES_SKILL_DIR}` to this skill's installed
   directory, so every command below uses that token directly:
 
   ```bash

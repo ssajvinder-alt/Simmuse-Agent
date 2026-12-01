@@ -14,7 +14,7 @@ Search/download GIFs from Tenor via curl + jq.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/media/gif-search` |
+| Source | Optional — install with `sajurai skills install official/media/gif-search` |
 | Path | `optional-skills/media/gif-search` |
 | Version | `1.1.0` |
 | Author | Hermes Agent |
@@ -25,7 +25,7 @@ Search/download GIFs from Tenor via curl + jq.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Simmuse loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Saju Rai loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # GIF Search (Tenor API)

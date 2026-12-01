@@ -7,7 +7,7 @@ export const arThemePicker: ThemePickerCopy = {
   customColor: 'لون مخصص',
   themeAccent: 'افتراضي السمة',
   basic: 'أساسي',
-  basicDetail: 'للتحدث مع Simmuse.',
+  basicDetail: 'للتحدث مع Saju Rai.',
   elite: 'متقدم',
   eliteDetail: 'للمطورين: الطرفية والملفات والفروقات.',
   noPick: 'لا اختيار'

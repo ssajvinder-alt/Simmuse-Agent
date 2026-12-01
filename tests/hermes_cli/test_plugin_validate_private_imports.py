@@ -1,4 +1,4 @@
-"""``hermes plugins validate`` warns (never fails) on imports of private Simmuse core modules."""
+"""``sajurai plugins validate`` warns (never fails) on imports of private Saju Rai core modules."""
 
 from __future__ import annotations
 

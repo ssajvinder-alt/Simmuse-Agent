@@ -183,13 +183,13 @@ export function createMinimizeToTray(options: Options) {
             height: process.platform === 'darwin' ? 18 : 24
           })
         )
-        tray.setToolTip('Simmuse')
+        tray.setToolTip('Saju Rai')
         tray.setContextMenu(
           Menu.buildFromTemplate([
-            { label: 'Show Simmuse', click: restore },
+            { label: 'Show Saju Rai', click: restore },
             { type: 'separator' },
             // Do not bypass the ordinary active-work confirmation or teardown.
-            { label: 'Quit Simmuse', click: () => app.quit() }
+            { label: 'Quit Saju Rai', click: () => app.quit() }
           ])
         )
 

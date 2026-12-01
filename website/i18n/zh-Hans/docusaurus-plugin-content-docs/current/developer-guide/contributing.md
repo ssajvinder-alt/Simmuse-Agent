@@ -1,12 +1,12 @@
 ---
 sidebar_position: 4
 title: "贡献指南"
-description: "如何为 Simmuse Agent 做贡献 — 开发环境配置、代码风格、PR 流程"
+description: "如何为 Saju Rai 做贡献 — 开发环境配置、代码风格、PR 流程"
 ---
 
 # 贡献指南
 
-感谢您为 Simmuse Agent 做贡献！本指南涵盖开发环境配置、代码库结构说明以及 PR 合并流程。
+感谢您为 Saju Rai 做贡献！本指南涵盖开发环境配置、代码库结构说明以及 PR 合并流程。
 
 ## 贡献优先级
 
@@ -22,8 +22,8 @@ description: "如何为 Simmuse Agent 做贡献 — 开发环境配置、代码�
 
 ## 常见贡献路径
 
-- 构建自定义/本地工具而不修改 Simmuse 核心？从 [构建 Simmuse 插件](../developer-guide/plugins/index.md) 开始
-- 为 Simmuse 本身构建新的内置核心工具？从 [添加工具](./adding-tools.md) 开始
+- 构建自定义/本地工具而不修改 Saju Rai 核心？从 [构建 Saju Rai 插件](../developer-guide/plugins/index.md) 开始
+- 为 Saju Rai 本身构建新的内置核心工具？从 [添加工具](./adding-tools.md) 开始
 - 构建新的 skill？从 [创建 Skill](./creating-skills.md) 开始
 - 构建新的推理提供商？从 [添加提供商](./adding-providers.md) 开始
 
@@ -45,14 +45,14 @@ Bash：
 
 ```bash
 source ./activate
-hermes --version
+sajurai --version
 ```
 
 PowerShell：
 
 ```powershell
 . .\activate.ps1
-hermes --version
+sajurai --version
 ```
 
 PowerShell 开头的点和空格用于 dot-source，不能省略。
@@ -73,14 +73,14 @@ python -m pm.build_env --source . --out .venv --group dev --group test
 
 此命令使用提交的锁文件，创建新环境并检查依赖一致性。输出路径必须不存在。
 如需重新生成，请先停止使用该环境的进程，再明确删除该可丢弃的环境。
-PM 不会自动删除已有目录。不要通过原始 pip 或 uv 命令修改 Simmuse 环境。
+PM 不会自动删除已有目录。不要通过原始 pip 或 uv 命令修改 Saju Rai 环境。
 
 测试 runner 自动发现仓库的 `.venv`。它会清除 `PYTHONPATH`，因此 pytest 必须安装在解释器自身的环境中。
 也可将 `--out` 指向仓库外的新路径，再将 `HERMES_PYTHON` 设为该环境的解释器。
 Windows 上通过 Bash 运行 `scripts/run_tests.sh`，并预先准备本机 C++ 编译环境。
 
 独立测试环境不替代 PM 工具存储或应用的依赖选择。不要修改签名应用的载荷。
-运行开发实例前，选择临时的 `HERMES_HOME`，再使用 `hermes setup` 配置它。
+运行开发实例前，选择临时的 `HERMES_HOME`，再使用 `sajurai setup` 配置它。
 不要把生产凭据复制到 checkout。
 
 从仓库根目录运行 `npm ci` 安装 JS workspaces。网站单独使用：
@@ -91,7 +91,7 @@ npm run build:fast --prefix website
 ```
 
 图标从 `assets/nous-girl-*.svg` 和 `assets/backgrounds/` 生成。
-`node scripts/generate-icons.mjs` 使用 Simmuse 运行时 Python（`HERMES_PYTHON`，否则为 PATH 上的 `python`）渲染图标：Pillow 和 resvg-py 是核心依赖。不要提交生成的 PNG/ICO/ICNS 文件。
+`node scripts/generate-icons.mjs` 使用 Saju Rai 运行时 Python（`HERMES_PYTHON`，否则为 PATH 上的 `python`）渲染图标：Pillow 和 resvg-py 是核心依赖。不要提交生成的 PNG/ICO/ICNS 文件。
 
 ### 运行测试
 
@@ -112,7 +112,7 @@ scripts/run_tests.sh
 
 ## 跨平台兼容性
 
-Simmuse 支持 Linux、macOS、WSL2 和原生 Windows。Windows shell 由 PM 解析 Git Bash。Dashboard 聊天通过 pywinpty/ConPTY 支持原生 Windows，并非仅限 WSL2。平台和依赖限制见[平台支持](../getting-started/platform-support.md)。
+Saju Rai 支持 Linux、macOS、WSL2 和原生 Windows。Windows shell 由 PM 解析 Git Bash。Dashboard 聊天通过 pywinpty/ConPTY 支持原生 Windows，并非仅限 WSL2。平台和依赖限制见[平台支持](../getting-started/platform-support.md)。
 
 贡献代码时，请遵守以下规则：
 
@@ -150,7 +150,7 @@ if platform.system() != "Windows":
 
 ## 安全注意事项
 
-Simmuse 拥有终端访问权限，安全至关重要。
+Saju Rai 拥有终端访问权限，安全至关重要。
 
 ### 现有保护措施
 
@@ -187,7 +187,7 @@ refactor/description   # 代码重构
 ### 提交前检查
 
 1. **运行测试**：`scripts/run_tests.sh` 以确保 CI 一致性。仅当 wrapper 不可用或您有意在 wrapper 之外调试时，才使用直接 `python -m pytest ...`。
-2. **手动测试**：运行 `hermes` 并验证您修改的代码路径
+2. **手动测试**：运行 `sajurai` 并验证您修改的代码路径
 3. **检查跨平台影响**：考虑 macOS、Linux、WSL2 和原生 Windows。如果您修改了文件 I/O、进程管理、终端处理、子进程或信号相关代码，请运行 `scripts/check-windows-footguns.py`。
 4. **保持 PR 聚焦**：每个 PR 只包含一个逻辑变更
 
@@ -228,7 +228,7 @@ fix(security): prevent shell injection in sudo password piping
 ## 报告问题
 
 - 使用 [GitHub Issues](https://github.com/NousResearch/hermes-agent/issues)
-- 请包含：操作系统、Python 版本、Simmuse 版本（`hermes --version`）、完整错误堆栈
+- 请包含：操作系统、Python 版本、Saju Rai 版本（`sajurai --version`）、完整错误堆栈
 - 包含复现步骤
 - 创建前请检查是否已有重复 issue
 - 安全漏洞请私下报告

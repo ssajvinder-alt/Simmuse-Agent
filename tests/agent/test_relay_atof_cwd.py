@@ -1,4 +1,4 @@
-"""Simmuse scope cwd export through the real NeMo Relay ATOF plugin."""
+"""Saju Rai scope cwd export through the real NeMo Relay ATOF plugin."""
 
 from __future__ import annotations
 

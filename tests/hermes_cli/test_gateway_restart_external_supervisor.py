@@ -1,4 +1,4 @@
-"""``hermes gateway restart`` must hand an externally-supervised gateway back to its supervisor.
+"""``sajurai gateway restart`` must hand an externally-supervised gateway back to its supervisor.
 
 A custom launchd agent (a plist/label outside the canonical ``ai.hermes.gateway`` path, so
 ``_installed_service_kind_for`` returns None) fell through to the manual stop + foreground
@@ -102,10 +102,10 @@ def test_plain_manual_gateway_still_uses_stop_and_run(restart_calls, monkeypatch
 
 
 @pytest.mark.parametrize("cgroup, hints", [
-    ("/system.slice/hermes.service", ["sudo systemctl restart hermes.service"]),
+    ("/system.slice/hermes.service", ["sudo systemctl restart sajurai.service"]),
     ("/user.slice/user-1000.slice/user@1000.service/app.slice/hermes.service",
-     ["systemctl --user restart hermes.service"]),
-    (None, ["systemctl --user restart hermes.service", "sudo systemctl restart hermes.service"]),
+     ["systemctl --user restart sajurai.service"]),
+    (None, ["systemctl --user restart sajurai.service", "sudo systemctl restart sajurai.service"]),
 ])
 def test_service_managed_gateway_refuses_fallback_takeover(restart_calls, monkeypatch, capsys, cgroup, hints):
     """A gateway supervised under ANY unit name must not be taken over by the fallback (#126474).

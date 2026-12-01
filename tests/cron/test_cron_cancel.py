@@ -1,4 +1,4 @@
-"""Coverage for on-demand cancellation of an in-flight cron run (`hermes cron cancel`)."""
+"""Coverage for on-demand cancellation of an in-flight cron run (`sajurai cron cancel`)."""
 
 import threading
 import time
@@ -100,7 +100,7 @@ def test_operator_cancel_is_not_treated_as_claim_loss():
 
     # The run stops...
     assert fence.cancel_event.is_set()
-    assert scheduler.cancel_reason(fence.cancel_event) == "cancelled on request (hermes cron cancel)"
+    assert scheduler.cancel_reason(fence.cancel_event) == "cancelled on request (sajurai cron cancel)"
     # ...but a cancel is a real outcome the run records itself, not a lost fire claim.
     assert not fence.transport_cancelled()
     assert fence.claim_lost is None
@@ -121,7 +121,7 @@ def test_cancelling_a_script_job_kills_it_and_names_the_reason(tmp_path, monkeyp
     monkeypatch.setattr(scheduler, "_get_hermes_home", lambda: tmp_path)
     monkeypatch.setattr(scheduler_script, "_get_script_timeout", lambda: 60)
     # Spawn through a scratch dependency environment: the store interpreter resolves under the
-    # real Simmuse home, which the home-I/O guard refuses. Pinned the same way
+    # real Saju Rai home, which the home-I/O guard refuses. Pinned the same way
     # tests/cron/test_cron_script.py pins this seam — what is under test is the marker and the
     # kill, not interpreter selection.
     venv = tmp_path / "venv"

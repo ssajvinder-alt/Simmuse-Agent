@@ -115,7 +115,7 @@ export function startOauthLoginWindow<S>(
     try {
       win = deps.createWindow({
         session,
-        title: silent ? 'Connecting to Simmuse Cloud agent…' : 'Sign in to Simmuse gateway',
+        title: silent ? 'Connecting to Saju Rai Cloud agent…' : 'Sign in to Saju Rai gateway',
         // Silent windows start hidden: the auto-SSO chain normally finishes
         // in well under a second and never needs to be seen.
         show: !silent && !hiddenRecovery

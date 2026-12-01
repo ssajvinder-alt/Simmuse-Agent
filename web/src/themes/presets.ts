@@ -67,8 +67,8 @@ export function webPresetFromShared(
 
 export const defaultTheme: DashboardTheme = {
   name: "default",
-  label: "Simmuse Teal",
-  description: "Classic dark teal — the canonical Simmuse look",
+  label: "Saju Rai Teal",
+  description: "Classic dark teal — the canonical Saju Rai look",
   palette: {
     background: { hex: "#041c1c", alpha: 1 },
     midground: { hex: "#ffe6cb", alpha: 1 },
@@ -229,8 +229,8 @@ export const nousBlueTheme: DashboardTheme = {
  */
 export const defaultLargeTheme: DashboardTheme = {
   name: "default-large",
-  label: "Simmuse Teal (Large)",
-  description: "Simmuse Teal with bigger fonts and roomier spacing",
+  label: "Saju Rai Teal (Large)",
+  description: "Saju Rai Teal with bigger fonts and roomier spacing",
   palette: defaultTheme.palette,
   typography: {
     ...DEFAULT_TYPOGRAPHY,

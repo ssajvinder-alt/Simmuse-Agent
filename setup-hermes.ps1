@@ -1,5 +1,5 @@
 # ============================================================================
-# Simmuse Agent Setup Script (Windows) — THE dev-environment entry point.
+# Saju Rai Setup Script (Windows) — THE dev-environment entry point.
 # ============================================================================
 # Sets up the pm-managed development environment from a fresh clone:
 #   1. Stage the pinned uv from pm/lock.json (sha256-verified, into the pm
@@ -16,7 +16,7 @@ param([switch]$RuntimeOnly, [string]$TestExtras = '')
 $ErrorActionPreference = 'Stop'
 
 Write-Host ''
-Write-Host 'Simmuse Agent Setup' -ForegroundColor Cyan
+Write-Host 'Saju Rai Setup' -ForegroundColor Cyan
 Write-Host ''
 
 $repo = $PSScriptRoot
@@ -143,14 +143,14 @@ Write-Host '  1. Activate the dev environment (venv-style, in THIS session):'
 Write-Host '     .\activate.ps1'
 Write-Host ''
 Write-Host '  2. Run the setup wizard to configure API keys:'
-Write-Host '     hermes setup'
+Write-Host '     sajurai setup'
 Write-Host ''
 Write-Host '  3. Start chatting:'
-Write-Host '     hermes'
+Write-Host '     sajurai'
 Write-Host ''
 Write-Host 'Other commands:'
-Write-Host '  hermes pm install     # Re-run the tool + dependency install'
-Write-Host '  hermes status         # Check configuration'
-Write-Host '  hermes doctor         # Diagnose issues'
+Write-Host '  sajurai pm install     # Re-run the tool + dependency install'
+Write-Host '  sajurai status         # Check configuration'
+Write-Host '  sajurai doctor         # Diagnose issues'
 Write-Host '  deactivate            # Undo the activation (restore PATH etc.)'
 Write-Host ''

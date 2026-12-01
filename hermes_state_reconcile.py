@@ -1,7 +1,7 @@
 """Additive state.db schema drift: detection, the one-shot browse reconcile, and explicit repair.
 
 Drift (a declared table/column missing) is not corruption. Browsing catches an unowned store up
-once, additive DDL only (:func:`reconcile_drift_for_browse`); ``hermes sessions repair`` reconciles
+once, additive DDL only (:func:`reconcile_drift_for_browse`); ``sajurai sessions repair`` reconciles
 a protected snapshot so failed DDL never leaves the store partly upgraded or escalates into FTS
 surgery (:func:`repair_declarative_schema`). Neither runs while a gateway owns the store.
 """
@@ -131,27 +131,27 @@ def is_declarative_drift_error(exc: BaseException) -> bool:
 
 
 def _repair_command(home: Path) -> str:
-    """The `hermes sessions repair` invocation that targets *home* (no time limit, additive only)."""
+    """The `sajurai sessions repair` invocation that targets *home* (no time limit, additive only)."""
     from gateway.status import _profile_label_for_home  # never raises: None when unknown
     label = _profile_label_for_home(home)
     if label == 'default':
-        return 'hermes sessions repair'
+        return 'sajurai sessions repair'
     if label:
-        return f'hermes -p {label} sessions repair'
-    return f'HERMES_HOME={home} hermes sessions repair'
+        return f'sajurai -p {label} sessions repair'
+    return f'HERMES_HOME={home} sajurai sessions repair'
 
 
 def _owner_remedy(home: Path) -> tuple[str, str]:
     from gateway.status import _profile_label_for_home  # never raises: None when unknown
     label = _profile_label_for_home(home)
     if label and label != 'default':
-        return label, f'hermes -p {label} gateway restart'
-    return label or str(home), 'hermes gateway restart'
+        return label, f'sajurai -p {label} gateway restart'
+    return label or str(home), 'sajurai gateway restart'
 
 
 def _owning_gateway_restart(home: Path) -> str:
     """Restart command for the gateway that holds *home*'s lock. A multiplexer launched from another
-    home (usually the default) records that home in ``hermes_home``; `hermes -p <named> gateway
+    home (usually the default) records that home in ``hermes_home``; `sajurai -p <named> gateway
     restart` is refused there ("Manage the host gateway instead"), so name the owner's own command."""
     from gateway.runtime_ownership import canonical_home
     from gateway.status import _read_gateway_lock_record
@@ -163,9 +163,9 @@ def _owning_gateway_restart(home: Path) -> str:
 
 
 def _lockless_gateway_holder(path: Path) -> str | None:
-    """A Simmuse gateway process holding *path* open without this profile's gateway.lock: a pre-v0.22.1
+    """A Saju Rai gateway process holding *path* open without this profile's gateway.lock: a pre-v0.22.1
     multiplexer serves named profiles without reserving their per-profile lock, so the lock alone
-    misses it. Only holders whose command line is a Simmuse ``gateway`` run count; plain readers
+    misses it. Only holders whose command line is a Saju Rai ``gateway`` run count; plain readers
     (Desktop, sibling browses, CLI reads) are not owners. Returns a description, else None."""
     from hermes_state_holders import _looks_like_hermes, _read_proc_argv, describe_holder_pid, foreign_state_db_holders
     for pid, _target in foreign_state_db_holders(path):
@@ -262,7 +262,7 @@ _BROWSE_SIBLING_POLL_S = 0.1
 
 class CorruptStoreError(sqlite3.DatabaseError):
     """The lagging store is also damaged: browsing must not write DDL into it. Worded like sqlite's
-    own malformed-image error so every caller maps it to the corrupt-store status (``hermes doctor``)."""
+    own malformed-image error so every caller maps it to the corrupt-store status (``sajurai doctor``)."""
 
     def __init__(self, detail: str):
         super().__init__(f'database disk image is malformed (integrity_check: {detail})')
@@ -331,7 +331,7 @@ def _reserving(home: Path):
             stack.enter_context(exclusive_maintenance([home], purpose=BROWSE_RECONCILE_PURPOSE))
         except OSError as exc:
             raise DeclarativeDriftError(
-                f'Session store is behind this Simmuse version, but its gateway.lock cannot be used '
+                f'Session store is behind this Saju Rai version, but its gateway.lock cannot be used '
                 f'({exc}); nothing was changed.') from exc
         yield
 
@@ -410,15 +410,15 @@ def reconcile_drift_for_browse(path: Path) -> bool:
         except RuntimeError as exc:
             raise DeclarativeDriftError(
                 f'Session store is missing its history tables ({reason}); this is not upgrade drift. '
-                'Run `hermes sessions recover`.') from exc
+                'Run `sajurai sessions recover`.') from exc
     home = path.parent
     label, _ = _owner_remedy(home)
 
     def owned(drift, holder=None):
-        restart = 'hermes gateway restart' if holder else _owning_gateway_restart(home)
+        restart = 'sajurai gateway restart' if holder else _owning_gateway_restart(home)
         who = f' ({holder})' if holder else ''
         return DeclarativeDriftError(
-            f"Session store for profile '{label}' is behind this Simmuse version ({drift}), and a "
+            f"Session store for profile '{label}' is behind this Saju Rai version ({drift}), and a "
             f'running gateway owns it{who}, so browsing will not write to it. Restart that gateway '
             f'(`{restart}`) to bring the store up to date.', owned=True)
 
@@ -429,7 +429,7 @@ def reconcile_drift_for_browse(path: Path) -> bool:
         # Otherwise no gateway owns the store: never tell the user to restart one that is not
         # running. The repair path has no time limit.
         return DeclarativeDriftError(
-            f"Session store for profile '{label}' is behind this Simmuse version ({reason}) and is too "
+            f"Session store for profile '{label}' is behind this Saju Rai version ({reason}) and is too "
             f'large to verify and update within {BROWSE_RECONCILE_BUDGET_S:.0f}s while browsing. Your '
             f'history is untouched: nothing was changed and the list was not cleared. Run '
             f'`{_repair_command(home)}` to bring it up to date (it has no time limit), then reload.')
@@ -463,7 +463,7 @@ def reconcile_drift_for_browse(path: Path) -> bool:
                         f'({reason}); nothing was changed. Retry in a moment; the list was not cleared.')
                 def not_writable(why):
                     return DeclarativeDriftError(
-                        f"Session store for profile '{label}' is behind this Simmuse version ({reason}), "
+                        f"Session store for profile '{label}' is behind this Saju Rai version ({reason}), "
                         f'but {why} is not writable by this user, so browsing cannot add the missing '
                         f'tables/columns; nothing was changed. Fix the permissions, then reload.')
                 # The shared column reconciler logs a readonly ALTER failure and continues, so check
@@ -479,19 +479,19 @@ def reconcile_drift_for_browse(path: Path) -> bool:
                     raise
                 except DeclarativeDriftError as exc:
                     raise DeclarativeDriftError(
-                        f"Session store for profile '{label}' is behind this Simmuse version and could not "
-                        f'be caught up ({exc}); nothing was changed. Run `hermes sessions repair` for that '
+                        f"Session store for profile '{label}' is behind this Saju Rai version and could not "
+                        f'be caught up ({exc}); nothing was changed. Run `sajurai sessions repair` for that '
                         'profile.') from exc
         except BrowseBudgetExceeded as exc:
             raise too_slow() from exc
         except _SiblingStillBusy as exc:
             raise DeclarativeDriftError(
-                f"Session store for profile '{label}' is being brought up to date by another Simmuse "
+                f"Session store for profile '{label}' is being brought up to date by another Saju Rai "
                 f'process ({exc}). Retry in a moment; the list was not cleared.') from exc
     if after := schema_drift_reason(path):
         raise DeclarativeDriftError(
-            f"Session store for profile '{label}' is behind this Simmuse version and could not be "
-            f'caught up ({after}). Run `hermes sessions repair` for that profile.')
+            f"Session store for profile '{label}' is behind this Saju Rai version and could not be "
+            f'caught up ({after}). Run `sajurai sessions repair` for that profile.')
     logging.getLogger(__name__).warning(
         'state.db at %s lagged SCHEMA_SQL (%s); added the missing tables/columns for browsing', path, reason)
     return True

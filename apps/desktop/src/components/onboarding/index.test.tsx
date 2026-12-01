@@ -77,7 +77,7 @@ describe('onboarding Picker', () => {
     expect(screen.getByText('Anthropic Account')).toBeTruthy()
     expect(screen.getByText('ChatGPT or Codex Subscription')).toBeTruthy()
     expect(screen.queryByText('Other sign-in options')).toBeNull()
-    // OpenRouter is Simmuse's one recommendation; no other row carries the tag.
+    // OpenRouter is Saju Rai's one recommendation; no other row carries the tag.
     expect(screen.getAllByText('Recommended')).toHaveLength(1)
   })
 
@@ -93,7 +93,7 @@ describe('onboarding Picker', () => {
     expect(rows[1].textContent).not.toMatch(/recommended/i)
   })
 
-  it('describes Nous Portal as another company’s service, not as how to run Simmuse', () => {
+  it('describes Nous Portal as another company’s service, not as how to run Saju Rai', () => {
     setProviders([makeOAuthProvider('nous', 'Nous Portal')])
     render(<Picker ctx={ctx} />)
 
@@ -128,7 +128,7 @@ describe('onboarding Picker', () => {
     render(<Picker ctx={ctx} />)
 
     expect(screen.getByText('Nous Portal')).toBeTruthy()
-    // Nous Portal is no longer labelled "Recommended": Simmuse recommends bringing your own key.
+    // Nous Portal is no longer labelled "Recommended": Saju Rai recommends bringing your own key.
     expect(screen.queryByText('Recommended')).toBeNull()
     expect(screen.getByText('Fireworks AI')).toBeTruthy()
     cleanup()

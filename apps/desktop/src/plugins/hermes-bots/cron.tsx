@@ -1,5 +1,5 @@
 /**
- * Routines: the Simmuse cron jobs scoped to the bot you're chatting with — the
+ * Routines: the Saju Rai cron jobs scoped to the bot you're chatting with — the
  * list query and its owner resolution, the schedule picker, the create and
  * detail dialogs, and the pane the right tile renders.
  */
@@ -664,7 +664,7 @@ const TIMES = (() => {
   return out
 })()
 
-/** Compose the Simmuse schedule string from picker state. */
+/** Compose the Saju Rai schedule string from picker state. */
 function composeSchedule(state: ScheduleState): string {
   const [h, m] = (state.time || '9:0').split(':').map(Number)
 

@@ -1,4 +1,4 @@
-"""OpenRouter API key probe shared by Simmuse tools."""
+"""OpenRouter API key probe shared by Saju Rai tools."""
 
 import os
 

@@ -33,7 +33,7 @@ function reset() {
   $unreadFinishedMarkers.set({})
   $unreadFinishedSessionIds.set([])
   delete document.documentElement.dataset.hermesDesktopHost
-  document.title = 'Simmuse'
+  document.title = 'Saju Rai'
 }
 
 describe('browserTabTitle', () => {
@@ -101,7 +101,7 @@ describe('installBrowserTabTitle', () => {
     $selectedStoredSessionId.set('s1')
     uninstall = installBrowserTabTitle()
 
-    expect(document.title).toBe('Simmuse')
+    expect(document.title).toBe('Saju Rai')
   })
 
   it('leaves the native window title alone', () => {
@@ -110,6 +110,6 @@ describe('installBrowserTabTitle', () => {
     uninstall = installBrowserTabTitle()
     publishSessionState('r1', state('s1', { busy: true }))
 
-    expect(document.title).toBe('Simmuse')
+    expect(document.title).toBe('Saju Rai')
   })
 })

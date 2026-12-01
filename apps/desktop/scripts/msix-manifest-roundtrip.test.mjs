@@ -39,7 +39,7 @@ function makeFakeDesktop(version) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'msix-roundtrip-'))
   fs.writeFileSync(
     path.join(dir, 'product-identity.cjs'),
-    "module.exports = { store: false, light: false, displayName: 'Simmuse', appId: 'com.simmuse.simmuse-bundled', channel: 'latest', artifactNamePascal: 'SimmuseBundled', msixAppIdWithOrg: 'Simmuse.SimmuseBundled' }\n"
+    "module.exports = { store: false, light: false, displayName: 'Saju Rai', appId: 'com.sajurai.saju-rai-bundled', channel: 'latest', artifactNamePascal: 'SajuRaiBundled', msixAppIdWithOrg: 'SajuRai.SajuRaiBundled' }\n"
   )
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'hermes-desktop', version }))
   return dir

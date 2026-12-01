@@ -1,6 +1,6 @@
 // The desktop product identity — THE single source for every name-shaped
-// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "Simmuse
-// Light", the remote-only client; everything else is full "Simmuse".
+// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "Saju Rai
+// Light", the remote-only client; everything else is full "Saju Rai".
 //
 // Consumed at build time by electron-builder.config.cjs (packaging
 // identity). electron/product-identity.ts is the typed runtime accessor.
@@ -9,16 +9,16 @@
 'use strict'
 
 const variants = {
-  '': { display: 'Simmuse', kebab: 'simmuse', pascal: 'Simmuse' },
+  '': { display: 'Saju Rai', kebab: 'saju-rai', pascal: 'SajuRai' },
   light: {
-    display: 'Simmuse Light',
-    kebab: 'simmuse-light',
-    pascal: 'SimmuseLight'
+    display: 'Saju Rai Light',
+    kebab: 'saju-rai-light',
+    pascal: 'SajuRaiLight'
   },
   bundled: {
-    display: 'Simmuse Agent',
-    kebab: 'simmuse-bundled',
-    pascal: 'SimmuseBundled'
+    display: 'Saju Rai Agent',
+    kebab: 'saju-rai-bundled',
+    pascal: 'SajuRaiBundled'
   }
 }
 
@@ -54,7 +54,7 @@ const displayName = buildCommit
 
 const kebabSuffix = buildCommit ? `-${buildCommit}` : canary ? '-canary' : ''
 const pascalSuffix = buildCommit ? `Commit${buildCommit}` : canary ? 'Canary' : ''
-const cliName = `${light ? 'hermes-light' : 'hermes'}${kebabSuffix}`
+const cliName = `${light ? 'sajurai-light' : 'sajurai'}${kebabSuffix}`
 if (store && (canary || buildCommit)) {
   throw new Error('Store packaging is only eligible for stable releases')
 }
@@ -66,16 +66,16 @@ const identity = {
   store,
   light,
   displayName,
-  appId: `com.simmuse.${name.kebab}${kebabSuffix}`,
+  appId: `com.sajurai.${name.kebab}${kebabSuffix}`,
   // Store and commit builds do not publish a release feed.
   channel: store || buildCommit ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
   appNamePascal: `${name.pascal}${pascalSuffix}`,
   artifactNamePascal: name.pascal,
   // The visible program file (Task Manager, shortcuts). Suffixed builds need a name of their own so
-  // installs stay side by side; it is Simmuse-branded, while `cliName` keeps the internal command name.
-  windowsExecutableName: kebabSuffix ? `${light ? 'simmuse-light' : 'simmuse'}${kebabSuffix}` : displayName,
+  // installs stay side by side; it is Saju Rai-branded, while `cliName` keeps the internal command name.
+  windowsExecutableName: kebabSuffix ? `${light ? 'saju-rai-light' : 'saju-rai'}${kebabSuffix}` : displayName,
   cliName,
-  msixAppIdWithOrg: `Simmuse.${name.pascal}${pascalSuffix}`,
+  msixAppIdWithOrg: `SajuRai.${name.pascal}${pascalSuffix}`,
   ...(store
     ? {
         storeMsix: {

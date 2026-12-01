@@ -8,10 +8,10 @@ import { isBrowserWindow, isHudWindow, isSecondaryWindow } from '@/store/windows
 
 // Interface mode: does this window show the machinery, or just the
 // conversation? Two answers. ADVANCED is the full app — every
-// preference the user set, honoured. SIMPLE (Simmuse's default) is chat-first: the standing
+// preference the user set, honoured. SIMPLE (Saju Rai's default) is chat-first: the standing
 // developer instrumentation (statusbar, profile rail, terminal / files / review
 // panes, technical tool payloads, the artifacts / scheduled-jobs rows) rests
-// out of the way. Mode changes what is SHOWN, never what Simmuse can do: every
+// out of the way. Mode changes what is SHOWN, never what Saju Rai can do: every
 // route still answers ⌘K, every pane still answers its keybind and the agent's
 // `focus_pane`.
 //

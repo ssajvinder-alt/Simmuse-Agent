@@ -17,7 +17,7 @@ import { isMainWindow } from '@/store/windows'
 
 // Decode mechanics live in the shared <DecodeText> primitive
 // (components/ui/decode-text.tsx). "MUS" stays legible via prefix={3}.
-// The startup word is Simmuse's own: it is shown while the app connects, so it is branding, not a status.
+// The startup word is Saju Rai's own: it is shown while the app connects, so it is branding, not a status.
 const TEXT = 'MUSING'
 
 // Exit choreography (ms): text fades down + out, hold, then the overlay fades.

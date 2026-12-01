@@ -65,10 +65,10 @@ class TestBuildLocalTranscribeKwargs:
 
     def test_language_and_prompt_resolved(self, monkeypatch):
         monkeypatch.delenv("HERMES_LOCAL_STT_LANGUAGE", raising=False)
-        cfg = {"language": "en", "local": {"initial_prompt": "Simmuse glossary"}}
+        cfg = {"language": "en", "local": {"initial_prompt": "Saju Rai glossary"}}
         kwargs = build_local_transcribe_kwargs(cfg)
         assert kwargs["language"] == "en"
-        assert kwargs["initial_prompt"] == "Simmuse glossary"
+        assert kwargs["initial_prompt"] == "Saju Rai glossary"
 
 
 class TestConfidenceGate:

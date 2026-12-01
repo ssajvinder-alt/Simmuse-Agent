@@ -1,4 +1,4 @@
-/** The plain-language "what can Simmuse do on this PC" panel at the top of Settings → Safety → Approvals. */
+/** The plain-language "what can Saju Rai do on this PC" panel at the top of Settings → Safety → Approvals. */
 export interface PermissionsTranslations {
   title: string
   description: string

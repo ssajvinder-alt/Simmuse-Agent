@@ -170,7 +170,7 @@ class TestFireOverdueJobs:
         self, tmp_cron_dir, tmp_path, monkeypatch
     ):
         """`hermes pause` must silence the backstop too — otherwise it force-fires every job
-        that ESTOP held back. Nothing to unwind: the first sweep after `hermes resume`
+        that ESTOP held back. Nothing to unwind: the first sweep after `sajurai resume`
         catches up through the ordinary claim_fire path."""
         from agent import estop
 

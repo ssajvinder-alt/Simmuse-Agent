@@ -1,9 +1,9 @@
-"""``auth.adopt_external_logins: false`` keeps Simmuse off the Claude Code login (#113023).
+"""``auth.adopt_external_logins: false`` keeps Saju Rai off the Claude Code login (#113023).
 
-Claude Code's OAuth refresh token is single-use: once Simmuse borrows and refreshes it, Simmuse and
+Claude Code's OAuth refresh token is single-use: once Saju Rai borrows and refreshes it, Saju Rai and
 Claude Code hold one token family and whichever refreshes first logs the other out. With the opt-out
-set, Simmuse must neither read nor refresh ``~/.claude/.credentials.json``, must drop the pool row an
-earlier adopting process persisted, and must say so in ``hermes auth list``.
+set, Saju Rai must neither read nor refresh ``~/.claude/.credentials.json``, must drop the pool row an
+earlier adopting process persisted, and must say so in ``sajurai auth list``.
 """
 from __future__ import annotations
 

@@ -147,10 +147,10 @@ async def test_hermes_handle_reaches_the_default_profile_only_when_no_hermes_pro
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("multiplex,legacy_hermes,answers", [
-    (True, True, {"Simmuse": "hermes", "HERMES": "hermes", "Worker": "worker", "Default": "default"}),
-    (True, False, {"Simmuse": "default", "Worker": "worker"}),
-    (False, True, {"Simmuse": _NOT_SERVED}),
-    (False, False, {"Simmuse": None}),
+    (True, True, {"Saju Rai": "hermes", "HERMES": "hermes", "Worker": "worker", "Default": "default"}),
+    (True, False, {"Saju Rai": "default", "Worker": "worker"}),
+    (False, True, {"Saju Rai": _NOT_SERVED}),
+    (False, False, {"Saju Rai": None}),
 ])
 async def test_profile_prefix_names_the_same_profile_in_any_case(tmp_path, monkeypatch, multiplex, legacy_hermes, answers):
     """Profile ids are lowercase (``normalize_profile_name``), so ``/p/Hermes/`` is ``/p/hermes/``:

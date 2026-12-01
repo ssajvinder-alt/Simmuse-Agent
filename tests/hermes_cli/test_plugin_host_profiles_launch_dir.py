@@ -1,4 +1,4 @@
-"""Plugin-host profile extraction runs the Simmuse tree's code, never a same-named package in the cwd."""
+"""Plugin-host profile extraction runs the Saju Rai tree's code, never a same-named package in the cwd."""
 
 import json
 

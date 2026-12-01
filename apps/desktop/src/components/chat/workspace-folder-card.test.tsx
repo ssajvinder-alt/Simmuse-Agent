@@ -21,11 +21,11 @@ vi.mock('@/i18n', () => ({
   useI18n: () => ({
     t: {
       workspaceFolder: {
-        title: 'Where should Simmuse keep your work?',
+        title: 'Where should Saju Rai keep your work?',
         text: 'Right now it uses your home folder.',
         choose: 'Choose a folder…',
         notNow: 'Not now',
-        dialogTitle: 'Choose your Simmuse folder',
+        dialogTitle: 'Choose your Saju Rai folder',
         savedTitle: 'Folder saved',
         savedMessage: (path: string) => `Kept in ${path}`,
         failedSave: 'Could not save the folder'
@@ -63,7 +63,7 @@ describe('WorkspaceFolderCard', () => {
     mocks.cache.mockReset()
     mocks.notify.mockReset()
     mocks.notifyError.mockReset()
-    mocks.select.mockReset().mockResolvedValue(['D:\\Work\\Simmuse'])
+    mocks.select.mockReset().mockResolvedValue(['D:\\Work\\Saju Rai'])
     Object.defineProperty(window, 'hermesDesktop', { configurable: true, value: { selectPaths: mocks.select } })
   })
 
@@ -75,7 +75,7 @@ describe('WorkspaceFolderCard', () => {
   it('offers the choice while no folder is set', () => {
     render(<WorkspaceFolderCard />)
 
-    expect(screen.getByText('Where should Simmuse keep your work?')).toBeTruthy()
+    expect(screen.getByText('Where should Saju Rai keep your work?')).toBeTruthy()
   })
 
   it('saves the chosen folder as terminal.cwd with a sparse patch', async () => {
@@ -85,8 +85,8 @@ describe('WorkspaceFolderCard', () => {
       fireEvent.click(screen.getByText('Choose a folder…'))
     })
 
-    expect(mocks.select).toHaveBeenCalledWith({ directories: true, title: 'Choose your Simmuse folder' })
-    expect(mocks.save).toHaveBeenCalledWith({ terminal: { cwd: 'D:\\Work\\Simmuse' } }, undefined)
+    expect(mocks.select).toHaveBeenCalledWith({ directories: true, title: 'Choose your Saju Rai folder' })
+    expect(mocks.save).toHaveBeenCalledWith({ terminal: { cwd: 'D:\\Work\\Saju Rai' } }, undefined)
     expect(mocks.notify).toHaveBeenCalledWith(expect.objectContaining({ title: 'Folder saved' }))
   })
 
@@ -99,7 +99,7 @@ describe('WorkspaceFolderCard', () => {
     })
 
     expect(mocks.save).not.toHaveBeenCalled()
-    expect(screen.getByText('Where should Simmuse keep your work?')).toBeTruthy()
+    expect(screen.getByText('Where should Saju Rai keep your work?')).toBeTruthy()
   })
 
   it('rolls the cache back and says so when the save fails', async () => {
@@ -118,22 +118,22 @@ describe('WorkspaceFolderCard', () => {
     const first = render(<WorkspaceFolderCard />)
 
     fireEvent.click(screen.getByText('Not now'))
-    expect(screen.queryByText('Where should Simmuse keep your work?')).toBeNull()
+    expect(screen.queryByText('Where should Saju Rai keep your work?')).toBeNull()
 
     first.unmount()
     render(<WorkspaceFolderCard />)
-    expect(screen.queryByText('Where should Simmuse keep your work?')).toBeNull()
+    expect(screen.queryByText('Where should Saju Rai keep your work?')).toBeNull()
   })
 
   it('shows nothing once a folder is set, or where there is no native dialog', () => {
     mocks.loadedConfig = { terminal: { cwd: 'D:\\Work' } }
     render(<WorkspaceFolderCard />)
-    expect(screen.queryByText('Where should Simmuse keep your work?')).toBeNull()
+    expect(screen.queryByText('Where should Saju Rai keep your work?')).toBeNull()
 
     cleanup()
     mocks.loadedConfig = { terminal: { cwd: '.' } }
     Reflect.deleteProperty(window, 'hermesDesktop')
     render(<WorkspaceFolderCard />)
-    expect(screen.queryByText('Where should Simmuse keep your work?')).toBeNull()
+    expect(screen.queryByText('Where should Saju Rai keep your work?')).toBeNull()
   })
 })

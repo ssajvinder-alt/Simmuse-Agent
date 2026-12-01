@@ -94,7 +94,7 @@ test('baked defaults precede imported module initialization and reach children w
   }
 })
 
-test('every bundle keeps Simmuse data beside Hermes by default, and a build may still override it', () => {
+test('every bundle keeps Saju Rai data beside Hermes by default, and a build may still override it', () => {
   // No request: the product's own data-folder suffix is baked in.
   expect(JSON.parse(bundleEnvironmentJson('{}'))).toEqual({ HERMES_DATA_DIR_SUFFIX: '-simmuse' })
   expect(JSON.parse(bundleEnvironmentJson(''))).toEqual({ HERMES_DATA_DIR_SUFFIX: '-simmuse' })

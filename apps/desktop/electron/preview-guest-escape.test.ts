@@ -38,12 +38,12 @@ describe('previewGuestInputAction', () => {
 
 describe('hasClosePreviewFlag', () => {
   it('detects the flag in both forms', () => {
-    expect(hasClosePreviewFlag(['Simmuse', '--close-preview'])).toBe(true)
-    expect(hasClosePreviewFlag(['Simmuse', '--close-preview=1'])).toBe(true)
+    expect(hasClosePreviewFlag(['Saju Rai', '--close-preview'])).toBe(true)
+    expect(hasClosePreviewFlag(['Saju Rai', '--close-preview=1'])).toBe(true)
   })
 
   it('ignores other argv and empty argv', () => {
-    expect(hasClosePreviewFlag(['Simmuse'])).toBe(false)
+    expect(hasClosePreviewFlag(['Saju Rai'])).toBe(false)
     expect(hasClosePreviewFlag(['--close'])).toBe(false)
     expect(hasClosePreviewFlag([])).toBe(false)
   })

@@ -777,8 +777,8 @@ class WeixinAdapter(OwnAccessPolicyMixin, BasePlatformAdapter):
             logger.warning(
                 "[%s] WEIXIN_GROUP_POLICY=%s is set, but QR-login connects an iLink bot identity (e.g. ...@im.bot) "
                 "which typically cannot be invited into ordinary WeChat groups. iLink usually does not deliver "
-                "ordinary-group events for these accounts, so group messages may never reach Simmuse regardless of "
-                "this policy. If group delivery doesn't work, the limitation is on the iLink side, not in Simmuse.",
+                "ordinary-group events for these accounts, so group messages may never reach Saju Rai regardless of "
+                "this policy. If group delivery doesn't work, the limitation is on the iLink side, not in Saju Rai.",
                 self.name, self._group_policy)
         self._wire_plugin_handlers(None)  # plugin-registered native handlers
         return True
@@ -1310,7 +1310,7 @@ _WEIXIN_GROUP_NOTE = (
 
 
 def interactive_setup() -> None:
-    """``hermes gateway setup`` flow for Weixin / WeChat personal accounts (QR login via :func:`qr_login`).
+    """``sajurai gateway setup`` flow for Weixin / WeChat personal accounts (QR login via :func:`qr_login`).
     Helpers resolve through the ``hermes_cli.gateway`` facade so the prompts/output match every other
     wizard and the facade seams tests patch keep intercepting."""
     from hermes_cli import gateway as gw
@@ -1320,16 +1320,16 @@ def interactive_setup() -> None:
     print_setup_header("💬 Weixin / WeChat")
     print()
     gw._print_info_lines(
-        "  1. Simmuse will open Tencent iLink QR login in this terminal.",
+        "  1. Saju Rai will open Tencent iLink QR login in this terminal.",
         "  2. Use WeChat to scan and confirm the QR code.",
-        "  3. Simmuse will store the returned account_id/token in ~/.hermes/.env.",
+        "  3. Saju Rai will store the returned account_id/token in ~/.hermes/.env.",
         "  4. This adapter supports native text, image, video, and document delivery.",
     )
     if not confirm_reconfigure("Weixin", "WEIXIN_ACCOUNT_ID", "WEIXIN_TOKEN"):
         return
     if not check_weixin_requirements():
         gw.print_error("  Missing dependencies: Weixin needs aiohttp and cryptography.")
-        gw.print_info("  Install them, then rerun `hermes gateway setup`.")
+        gw.print_info("  Install them, then rerun `sajurai gateway setup`.")
         return
     print()
     if not gw.prompt_yes_no("  Start QR login now?", True):
@@ -1371,7 +1371,7 @@ def interactive_setup() -> None:
         save_env_values(WEIXIN_DM_POLICY=policy, WEIXIN_ALLOW_ALL_USERS=allow_all, WEIXIN_ALLOWED_USERS="")
         (gw.print_success if level == "success" else gw.print_warning)(message)
         if access_idx == 0:
-            gw.print_info("  Unknown DM users can request access and you approve them with `hermes pairing approve`.")
+            gw.print_info("  Unknown DM users can request access and you approve them with `sajurai pairing approve`.")
 
     print()
     gw._print_info_lines(*_WEIXIN_GROUP_NOTE)
@@ -1410,7 +1410,7 @@ _SEND_TARGET_RE = re.compile(r"^\s*((?:wxid|gh|v\d+|wm|wb)_[A-Za-z0-9_-]+|[A-Za-
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Simmuse plugin system."""
+    """Plugin entry point — called by the Saju Rai plugin system."""
     from . import gateway_env  # env -> GatewayConfig bridge (gateway.config_env)
     ctx.register_platform(
         target_ref_syntax_fn=regex_groups_parser(_SEND_TARGET_RE, thread_group=False),

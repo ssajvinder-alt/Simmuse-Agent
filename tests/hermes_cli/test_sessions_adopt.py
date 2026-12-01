@@ -1,7 +1,7 @@
-"""`hermes sessions adopt` brings a profile's pre-gateway chats under its gateway, as the host.
+"""`sajurai sessions adopt` brings a profile's pre-gateway chats under its gateway, as the host.
 
 The Webapp's browser reaches the gateway through its dashboard mount as the login it authenticated
-(on a loopback bind, the session-token owner). Simmuse is single-user, so that login is the machine
+(on a loopback bind, the session-token owner). Saju Rai is single-user, so that login is the machine
 owner: like native Desktop it may claim an old chat by opening it, and `adopt` brings the rest under
 the gateway in one pass, after which the browser login continues each.
 """
@@ -164,7 +164,7 @@ def test_adopt_names_the_upgrade_for_a_store_no_newer_hermes_has_opened(tmp_path
     status, out, err = _refused_adopt(capsys, monkeypatch, home, *argv)
 
     assert status == 1 and out == '', out
-    assert len(err.splitlines()) == 1 and 'older' in err and '`hermes sessions repair`' in err, err
+    assert len(err.splitlines()) == 1 and 'older' in err and '`sajurai sessions repair`' in err, err
     assert _store_files(home) == before
 
 

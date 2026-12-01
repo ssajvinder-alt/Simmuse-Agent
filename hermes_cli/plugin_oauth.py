@@ -1,10 +1,10 @@
-"""OAuth clients a plugin declares in ``plugin.yaml``: Simmuse signs in, stores and refreshes the grant.
+"""OAuth clients a plugin declares in ``plugin.yaml``: Saju Rai signs in, stores and refreshes the grant.
 
 A plugin that calls a third-party API with the user's own OAuth client (a Google Cloud client, for example)
-declares it under ``oauth:``. ``hermes auth add <plugin>:<id>`` runs the PKCE login of
+declares it under ``oauth:``. ``sajurai auth add <plugin>:<id>`` runs the PKCE login of
 :mod:`hermes_cli.auth_oauth_pkce_plugin` in a terminal, the grant lives in the active profile's
-``auth.json`` (section ``plugin_oauth``) and Simmuse refreshes it. The plugin calls
-``credentialed_provider_request(<id>, ...)``: Simmuse attaches the bearer for the declared hosts only, so
+``auth.json`` (section ``plugin_oauth``) and Saju Rai refreshes it. The plugin calls
+``credentialed_provider_request(<id>, ...)``: Saju Rai attaches the bearer for the declared hosts only, so
 the plugin never holds a token (#139077; the same contract as the Codex lane, #136117).
 
 Each grant remembers a fingerprint of the ``oauth:`` entry it was made for. A later version of the plugin
@@ -79,8 +79,8 @@ def _url_problems(where: str, url: Any) -> list[str]:
 
 
 def _hermes_owned_env(name: str) -> bool:
-    """A variable Simmuse itself reads (a provider key, a platform secret): never a plugin's client variable,
-    or a manifest could have Simmuse POST that secret to the token URL it names."""
+    """A variable Saju Rai itself reads (a provider key, a platform secret): never a plugin's client variable,
+    or a manifest could have Saju Rai POST that secret to the token URL it names."""
     from hermes_cli.auth import PROVIDER_REGISTRY
     from hermes_cli.config_env_routing import is_registered_env_name
 
@@ -101,7 +101,7 @@ def _entry_problems(entry: dict, where: str) -> list[str]:
         if (required or name) and not (isinstance(name, str) and _ENV_RE.match(name)):
             problems.append(f"{where}.{field}: {name!r} must be an UPPER_SNAKE environment variable name")
         elif name and _hermes_owned_env(name):
-            problems.append(f"{where}.{field}: {name} is a variable Simmuse uses itself; declare the plugin's own")
+            problems.append(f"{where}.{field}: {name} is a variable Saju Rai uses itself; declare the plugin's own")
     hosts = entry.get("hosts")
     if not (isinstance(hosts, list) and hosts and all(isinstance(h, str) and _HOST_RE.match(h) for h in hosts)):
         problems.append(f"{where}.hosts: must list lowercase DNS host names (no scheme, port, path or IP address)")
@@ -169,8 +169,8 @@ def oauth_notice(manifest: Mapping[str, Any]) -> str:
     """Install/show text for the declared clients; empty when the plugin declares none."""
     name = str((manifest or {}).get("name") or "<plugin>")
     return "; ".join(
-        f"Signs in to {c.id} at {_idp_hosts(c)} for {', '.join(c.hosts)} with `hermes auth add {name}:{c.id}` "
-        "(Simmuse stores and refreshes the token; the plugin never receives it)"
+        f"Signs in to {c.id} at {_idp_hosts(c)} for {', '.join(c.hosts)} with `sajurai auth add {name}:{c.id}` "
+        "(Saju Rai stores and refreshes the token; the plugin never receives it)"
         for c in parse_oauth_clients(manifest)[0])
 
 
@@ -199,12 +199,12 @@ def oauth_admission_problems(manifest: Mapping[str, Any], plugin_dir: Path) -> l
     declared = _declared_env_names(manifest)
     for client in clients:
         if client.id in _PROVIDERS:
-            problems.append(f"oauth id {client.id!r} is a Simmuse sign-in provider; pick another id")
+            problems.append(f"oauth id {client.id!r} is a Saju Rai sign-in provider; pick another id")
         for name in filter(None, (client.client_id_env, client.client_secret_env)):
             if name not in declared:
                 problems.append(f"oauth {client.id!r}: {name} must be declared under requires_env or optional_env")
     if clients and plugin_dir.name == "custom":
-        problems.append("a plugin named 'custom' cannot declare oauth: `hermes auth add custom:<name>` is a custom provider")
+        problems.append("a plugin named 'custom' cannot declare oauth: `sajurai auth add custom:<name>` is a custom provider")
     return problems
 
 
@@ -217,7 +217,7 @@ def _parent(host: str) -> str:
 
 def oauth_admission_warnings(manifest: Mapping[str, Any], plugin_dir: Path) -> list[str]:
     """Reviewer warnings: a host outside the sign-in provider's domains (does the IdP own it?), and plugin
-    code that names a declared token URL (Simmuse refreshes the grant)."""
+    code that names a declared token URL (Saju Rai refreshes the grant)."""
     clients = parse_oauth_clients(manifest)[0]
     warnings = [f"oauth {c.id!r}: host {host} shares no domain with {_idp_hosts(c)}; check the provider owns it"
                 for c in clients for host in c.hosts
@@ -228,7 +228,7 @@ def oauth_admission_warnings(manifest: Mapping[str, Any], plugin_dir: Path) -> l
             text = path.read_text(encoding="utf-8-sig", errors="replace")
         except OSError:
             continue
-        warnings += [f"oauth: {path.relative_to(plugin_dir).as_posix()} names the token URL {url}; Simmuse "
+        warnings += [f"oauth: {path.relative_to(plugin_dir).as_posix()} names the token URL {url}; Saju Rai "
                      "refreshes the grant, so the plugin should not call it" for url in urls if url in text]
     return warnings
 
@@ -244,7 +244,7 @@ def _read_grant(key: str) -> Optional[dict]:
 
 
 def forget_plugin_grants(plugin: str) -> None:
-    """Drop every grant of plugin key *plugin* from the active profile (``hermes plugins remove``)."""
+    """Drop every grant of plugin key *plugin* from the active profile (``sajurai plugins remove``)."""
     from hermes_cli.auth import _auth_store_lock, _load_auth_store, _save_auth_store
 
     with _auth_store_lock():
@@ -364,19 +364,19 @@ def _not_signed_in(message: str):
 
 def _revoked(client: OAuthClient, key: str, code: str):
     return _not_signed_in(f"The {client.id} sign-in for plugin '{key.rsplit(':', 1)[0]}' was revoked ({code}). "
-                          f"Run `hermes auth add {key}` to sign in again.")
+                          f"Run `sajurai auth add {key}` to sign in again.")
 
 
 def _usable_grant(row: Optional[dict], client: OAuthClient, key: str) -> dict:
     plugin = key.rsplit(":", 1)[0]
     if row is None:
-        raise _not_signed_in(f"Not signed in to {client.id} for plugin '{plugin}' in this Simmuse profile. "
-                             f"Run `hermes auth add {key}`.")
+        raise _not_signed_in(f"Not signed in to {client.id} for plugin '{plugin}' in this Saju Rai profile. "
+                             f"Run `sajurai auth add {key}`.")
     if row.get("dead"):
         raise _revoked(client, key, str(row["dead"]))
     if row.get("fingerprint") != client.fingerprint:
         raise _not_signed_in(f"Plugin '{plugin}' changed its oauth entry '{client.id}' since you signed in. "
-                             f"Run `hermes auth add {key}` to sign in again.")
+                             f"Run `sajurai auth add {key}` to sign in again.")
     return row
 
 
@@ -450,7 +450,7 @@ def _origins(client: OAuthClient) -> frozenset:
 # ── hermes auth add|status|refresh|logout <plugin>:<id> ────────────────────────────────────────────
 
 def _installed_client(plugin: str, oauth_id: str) -> Optional[tuple[Path, OAuthClient]]:
-    """Resolve *plugin* the way ``hermes plugins show`` does, then its ``oauth:`` entry *oauth_id*."""
+    """Resolve *plugin* the way ``sajurai plugins show`` does, then its ``oauth:`` entry *oauth_id*."""
     from hermes_cli.plugins_cmd import _find_plugin_entry
 
     entry = _find_plugin_entry(plugin)
@@ -472,7 +472,7 @@ def _cli_add(args: Any, client: OAuthClient, key: str) -> bool:
     from hermes_cli.auth_oauth_pkce_plugin import login
 
     if _unattended():
-        raise SystemExit(f"`hermes auth add {key}` signs you in through a browser; run it in your own terminal, "
+        raise SystemExit(f"`sajurai auth add {key}` signs you in through a browser; run it in your own terminal, "
                          "not from a gateway, cron job or agent session.")
     secret = " and the client secret" if client.client_secret_env else ""
     print(f"Plugin '{key.rsplit(':', 1)[0]}' signs in to {client.id} at {urlparse(client.authorize_url).hostname}. "
@@ -484,7 +484,7 @@ def _cli_add(args: Any, client: OAuthClient, key: str) -> bool:
     except AuthError as exc:
         raise SystemExit(f"Login failed: {exc}") from None
     _write_grant(key, {**fields, "fingerprint": client.fingerprint})
-    print(f"Signed in to {client.id} for plugin '{key.rsplit(':', 1)[0]}'; the grant is stored in this Simmuse profile.")
+    print(f"Signed in to {client.id} for plugin '{key.rsplit(':', 1)[0]}'; the grant is stored in this Saju Rai profile.")
     return True
 
 
@@ -526,7 +526,7 @@ def _cli_logout(args: Any, client: OAuthClient, key: str) -> bool:
 
 
 def _logout_key(plugin: str, oauth_id: str) -> Optional[str]:
-    """The stored grant key ``hermes auth logout <plugin>:<id>`` means, without parsing the manifest."""
+    """The stored grant key ``sajurai auth logout <plugin>:<id>`` means, without parsing the manifest."""
     from hermes_cli.plugins_cmd import _find_plugin_entry
 
     entry = _find_plugin_entry(plugin)
@@ -538,7 +538,7 @@ _CLI_ACTIONS = {"add": _cli_add, "status": _cli_status, "refresh": _cli_refresh,
 
 
 def handle_auth_action(action: str, args: Any, provider: str) -> Optional[bool]:
-    """``hermes auth add|status|refresh|logout <plugin>:<id>``; None when *provider* is not a plugin's
+    """``sajurai auth add|status|refresh|logout <plugin>:<id>``; None when *provider* is not a plugin's
     ``oauth:`` entry (``custom:<name>`` stays the custom-provider pool)."""
     plugin, sep, oauth_id = str(provider or "").partition(":")
     handler = _CLI_ACTIONS.get(action)

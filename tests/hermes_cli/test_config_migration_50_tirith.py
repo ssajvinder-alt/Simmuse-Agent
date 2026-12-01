@@ -1,4 +1,4 @@
-"""Config v50: the bundled tirith scanner left Simmuse."""
+"""Config v50: the bundled tirith scanner left Saju Rai."""
 
 import hermes_yaml as yaml
 

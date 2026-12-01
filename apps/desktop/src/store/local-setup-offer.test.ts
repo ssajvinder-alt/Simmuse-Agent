@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { HermesConnection } from '@/global'
-import type * as Simmuse from '@/hermes'
+import type * as SajuRai from '@/hermes'
 import type { LocalCatalogModel, LocalModelsStatus } from '@/types/hermes'
 
 const backend = vi.hoisted(() => ({ catalog: vi.fn(), status: vi.fn() }))
 
 vi.mock('@/hermes', async importOriginal => ({
-  ...(await importOriginal<typeof Simmuse>()),
+  ...(await importOriginal<typeof SajuRai>()),
   getLocalCatalog: () => backend.catalog(),
   getLocalModelsStatus: () => backend.status()
 }))

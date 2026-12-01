@@ -37,7 +37,7 @@ export const arFirstRun: FirstRunCopy = {
     notNow: 'ليس الآن'
   },
   intro: {
-    greeting: 'مرحبًا، أنا Simmuse.',
+    greeting: 'مرحبًا، أنا Saju Rai.',
     plan: 'لنجهّز كل شيء لك، ثم ننجز معًا شيئًا رائعًا.'
   },
   rerun: {

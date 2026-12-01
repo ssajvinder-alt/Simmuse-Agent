@@ -3,7 +3,7 @@
 **Target:** {target_url}
 **Date:** {date}
 **Scope:** {scope_description}
-**Tester:** Simmuse Agent (automated exploratory QA)
+**Tester:** Saju Rai (automated exploratory QA)
 
 ---
 

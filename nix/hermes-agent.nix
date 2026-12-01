@@ -1,4 +1,4 @@
-# nix/hermes-agent.nix — Overridable Simmuse Agent package
+# nix/hermes-agent.nix — Overridable Saju Rai package
 #
 # callPackage auto-wires nixpkgs args; flake inputs are passed explicitly.
 # Users override via:

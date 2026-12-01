@@ -14,7 +14,7 @@ Make a verified AI presenter video from script + image.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/creative/ai-presenter-video` |
+| Source | Optional — install with `sajurai skills install official/creative/ai-presenter-video` |
 | Path | `optional-skills/creative/ai-presenter-video` |
 | Version | `1.0.0` |
 | Author | cclank (https://github.com/cclank/lanshu-create-ai-presenter-video), ported by Hermes Agent |
@@ -26,7 +26,7 @@ Make a verified AI presenter video from script + image.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Simmuse loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Saju Rai loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # AI Presenter Video
@@ -44,13 +44,13 @@ is actually available in the session (FAL video/image models via
 the whisper/STT tooling, ffmpeg for everything deterministic).
 
 > Ported from cclank/lanshu-create-ai-presenter-video (MIT). Upstream body
-> kept substantively verbatim in `references/`; Simmuse adaptations live in
+> kept substantively verbatim in `references/`; Saju Rai adaptations live in
 > this hub file. Scripts are deterministic (no network, no credentials).
 
-## Simmuse adaptations (read first)
+## Saju Rai adaptations (read first)
 
 - **Skill dir resolution** — upstream hardcoded its own agent's skills path.
-  In Simmuse the loader expands `${HERMES_SKILL_DIR}` to this skill's installed
+  In Saju Rai the loader expands `${HERMES_SKILL_DIR}` to this skill's installed
   directory, so every command below uses that token directly:
 
   ```bash

@@ -35,7 +35,7 @@ it('writes a conversation as a titled, dated Markdown document with named speake
   })
 
   expect(md).toBe(
-    '# Poetry notes\n\n_Exported from Simmuse on 2026-11-01._\n\n## You\n\nWhat is a sonnet?\n\n## Simmuse\n\nA 14-line poem.\n'
+    '# Poetry notes\n\n_Exported from Saju Rai on 2026-11-01._\n\n## You\n\nWhat is a sonnet?\n\n## Saju Rai\n\nA 14-line poem.\n'
   )
 })
 

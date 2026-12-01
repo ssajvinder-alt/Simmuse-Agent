@@ -1,4 +1,4 @@
-"""Skills Hub discovery: the centralized Simmuse index fetch (cached, stale-
+"""Skills Hub discovery: the centralized Saju Rai index fetch (cached, stale-
 fallback), the source router, and parallel/unified search across source
 adapters.
 
@@ -24,7 +24,7 @@ from tools.skills_hub_sources import BrowseShSource, LobeHubSource, UrlSource, W
 # Log-record parity with the origin module.
 logger = logging.getLogger("tools.skills_hub")
 
-HERMES_INDEX_URL = "https://hermes-agent.nousresearch.com/docs/api/skills-index.json"
+HERMES_INDEX_URL = "https://ssajvinder-alt.github.io/Simmuse-Agent/docs/api/skills-index.json"
 HERMES_INDEX_TTL = 6 * 3600  # 6 hours
 
 
@@ -56,14 +56,14 @@ def _load_hermes_index() -> Optional[dict]:
                 headers={"Accept-Encoding": accept_encoding},
             )
             if resp.status_code != 200:
-                logger.debug("Simmuse index fetch returned %d", resp.status_code)
+                logger.debug("Saju Rai index fetch returned %d", resp.status_code)
                 return _load_stale_index_cache()
             data = resp.json()
             break
         except httpx.DecodingError as e:
-            logger.debug("Simmuse index decode failed (Accept-Encoding=%s): %s", accept_encoding, e)
+            logger.debug("Saju Rai index decode failed (Accept-Encoding=%s): %s", accept_encoding, e)
         except (httpx.HTTPError, json.JSONDecodeError) as e:
-            logger.debug("Simmuse index fetch failed: %s", e)
+            logger.debug("Saju Rai index fetch failed: %s", e)
             return _load_stale_index_cache()
     if not isinstance(data, dict) or "skills" not in data:
         return _load_stale_index_cache()

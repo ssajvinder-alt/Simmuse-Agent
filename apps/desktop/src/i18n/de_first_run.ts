@@ -38,7 +38,7 @@ export const deFirstRun: FirstRunCopy = {
     notNow: 'Nicht jetzt'
   },
   intro: {
-    greeting: 'Hallo, ich bin Simmuse.',
+    greeting: 'Hallo, ich bin Saju Rai.',
     plan: 'Richten wir alles für Sie ein. Danach machen wir etwas Cooles.'
   },
   rerun: {

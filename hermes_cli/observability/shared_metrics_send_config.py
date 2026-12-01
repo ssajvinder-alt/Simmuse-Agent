@@ -16,7 +16,7 @@ DEFAULT_ENDPOINT = "https://telemetry.nousresearch.com/v1/telemetry"
 
 _LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "[::1]"})
 
-#: Simmuse never uploads usage metrics to Nous Research. Packages stay on this computer
+#: Saju Rai never uploads usage metrics to Nous Research. Packages stay on this computer
 #: unless ``endpoint`` points somewhere else the owner controls (including loopback, which
 #: the tests use). This is the one gate every send goes through, so it holds even if a
 #: config file is edited by hand to turn ``send`` on.
@@ -24,7 +24,7 @@ _NOUS_DOMAIN = "nousresearch.com"
 
 #: Whether any command-line surface (setup wizard, end-of-setup offer, pre-chat offer, tools
 #: menu row) invites the person to share usage metrics. False: the only upload address
-#: Simmuse ships with is Nous Research's, and it does not send them data. Flip it only
+#: Saju Rai ships with is Nous Research's, and it does not send them data. Flip it only
 #: together with an owner-controlled ``endpoint``. The desktop app has the same switch
 #: (``SHARED_METRICS_OFFERED`` in apps/desktop/src/store/shared-metrics.ts).
 SHARING_OFFERED = False
@@ -105,7 +105,7 @@ def resolve_send_config(config: dict | None) -> SendConfig:
         if not _warned_nous_upload_disabled:
             _warned_nous_upload_disabled = True
             logger.warning(
-                "Shared metrics upload to Nous Research is disabled in Simmuse; "
+                "Shared metrics upload to Nous Research is disabled in Saju Rai; "
                 "usage metrics stay on this computer."
             )
         return SendConfig(enabled=enabled, send=False, endpoint=endpoint)

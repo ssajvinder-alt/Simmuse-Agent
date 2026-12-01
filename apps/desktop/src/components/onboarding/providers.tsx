@@ -25,9 +25,9 @@ const orderOf = (p: OAuthProvider) => PROVIDER_ORDER[p.id] ?? 99
 export const sortProviders = (providers: OAuthProvider[]) =>
   [...providers].sort((a, b) => orderOf(a) - orderOf(b) || a.name.localeCompare(b.name))
 
-/** Nous Portal is one provider among several, run by Nous Research, not part of Simmuse. English only:
- *  the translated `onboarding.featuredPitch` calls it "the recommended way to run Simmuse", which is
- *  no longer true (Simmuse recommends bringing your own provider key, OpenRouter first). */
+/** Nous Portal is one provider among several, run by Nous Research, not part of Saju Rai. English only:
+ *  the translated `onboarding.featuredPitch` calls it "the recommended way to run Saju Rai", which is
+ *  no longer true (Saju Rai recommends bringing your own provider key, OpenRouter first). */
 export const NOUS_PORTAL_PITCH = 'A Nous Research service: one subscription, 300+ frontier models. Sign in with a Nous account.'
 
 /** The "Recommended" tag, in the same style the featured row used to carry. */
@@ -148,7 +148,7 @@ export function LocalModelsProviderRow({ onClick }: { onClick: () => void }) {
   )
 }
 
-/** Simmuse's suggested starting point for someone bringing their own provider key. */
+/** Saju Rai's suggested starting point for someone bringing their own provider key. */
 export function OpenRouterProviderRow({ onClick }: { onClick: () => void }) {
   const { t } = useI18n()
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env -S bash -c 'exec "$BASH" "$(dirname "$0")/run-in-hermes-env" python3 "$0" "$@"'
-"""Build the Simmuse Model Catalog — a centralized JSON manifest of curated models.
+"""Build the Saju Rai Model Catalog — a centralized JSON manifest of curated models.
 
 This script reads the in-repo hardcoded curated lists (``OPENROUTER_MODELS``,
 ``_PROVIDER_MODELS["nous"]``) and writes them to a JSON manifest that the
-Simmuse CLI fetches at runtime. Publishing the catalog through the docs site
-lets maintainers update model lists without shipping a Simmuse release.
+Saju Rai CLI fetches at runtime. Publishing the catalog through the docs site
+lets maintainers update model lists without shipping a Saju Rai release.
 
 The runtime fetcher falls back to the same in-repo hardcoded lists if the
 manifest is unreachable, so this script is a convenience for keeping the
@@ -17,7 +17,7 @@ Usage::
 Output: ``website/static/api/model-catalog.json``
 
 Live URL (after ``deploy-site.yml`` runs on merge to main):
-``https://hermes-agent.nousresearch.com/docs/api/model-catalog.json``
+``https://ssajvinder-alt.github.io/Simmuse-Agent/docs/api/model-catalog.json``
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ def build_catalog() -> dict:
         "updated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "metadata": {
             "source": "hermes-agent repo",
-            "docs": "https://hermes-agent.nousresearch.com/docs/reference/model-catalog",
+            "docs": "https://ssajvinder-alt.github.io/Simmuse-Agent/docs/reference/model-catalog",
         },
         "providers": {
             "openrouter": {
@@ -73,7 +73,7 @@ def build_catalog() -> dict:
                     "note": (
                         "Descriptions drive picker badges. Live /api/v1/models "
                         "filters curated ids by tool-calling support and free pricing. "
-                        'The entry labeled "default": true is the model Simmuse '
+                        'The entry labeled "default": true is the model Saju Rai '
                         "silently lands on when the user never picked one."
                     ),
                 },
@@ -86,7 +86,7 @@ def build_catalog() -> dict:
                 "metadata": {
                     "display_name": "Nous Portal",
                     "note": (
-                        'The entry labeled "default": true is the model Simmuse '
+                        'The entry labeled "default": true is the model Saju Rai '
                         "silently lands on when the user never picked one."
                     ),
                 },

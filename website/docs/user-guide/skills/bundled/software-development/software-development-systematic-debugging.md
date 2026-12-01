@@ -26,7 +26,7 @@ description: "4-phase root cause debugging: understand bugs before fixing"
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Simmuse loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Saju Rai loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # Systematic Debugging
@@ -377,11 +377,11 @@ If you catch yourself thinking:
 | **3. Hypothesis** | Form theory, test minimally, one variable at a time | Confirmed or new hypothesis |
 | **4. Implementation** | Create regression test, fix root cause, verify | Bug resolved, all tests pass |
 
-## Simmuse Agent Integration
+## Saju Rai Integration
 
 ### Investigation Tools
 
-Use these Simmuse tools during Phase 1:
+Use these Saju Rai tools during Phase 1:
 
 - **`search_files`** — Find error strings, trace function calls, locate patterns
 - **`read_file`** — Read source code with line numbers for precise analysis

@@ -1,5 +1,5 @@
-"""Cron job scheduling for Simmuse Agent: scheduled tasks (cron expressions, intervals, one-shot),
-self-scheduled reminders, isolated sessions. The gateway daemon (``hermes gateway [install]``) ticks
+"""Cron job scheduling for Saju Rai: scheduled tasks (cron expressions, intervals, one-shot),
+self-scheduled reminders, isolated sessions. The gateway daemon (``sajurai gateway [install]``) ticks
 the scheduler every 60 seconds; a file lock prevents duplicate execution across processes.
 """
 

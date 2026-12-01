@@ -92,7 +92,7 @@ def _syncs(tmp_path: Path) -> int:
 def test_backed_off_failed_sync_boots_on_the_previous_dependencies(tmp_path, monkeypatch, argv):
     """#139952 records a failed launch sync so relaunches back off. A launch inside that backoff
     (or past the cap) has run no repair, so relaunching it would re-enter the same decision and
-    exec again forever; it must boot on the previous dependencies, and `hermes update` (the
+    exec again forever; it must boot on the previous dependencies, and `sajurai update` (the
     remedy every backed-off launch names) still tries the repair; its report-only `--check` does not."""
     from hermes_cli import venv_sync
 

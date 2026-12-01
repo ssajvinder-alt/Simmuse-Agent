@@ -20,7 +20,7 @@ Write technical text with the rules of ASD-STE100 Simplified Technical English. 
 
 Write for that tired reader. Each sentence must survive one read.
 
-## How to use it in Simmuse
+## How to use it in Saju Rai
 
 The text usually arrives one of three ways:
 

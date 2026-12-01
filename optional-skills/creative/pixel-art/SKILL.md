@@ -191,7 +191,7 @@ Quantizing before would waste error-diffusion on detail that disappears.
 
 - Python 3.9+
 - Pillow (`pip install Pillow`)
-- ffmpeg on PATH (only needed for video — Simmuse installs package this)
+- ffmpeg on PATH (only needed for video — Saju Rai installs package this)
 
 ## Pitfalls
 

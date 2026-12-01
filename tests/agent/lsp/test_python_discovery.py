@@ -1,4 +1,4 @@
-"""Pyright uses the project environment before the Simmuse runtime fallback."""
+"""Pyright uses the project environment before the Saju Rai runtime fallback."""
 
 import os
 import subprocess

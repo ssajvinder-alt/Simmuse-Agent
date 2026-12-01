@@ -1,7 +1,7 @@
-"""Prepare an interpreter that can run the icon generator without a Simmuse install.
+"""Prepare an interpreter that can run the icon generator without a Saju Rai install.
 
 Pillow and resvg-py are core runtime dependencies, so builders that have no
-Simmuse runtime environment (desktop bundles, product staging) render icons on
+Saju Rai runtime environment (desktop bundles, product staging) render icons on
 the locked runtime dependencies alone, without installing the application.
 """
 from __future__ import annotations

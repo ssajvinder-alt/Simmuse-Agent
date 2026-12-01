@@ -593,7 +593,7 @@ export const FEATURED_ID = 'nous'
 // (it failed or came back empty, which drops the picker onto the key form).
 // Starting sign-in only needs the id; the backend's start reply decides the flow.
 const NOUS_FALLBACK: OAuthProvider = {
-  cli_command: 'hermes auth add nous',
+  cli_command: 'sajurai auth add nous',
   docs_url: 'https://portal.nousresearch.com',
   flow: 'device_code',
   id: FEATURED_ID,
@@ -690,7 +690,7 @@ export function Picker({ ctx }: { ctx: OnboardingContext }) {
   return (
     <div className="grid gap-2">
       <div className="grid max-h-[60dvh] gap-2 overflow-y-auto p-1">
-        {/* Simmuse's suggestion for someone bringing their own key leads the list, always visible. */}
+        {/* Saju Rai's suggestion for someone bringing their own key leads the list, always visible. */}
         <OpenRouterProviderRow onClick={() => openKeyForm('OPENROUTER_API_KEY')} />
         {featured ? <FeaturedProviderRow onSelect={select} provider={featured} /> : null}
         {/* The no-account path: everything runs on this machine. Shipped

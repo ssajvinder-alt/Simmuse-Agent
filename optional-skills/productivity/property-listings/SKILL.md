@@ -14,7 +14,7 @@ metadata:
 
 # Property Listings Skill
 
-Present researched properties as browsable cards in the Simmuse desktop transcript.
+Present researched properties as browsable cards in the Saju Rai desktop transcript.
 This is a presentation recipe, not a listing search service or an investment valuation.
 
 ## When to Use
@@ -25,7 +25,7 @@ This is a presentation recipe, not a listing search service or an investment val
 
 ## Prerequisites
 
-- A Simmuse desktop conversation for native cards; the backend may be local or remote.
+- A Saju Rai desktop conversation for native cards; the backend may be local or remote.
 - Property details supplied by the user or verified through `web_search`, `web_extract`, or the browser tools available in this session.
 - No additional API keys or dependencies are required for card formatting.
 
@@ -34,7 +34,7 @@ This is a presentation recipe, not a listing search service or an investment val
 Install this optional skill through the Skills catalog, or use `terminal`:
 
 ```text
-hermes skills install official/productivity/property-listings
+sajurai skills install official/productivity/property-listings
 ```
 
 Load it with `skill_view(name="property-listings")` when presenting listings.

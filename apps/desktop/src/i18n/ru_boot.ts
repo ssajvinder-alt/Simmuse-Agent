@@ -3,19 +3,19 @@ import type { TranslationOverrides } from './define-locale'
 // The boot screen's copy, composed by ru.ts.
 export const ruBoot = {
   boot: {
-    ready: 'Simmuse Desktop готов',
+    ready: 'Saju Rai Desktop готов',
     desktopBootFailedWithMessage: message => `Не удалось запустить приложение: ${message}`,
     steps: {
       connectingGateway: 'Подключение к шлюзу',
-      loadingSettings: 'Загрузка настроек Simmuse',
+      loadingSettings: 'Загрузка настроек Saju Rai',
       loadingSessions: 'Загрузка последних сеансов',
-      retryingRemoteBackend: 'Переподключение к удалённому бэкенду Simmuse…',
+      retryingRemoteBackend: 'Переподключение к удалённому бэкенду Saju Rai…',
       startingDesktopConnection: 'Запуск подключения приложения',
-      startingHermesDesktop: 'Запуск Simmuse Desktop…'
+      startingHermesDesktop: 'Запуск Saju Rai Desktop…'
     },
     errors: {
-      backgroundExited: 'Фоновый процесс Simmuse завершён.',
-      backgroundExitedDuringStartup: 'Фоновый процесс Simmuse завершился при запуске.',
+      backgroundExited: 'Фоновый процесс Saju Rai завершён.',
+      backgroundExitedDuringStartup: 'Фоновый процесс Saju Rai завершился при запуске.',
       backendStopped: 'Бэкенд остановлен',
       desktopBootFailed: 'Не удалось запустить приложение',
       gatewayConnectionLost: 'Соединение с шлюзом потеряно',
@@ -23,7 +23,7 @@ export const ruBoot = {
       ipcBridgeUnavailable: 'IPC-мост приложения недоступен.'
     },
     failure: {
-      title: 'Simmuse не удалось запустить',
+      title: 'Saju Rai не удалось запустить',
       description:
         'Фоновый шлюз не запустился. Попробуйте один из шагов восстановления ниже. Ничто из этого не удаляет ваши чаты и настройки.',
       remoteTitle: 'Требуется вход в удалённый шлюз',

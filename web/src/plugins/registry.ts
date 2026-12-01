@@ -169,7 +169,7 @@ export function exposePluginSDK() {
       useConfirmDelete,
     },
 
-    // Simmuse API client
+    // Saju Rai API client
     api,
     // Raw fetchJSON for plugin-specific JSON endpoints
     fetchJSON,

@@ -123,13 +123,13 @@ describe('toggleWakeWord', () => {
 
     await toggleWakeWord(
       requester(() => {
-        throw new Error('Simmuse gateway unavailable')
+        throw new Error('Saju Rai gateway unavailable')
       })
     )
 
     expect($wakeWord.get()).toMatchObject({
       listening: false,
-      notice: 'Simmuse gateway unavailable',
+      notice: 'Saju Rai gateway unavailable',
       pending: false
     })
   })

@@ -26,17 +26,17 @@ For the broader, already-shipped PowerPoint authoring skill (slides, speaker not
 
 ## Setup
 
-Use `python` when it already imports `pptx` (the Simmuse Docker image ships
-it). Otherwise, when `hermes` is on PATH, let Simmuse build its shared, pinned
-documents environment under the Simmuse home (safe to run from several agents
-at once); in a Docker sandbox without Simmuse the block builds a venv in the
+Use `python` when it already imports `pptx` (the Saju Rai Docker image ships
+it). Otherwise, when `sajurai` is on PATH, let Saju Rai build its shared, pinned
+documents environment under the Saju Rai home (safe to run from several agents
+at once); in a Docker sandbox without Saju Rai the block builds a venv in the
 sandbox home with the same pinned versions. It is the same block as the
 microsoft-office/pdf skills. Never `pip install` into the interpreter that
-runs Simmuse:
+runs Saju Rai:
 
 ```bash
 python -c "import pptx" 2>/dev/null && PY=python || if command -v hermes >/dev/null 2>&1; then
-  PY="$(hermes pm environment documents --extra documents --extra documents-pdf)"
+  PY="$(sajurai pm environment documents --extra documents --extra documents-pdf)"
 else
   PY="$HOME/.cache/hermes-docs-venv/bin/python"
   "$PY" -c "import docx, openpyxl, pptx, reportlab, pypdf, pdfplumber, pypdfium2" 2>/dev/null || (

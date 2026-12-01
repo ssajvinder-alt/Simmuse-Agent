@@ -1,6 +1,6 @@
 """A peer DM that overflows the LOCAL Bot Chat's context auto-resets it, and the follow-up is answered.
 
-``hermes peer dm`` lands in the peer's Bot Chat, a ``source='local'`` session the authority FIFO owns
+``sajurai peer dm`` lands in the peer's Bot Chat, a ``source='local'`` session the authority FIFO owns
 (not an API conversation, so the API_SERVER exemption from the compression-exhaustion reset never
 applies). The reset ran INSIDE the overflowing turn, while that turn's own admission was still
 ``started``: ``reset_local_target`` refused it (``session_busy``), the exception became a failed turn

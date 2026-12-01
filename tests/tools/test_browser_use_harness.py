@@ -1,4 +1,4 @@
-"""Browser Use caller -> browser-harness on Simmuse's own interpreter -> actual child."""
+"""Browser Use caller -> browser-harness on Saju Rai's own interpreter -> actual child."""
 import importlib.metadata
 import json
 import subprocess

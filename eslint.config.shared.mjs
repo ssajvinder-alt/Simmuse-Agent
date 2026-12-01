@@ -1,5 +1,5 @@
 /**
- * Shared ESLint flat config for all Simmuse TS workspaces.
+ * Shared ESLint flat config for all Saju Rai TS workspaces.
  *
  * Usage in a workspace's eslint.config.mjs:
  *

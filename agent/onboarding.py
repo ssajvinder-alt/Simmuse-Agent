@@ -92,12 +92,12 @@ def tool_progress_hint_cli() -> str:
 
 
 def openclaw_residue_hint_cli() -> str:
-    """Banner shown the first time Simmuse finds ``~/.openclaw/``: migrate first, cleanup (which breaks OpenClaw) after."""
+    """Banner shown the first time Saju Rai finds ``~/.openclaw/``: migrate first, cleanup (which breaks OpenClaw) after."""
     return (
         "A legacy OpenClaw directory was detected at ~/.openclaw/.\n"
-        "To port your config, memory, and skills over to Simmuse, run `hermes import-agent openclaw` "
-        "(from the agent-importers plugin: `hermes plugins install agent-importers`).\n"
-        "If you've already migrated and want to archive the old directory, run `hermes claw cleanup` "
+        "To port your config, memory, and skills over to Saju Rai, run `sajurai import-agent openclaw` "
+        "(from the agent-importers plugin: `sajurai plugins install agent-importers`).\n"
+        "If you've already migrated and want to archive the old directory, run `sajurai claw cleanup` "
         "(renames it to ~/.openclaw.pre-migration — OpenClaw will stop working after this).\n"
         "This tip only shows once."
     )

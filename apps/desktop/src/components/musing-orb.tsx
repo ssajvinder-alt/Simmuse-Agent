@@ -1,7 +1,7 @@
 import { prefersReducedMotion } from '@/hooks/use-media-query'
 import { cn } from '@/lib/utils'
 
-// The Simmuse loading mark: the logo's S thread with a node orbiting it on a tilted ring. It sits
+// The Saju Rai loading mark: the logo's S thread with a node orbiting it on a tilted ring. It sits
 // beside the MUSING word on the startup screen. It draws in `currentColor`, so it follows the theme's
 // accent, and with reduced motion the node rests at the top of the ring instead of travelling.
 const ORBIT = 'M37 20 A17 7 0 1 1 3 20 A17 7 0 1 1 37 20'

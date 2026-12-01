@@ -8,7 +8,7 @@ let
       (lib.fileset.fileFilter (file: file.hasExt "svg") ../assets)
       # The DMG volume icon is hand-made raster artwork, not rendered from the svgs.
       ../assets/dmg-volume.png
-      # The Simmuse mark masters (the generator draws every icon from these).
+      # The Saju Rai mark masters (the generator draws every icon from these).
       ../assets/simmuse-mark.png
       ../assets/simmuse-mark-flat.png
     ];

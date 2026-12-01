@@ -3,7 +3,7 @@
 A user who reaches the gateway's Webapp through a reverse proxy or tunnel sets ``webapp.public_url``.
 On the Webapp listener it engages sign-in even on a loopback bind, it is the one public Host the
 listener accepts, and sign-in and MCP OAuth callbacks are built on it. ``dashboard.public_url``
-describes ``hermes dashboard``: the gateway's Webapp ignores it, and the standalone dashboard keeps
+describes ``sajurai dashboard``: the gateway's Webapp ignores it, and the standalone dashboard keeps
 reading it as before. The live cases run a real gateway listener in a child process
 (``fixtures/webapp_fallback_peer.py``) with its own ``HERMES_HOME``.
 """

@@ -129,10 +129,10 @@ def test_stable_branded_channel_reuses_the_published_stable_identity(monkeypatch
     is held to."""
     from hermes_cli.release_channels import ChannelError, canonical_json
     from scripts.releases import channel_releases
-    product = {"token": "f204dc6857361e33", "displayName": "Simmuse Agent",
+    product = {"token": "f204dc6857361e33", "displayName": "Saju Rai",
                "appId": "com.simmuse.simmuse-bundled", "appNamePascal": "SimmuseBundled",
                "artifactNamePascal": "SimmuseBundled", "cliName": "hermes",
-               "windowsExecutableName": "Simmuse Agent", "msixAppIdWithOrg": "Simmuse.SimmuseBundled"}
+               "windowsExecutableName": "Saju Rai", "msixAppIdWithOrg": "Simmuse.SimmuseBundled"}
     monkeypatch.setattr(channel_releases, "product_identity", lambda tag: dict(product))
     with object_server() as (url, objects, _headers, _requests, _faults):
         pub = publisher(url)

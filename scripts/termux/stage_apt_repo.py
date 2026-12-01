@@ -269,9 +269,9 @@ def stage(
                 "Package": fields["Package"],
                 "Version": fields["Version"],
                 "Architecture": arch,
-                "Maintainer": fields.get("Maintainer", "Simmuse Agent <noreply@nousresearch.com>"),
+                "Maintainer": fields.get("Maintainer", "Saju Rai <noreply@nousresearch.com>"),
                 "Installed-Size": fields.get("Installed-Size", "0"),
-                "Description": fields.get("Description", "Simmuse Agent"),
+                "Description": fields.get("Description", "Saju Rai"),
                 "Filename": filename,
                 "Size": str(size),
                 "SHA256": sha256,
@@ -299,14 +299,14 @@ def stage(
     # line ends the record, and apt then never sees the hashes ("weak
     # security information"). One paragraph, no blank lines.
     release_fields = [
-        "Origin: Simmuse Agent",
+        "Origin: Saju Rai",
         "Label: hermes-agent",
         f"Suite: {suite}",
         f"Codename: {suite}",
         f"Architectures: {ARCH}",
         f"Components: {COMPONENT}",
         "Acquire-By-Hash: yes",
-        f"Description: Simmuse Agent apt repository ({suite})",
+        f"Description: Saju Rai apt repository ({suite})",
         "Date: " + time.strftime("%a, %d %b %Y %H:%M:%S UTC", time.gmtime()),
     ]
     checksums = []

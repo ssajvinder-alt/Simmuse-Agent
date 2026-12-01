@@ -371,7 +371,7 @@ export async function answerApproval(
   }
 
   if (!gateway) {
-    throw new Error('Simmuse gateway is not connected')
+    throw new Error('Saju Rai gateway is not connected')
   }
 
   const params = {

@@ -14,7 +14,7 @@ Present property and rental listings as desktop cards.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/productivity/property-listings` |
+| Source | Optional — install with `sajurai skills install official/productivity/property-listings` |
 | Path | `optional-skills/productivity/property-listings` |
 | Version | `0.1.0` |
 | Author | Teknium (teknium1), Hermes Agent |
@@ -25,12 +25,12 @@ Present property and rental listings as desktop cards.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Simmuse loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Saju Rai loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # Property Listings Skill
 
-Present researched properties as browsable cards in the Simmuse desktop transcript.
+Present researched properties as browsable cards in the Saju Rai desktop transcript.
 This is a presentation recipe, not a listing search service or an investment valuation.
 
 ## When to Use
@@ -41,7 +41,7 @@ This is a presentation recipe, not a listing search service or an investment val
 
 ## Prerequisites
 
-- A Simmuse desktop conversation for native cards; the backend may be local or remote.
+- A Saju Rai desktop conversation for native cards; the backend may be local or remote.
 - Property details supplied by the user or verified through `web_search`, `web_extract`, or the browser tools available in this session.
 - No additional API keys or dependencies are required for card formatting.
 
@@ -50,7 +50,7 @@ This is a presentation recipe, not a listing search service or an investment val
 Install this optional skill through the Skills catalog, or use `terminal`:
 
 ```text
-hermes skills install official/productivity/property-listings
+sajurai skills install official/productivity/property-listings
 ```
 
 Load it with `skill_view(name="property-listings")` when presenting listings.

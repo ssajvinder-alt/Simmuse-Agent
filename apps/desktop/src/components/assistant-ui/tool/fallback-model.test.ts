@@ -219,16 +219,16 @@ describe('buildToolView web-search query', () => {
   it('keeps the query separate from structured search results', () => {
     const view = buildToolView(
       part({
-        args: { query: 'Simmuse Agent Desktop tool calls' },
-        result: { web: [{ snippet: 'Desktop docs', title: 'Simmuse docs', url: 'https://example.com/docs' }] },
+        args: { query: 'Saju Rai Desktop tool calls' },
+        result: { web: [{ snippet: 'Desktop docs', title: 'Saju Rai docs', url: 'https://example.com/docs' }] },
         toolName: 'web_search'
       }),
       ''
     )
 
-    expect(view.searchQuery).toBe('Simmuse Agent Desktop tool calls')
+    expect(view.searchQuery).toBe('Saju Rai Desktop tool calls')
     expect(view.searchHits).toEqual([
-      { snippet: 'Desktop docs', title: 'Simmuse docs', url: 'https://example.com/docs' }
+      { snippet: 'Desktop docs', title: 'Saju Rai docs', url: 'https://example.com/docs' }
     ])
   })
 })

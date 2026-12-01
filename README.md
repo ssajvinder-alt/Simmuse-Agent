@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Simmuse Agent" width="100%">
+  <img src="assets/banner.png" alt="Saju Rai" width="100%">
 </p>
 
-# Simmuse Agent ☤
+# Saju Rai ☤
 <p align="center">
-  <a href="https://github.com/ssajvinder-alt/Simmuse-Agent/releases">Simmuse Agent</a> | <a href="https://github.com/ssajvinder-alt/Simmuse-Agent/releases">Simmuse Desktop</a>
+  <a href="https://github.com/ssajvinder-alt/Simmuse-Agent/releases">Saju Rai</a> | <a href="https://github.com/ssajvinder-alt/Simmuse-Agent/releases">Saju Rai Desktop</a>
 </p>
 <p align="center">
   <a href="https://ssajvinder-alt.github.io/Simmuse-Agent/docs/"><img src="https://img.shields.io/badge/Docs-GitHub%20Pages-FFD700?style=for-the-badge" alt="Documentation"></a>
@@ -18,7 +18,7 @@
 
 **The self-improving AI agent, based on [Hermes Agent](https://github.com/NousResearch/hermes-agent) by [Nous Research](https://nousresearch.com).** It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions. Run it on a $5 VPS, a GPU cluster, or serverless infrastructure that costs nearly nothing when idle. It's not tied to your laptop — talk to it from Telegram while it works on a cloud VM.
 
-Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/integrations/providers). Switch with `hermes model` — no code changes, no lock-in.
+Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/integrations/providers). Switch with `sajurai model` — no code changes, no lock-in.
 
 <table>
 <tr><td><b>A real terminal interface</b></td><td>Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output.</td></tr>
@@ -42,7 +42,7 @@ curl -fsSL https://raw.githubusercontent.com/ssajvinder-alt/Simmuse-Agent/main/s
 
 ### Windows (native, PowerShell)
 
-> **Heads up:** Native Windows runs Simmuse without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/ssajvinder-alt/Simmuse-Agent/issues).
+> **Heads up:** Native Windows runs Saju Rai without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/ssajvinder-alt/Simmuse-Agent/issues).
 
 Run this in PowerShell:
 
@@ -53,7 +53,7 @@ iex (irm https://raw.githubusercontent.com/ssajvinder-alt/Simmuse-Agent/main/scr
 
 The source installer delegates Python 3.14, Node.js, npm, ripgrep, FFmpeg,
 and Python dependencies to PM. If Git is absent, it stages the verified Git
-for Windows archive in Simmuse's tool store. It does not replace your system Git.
+for Windows archive in Saju Rai's tool store. It does not replace your system Git.
 See [installation methods](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/getting-started/installation)
 for the separate MSIX/App Installer package and its update ownership.
 
@@ -65,14 +65,14 @@ After installation:
 
 ```bash
 source ~/.bashrc    # reload shell (or: source ~/.zshrc)
-hermes              # start chatting!
+sajurai             # start chatting!
 ```
 
 ### Troubleshooting
 
 #### Windows Defender or antivirus flags `uv.exe` as malware
 
-If your antivirus (Bitdefender, Windows Defender, etc.) quarantines `uv.exe` from the Simmuse `bin` folder (`%LOCALAPPDATA%\hermes\bin\uv.exe`), this is a **false positive**. The file is Astral's `uv` — the Rust Python package manager Simmuse bundles to manage its Python environment. ML-based antivirus engines commonly flag unsigned Rust binaries that download and install packages.
+If your antivirus (Bitdefender, Windows Defender, etc.) quarantines `uv.exe` from the Saju Rai `bin` folder (`%LOCALAPPDATA%\hermes\bin\uv.exe`), this is a **false positive**. The file is Astral's `uv` — the Rust Python package manager Saju Rai bundles to manage its Python environment. ML-based antivirus engines commonly flag unsigned Rust binaries that download and install packages.
 
 **To verify your copy is authentic:**
 
@@ -96,10 +96,10 @@ Expand-Archive $zip "$env:TEMP\uv_x" -Force
 
 If attestation says "Verification succeeded" and the last line prints `True`, you're good.
 
-**To whitelist Simmuse:**
+**To whitelist Saju Rai:**
 - **Windows Defender:** Run PowerShell as Admin → `Add-MpPreference -ExclusionPath "$env:LOCALAPPDATA\hermes\bin"`
 - **Bitdefender:** Add an exception in the Bitdefender console (Protection > Antivirus > Settings > Manage Exceptions)
-- Whitelist the **folder**, not the file hash — Simmuse updates `uv` and the hash changes every version
+- Whitelist the **folder**, not the file hash — Saju Rai updates `uv` and the hash changes every version
 
 For more context, see the upstream Astral reports: [astral-sh/uv#13553](https://github.com/astral-sh/uv/issues/13553), [astral-sh/uv#15011](https://github.com/astral-sh/uv/issues/15011), [astral-sh/uv#10079](https://github.com/astral-sh/uv/issues/10079).
 
@@ -108,15 +108,15 @@ For more context, see the upstream Astral reports: [astral-sh/uv#13553](https://
 ## Getting Started
 
 ```bash
-hermes              # Interactive CLI — start a conversation
-hermes model        # Choose your LLM provider and model
-hermes tools        # Configure which tools are enabled
-hermes config set   # Set individual config values
-hermes config get   # Print individual config values
-hermes gateway      # Start the messaging gateway (Telegram, Discord, etc.)
-hermes setup        # Run the full setup wizard (configures everything at once)
-hermes update       # Update to the latest version
-hermes doctor       # Diagnose any issues
+sajurai              # Interactive CLI — start a conversation
+sajurai model        # Choose your LLM provider and model
+sajurai tools        # Configure which tools are enabled
+sajurai config set   # Set individual config values
+sajurai config get   # Print individual config values
+sajurai gateway      # Start the messaging gateway (Telegram, Discord, etc.)
+sajurai setup        # Run the full setup wizard (configures everything at once)
+sajurai update       # Update to the latest version
+sajurai doctor       # Diagnose any issues
 ```
 
 📖 **[Full documentation →](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/)**
@@ -125,7 +125,7 @@ hermes doctor       # Diagnose any issues
 
 ## Skip the API-key collection — Nous Portal
 
-Simmuse works with whatever provider you want — that's not changing. But if you'd rather not collect five separate API keys for the model, web search, image generation, TTS, and a cloud browser, **[Nous Portal](https://portal.nousresearch.com)** covers all of them under one subscription:
+Saju Rai works with whatever provider you want — that's not changing. But if you'd rather not collect five separate API keys for the model, web search, image generation, TTS, and a cloud browser, **[Nous Portal](https://portal.nousresearch.com)** covers all of them under one subscription:
 
 - **300+ models** — pick any of them with `/model <name>`
 - **Tool Gateway** — web search, image generation (FAL), text-to-speech (OpenAI), cloud browser (Browser Use), all routed through your sub. No extra accounts.
@@ -133,10 +133,10 @@ Simmuse works with whatever provider you want — that's not changing. But if yo
 One command from a fresh install:
 
 ```bash
-hermes setup --portal
+sajurai setup --portal
 ```
 
-That logs you in via OAuth, sets Nous as your provider, and turns on the Tool Gateway. Check what's wired up any time with `hermes portal info`. Full details on the [Tool Gateway docs page](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/user-guide/features/tool-gateway).
+That logs you in via OAuth, sets Nous as your provider, and turns on the Tool Gateway. Check what's wired up any time with `sajurai portal info`. Full details on the [Tool Gateway docs page](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/user-guide/features/tool-gateway).
 
 You can still bring your own keys per-tool whenever you want — the gateway is per-backend, not all-or-nothing.
 
@@ -144,11 +144,11 @@ You can still bring your own keys per-tool whenever you want — the gateway is 
 
 ## CLI vs Messaging Quick Reference
 
-Simmuse has two entry points: start the terminal UI with `hermes`, or run the gateway and talk to it from Telegram, Discord, Slack, WhatsApp, Signal, or Email. Once you're in a conversation, many slash commands are shared across both interfaces.
+Saju Rai has two entry points: start the terminal UI with `sajurai`, or run the gateway and talk to it from Telegram, Discord, Slack, WhatsApp, Signal, or Email. Once you're in a conversation, many slash commands are shared across both interfaces.
 
 | Action                         | CLI                                           | Messaging platforms                                                              |
 | ------------------------------ | --------------------------------------------- | -------------------------------------------------------------------------------- |
-| Start chatting                 | `hermes`                                      | Run `hermes gateway setup` + `hermes gateway start`, then send the bot a message |
+| Start chatting                 | `sajurai`                                      | Run `sajurai gateway setup` + `sajurai gateway start`, then send the bot a message |
 | Start fresh conversation       | `/new` or `/reset`                            | `/new` or `/reset`                                                               |
 | Change model                   | `/model [provider:model]`                     | `/model [provider:model]`                                                        |
 | Set a personality              | `/personality [name]`                         | `/personality [name]`                                                            |
@@ -188,18 +188,18 @@ All documentation lives at **[ssajvinder-alt.github.io/Simmuse-Agent/docs](https
 
 ## Migrating from OpenClaw or another agent
 
-If you're coming from OpenClaw, Claude Code, Codex CLI or Cursor, Simmuse can import your settings, memories and skills (and, for OpenClaw, API keys when you ask for them).
+If you're coming from OpenClaw, Claude Code, Codex CLI or Cursor, Saju Rai can import your settings, memories and skills (and, for OpenClaw, API keys when you ask for them).
 
-**During setup:** `hermes setup` asks whether to import from another agent, pre-selects the ones it finds (`~/.openclaw`, `~/.claude`, `~/.codex`, `~/.cursor`), installs the official `agent-importers` plugin and runs the import with a preview first.
+**During setup:** `sajurai setup` asks whether to import from another agent, pre-selects the ones it finds (`~/.openclaw`, `~/.claude`, `~/.codex`, `~/.cursor`), installs the official `agent-importers` plugin and runs the import with a preview first.
 
 **Anytime after install:**
 
 ```bash
-hermes plugins install agent-importers          # once per profile
-hermes import-agent openclaw                    # interactive migration (full preset)
-hermes import-agent openclaw --dry-run          # preview what would be migrated
-hermes import-agent openclaw --migrate-secrets  # also bring allowlisted API keys
-hermes import-agent claude-code                 # or codex / cursor
+sajurai plugins install agent-importers          # once per profile
+sajurai import-agent openclaw                    # interactive migration (full preset)
+sajurai import-agent openclaw --dry-run          # preview what would be migrated
+sajurai import-agent openclaw --migrate-secrets  # also bring allowlisted API keys
+sajurai import-agent claude-code                 # or codex / cursor
 ```
 
 What gets imported from OpenClaw:
@@ -213,7 +213,7 @@ What gets imported from OpenClaw:
 - **TTS assets** — workspace audio files
 - **Workspace instructions** — AGENTS.md (with `--workspace-target`)
 
-`hermes claw migrate` still works as the older spelling. See the [OpenClaw migration guide](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/guides/migrate-from-openclaw) and [Import from Other Agents](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/user-guide/import-from-other-agents).
+`sajurai claw migrate` still works as the older spelling. See the [OpenClaw migration guide](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/guides/migrate-from-openclaw) and [Import from Other Agents](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/user-guide/import-from-other-agents).
 
 ---
 
@@ -232,8 +232,8 @@ for activation, daily use, dependency changes, and leaving the environment.
 - 💬 [Discord](https://discord.gg/NousResearch)
 - 📚 [Skills Hub](https://agentskills.io)
 - 🐛 [Issues](https://github.com/ssajvinder-alt/Simmuse-Agent/issues)
-- 🔌 [computer-use-linux](https://github.com/avifenesh/computer-use-linux) — Linux desktop-control MCP server for Simmuse and other MCP hosts, with AT-SPI accessibility trees, Wayland/X11 input, screenshots, and compositor window targeting.
-- 🔌 [HermesClaw](https://github.com/AaronWong1999/hermesclaw) — Community WeChat bridge: Run Simmuse Agent and OpenClaw on the same WeChat account.
+- 🔌 [computer-use-linux](https://github.com/avifenesh/computer-use-linux) — Linux desktop-control MCP server for Saju Rai and other MCP hosts, with AT-SPI accessibility trees, Wayland/X11 input, screenshots, and compositor window targeting.
+- 🔌 [HermesClaw](https://github.com/AaronWong1999/hermesclaw) — Community WeChat bridge: Run Saju Rai and OpenClaw on the same WeChat account.
 
 ---
 

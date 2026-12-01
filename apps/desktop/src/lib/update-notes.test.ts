@@ -9,7 +9,7 @@ describe('update notes', () => {
       '> The Threshold Release.',
       '## ✨ Highlights',
       '- **A first launch that sets itself up** — Open the desktop app ([#1](https://x/pull/1) — @a)',
-      '- **Connectors: Simmuse works inside your apps** — The agent can now act.',
+      '- **Connectors: Saju Rai works inside your apps** — The agent can now act.',
       '- Plain [linked](https://x) bullet with `code` ([#2](https://x/pull/2))',
       '## ⚠️ Upgrade notes',
       '- **Python 3.14 is the runtime** for managed installs.'
@@ -25,7 +25,7 @@ describe('update notes', () => {
 
     expect(extractReleaseHighlights(major)).toEqual([
       'A first launch that sets itself up',
-      'Connectors: Simmuse works inside your apps',
+      'Connectors: Saju Rai works inside your apps',
       'Plain linked bullet with code'
     ])
     expect(extractReleaseHighlights(patch)).toEqual(['Updates now follow tagged releases', 'Reasoning survives resume'])

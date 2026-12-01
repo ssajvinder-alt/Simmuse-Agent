@@ -1,4 +1,4 @@
-"""Tests for the core Relay-managed Simmuse tool adapter."""
+"""Tests for the core Relay-managed Saju Rai tool adapter."""
 
 from __future__ import annotations
 

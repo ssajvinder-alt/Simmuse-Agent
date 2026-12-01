@@ -85,7 +85,7 @@ function bridge() {
   const desktop = window.hermesDesktop
 
   if (!desktop) {
-    throw new Error('Simmuse Desktop bridge is unavailable')
+    throw new Error('Saju Rai Desktop bridge is unavailable')
   }
 
   return desktop

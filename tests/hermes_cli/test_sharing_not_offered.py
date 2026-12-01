@@ -1,7 +1,7 @@
-"""Simmuse does not invite anyone to share usage metrics with Nous Research.
+"""Saju Rai does not invite anyone to share usage metrics with Nous Research.
 
 The command-line tool has four places that used to ask: the setup wizard's own section, the offer
-at the end of every setup flow, the offer before an interactive chat, and the ``hermes tools`` menu
+at the end of every setup flow, the offer before an interactive chat, and the ``sajurai tools`` menu
 row. All four sit behind one switch, ``SHARING_OFFERED``, which ships off. The backend separately
 refuses to upload to Nous Research (see test_shared_metrics_send_config.py).
 """
@@ -38,7 +38,7 @@ def test_the_wizard_section_asks_nothing_and_changes_nothing(monkeypatch, capsys
     setup_telemetry(config)
 
     assert config == {}
-    assert "not offered in Simmuse" in capsys.readouterr().out
+    assert "not offered in Saju Rai" in capsys.readouterr().out
 
 
 def test_end_of_setup_offer_asks_nothing(monkeypatch):

@@ -25,7 +25,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Using Simmuse',
+      label: 'Using Saju Rai',
       collapsed: true,
       items: [
         'user-guide/cli',

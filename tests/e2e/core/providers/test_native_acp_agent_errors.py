@@ -1,7 +1,7 @@
 """ACP agent wire conformance, part 2: ACP error responses and agent crashes.
 
 The agent (``tests/fakes/providers/fake_acp_agent.py``, behind the ``fake-acp`` user plugin provider) answers ``session/prompt`` with JSON-RPC errors from
-the ACP / JSON-RPC 2.0 error space or dies mid-stream. Each row drives one real ``hermes chat -q`` and
+the ACP / JSON-RPC 2.0 error space or dies mid-stream. Each row drives one real ``sajurai chat -q`` and
 asserts the retry semantics the user sees:
 
 * transient failures (``-32603`` internal error, a crash after a partial chunk) are retried with a
@@ -56,7 +56,7 @@ CRASH_STDERR = "fatal: agent segfaulted (fake)"
 # Red on current main for a tracked, open bug: key -> (the bug's own failure-message pattern, reason).
 KNOWN: dict[str, tuple[str, str]] = {
     "auth_remedy": (r"^remedy 'hermes [^']+' is a dead end for an external_process provider: ",
-                    "#121290 an ACP provider's auth failure tells the user to run a hermes command that cannot "
+                    "#121290 an ACP provider's auth failure tells the user to run a sajurai command that cannot "
                     "handle it (agent/turn_failure_copy.py oauth_relogin_command names `auth add <slug> --type oauth` "
                     "for a profile with no auth_handler)"),
 }

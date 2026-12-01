@@ -1,7 +1,7 @@
 @echo off
 setlocal
-REM Simmuse Agent - Windows setup. Double-click this file.
-REM It asks for administrator rights, then installs Simmuse from install.ps1 next to it.
+REM Saju Rai - Windows setup. Double-click this file.
+REM It asks for administrator rights, then installs Saju Rai from install.ps1 next to it.
 
 net session >nul 2>&1
 if %errorlevel% neq 0 (
@@ -12,7 +12,7 @@ if %errorlevel% neq 0 (
 
 set "HERMES_REPO_URL=https://github.com/ssajvinder-alt/Simmuse-Agent.git"
 echo.
-echo  Installing Simmuse Agent. This can take several minutes...
+echo  Installing Saju Rai. This can take several minutes...
 echo.
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1"
 if %errorlevel% neq 0 (
@@ -22,5 +22,5 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 echo.
-echo  Done. Close this window, open a NEW PowerShell window and type:  hermes
+echo  Done. Close this window, open a NEW PowerShell window and type:  sajurai
 pause

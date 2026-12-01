@@ -130,8 +130,8 @@ Reduced motion settles immediately without retaining empty clearance.
 Settings → Appearance → Window layout offers **Minimize to tray**, off by default and
 local to this desktop installation. When enabled, minimizing ordinary windows
 hides them without stopping their work. Close, Alt+F4, and Cmd+Q keep their
-normal behavior. The tray's **Show Simmuse** restores hidden windows;
-**Quit Simmuse** keeps the ordinary active-work confirmation and teardown.
+normal behavior. The tray's **Show Saju Rai** restores hidden windows;
+**Quit Saju Rai** keeps the ordinary active-work confirmation and teardown.
 On macOS the tray lives in the menu bar; the Dock icon hides only when no normal
 window remains visible and returns on restore. If the tray is unavailable,
 ordinary minimize/close behavior is retained rather than hiding an unreachable app.
@@ -464,7 +464,7 @@ from their root base tokens; do not multiply the global tokens or nest CSS zoom.
 - Pick the vocabulary by semantic context and reuse the existing icon for an
   action. Do not introduce a third icon set or mix styles within one control
   group.
-- **`BrandMark`** (`src/components/brand-mark.tsx`) is the brand glyph — the Simmuse
+- **`BrandMark`** (`src/components/brand-mark.tsx`) is the brand glyph — the Saju Rai
   mark (an orange geometric S on a black rounded square, `public/simmuse-icon.png`),
   identical in light and dark. The PNG carries the rounded shape and transparent
   corners. It replaced scattered Sparkles glyphs in updates / onboarding / about. Use

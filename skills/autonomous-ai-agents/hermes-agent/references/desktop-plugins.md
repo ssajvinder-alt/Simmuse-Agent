@@ -1,6 +1,6 @@
 # Desktop App Plugins — UI Panes, Commands, Widgets
 
-Write plugins for the Simmuse desktop app: statusbar items, layout panes,
+Write plugins for the Saju Rai desktop app: statusbar items, layout panes,
 command-palette commands, keybinds, routes, and themes. A plugin is a single
 plain-JavaScript ESM file the app loads at runtime — no build step, no repo
 changes. A plugin can also talk to its own Python backend namespace
@@ -34,7 +34,7 @@ Full human reference (every export, area payloads, backend, security):
 
 ## Prerequisites
 
-- The Simmuse desktop app (it loads plugins; the CLI/gateway alone does not).
+- The Saju Rai desktop app (it loads plugins; the CLI/gateway alone does not).
 - Write access to `$HERMES_HOME/desktop-plugins/` (usually
   `~/.hermes/desktop-plugins/`).
 
@@ -127,11 +127,11 @@ The ONLY import surface is `@hermes/plugin-sdk` (plus `react` /
   folder handle plus a RELATIVE path (`list`, `stat`, `readText`,
   `readDataUrl`, `writeText(…, { exclusive })`, `rename`, `trash`) and resolve
   `{ ok, … }` / `{ ok: false, error }`; `..`, absolute paths, escaping
-  symlinks and Simmuse's own data are refused by the main process. Never call
+  symlinks and Saju Rai's own data are refused by the main process. Never call
   `window.hermesDesktop` file methods from a plugin.
 - `ctx.os` — the curated OS door, attributed to your plugin:
   `ctx.os.notify({ title, body?, silent?, icon?, activate?, onActivate?, actions? })`
-  posts a native OS notification. Fires only while the user is away from Simmuse
+  posts a native OS notification. Fires only while the user is away from Saju Rai
   (use `host.notify` for the in-app toast); gated by Settings ▸ Notifications ▸
   "Plugin notifications" and throttled per plugin — reserve it for genuinely
   notable events. `activate` accepts a plugin deep link

@@ -1,9 +1,9 @@
 {
   "name": "hermes",
-  "productName": "Simmuse",
+  "productName": "Saju Rai",
   "private": true,
   "version": "0.0.0",
-  "description": "Native desktop shell for Simmuse Agent.",
+  "description": "Native desktop shell for Saju Rai.",
   "author": "Nous Research",
   "repository": {
     "type": "git",

@@ -233,7 +233,7 @@ const SIDEBAR_NAV: SidebarNavItem[] = [
     tier: 'advanced'
   },
   // Artifacts holds the saved reports and drafts, so Simple keeps it. Scheduled jobs are an
-  // outcome of running Simmuse the developer way and rest in Advanced.
+  // outcome of running Saju Rai the developer way and rest in Advanced.
   {
     id: 'artifacts',
     label: '',
@@ -1121,7 +1121,7 @@ export function ChatSidebar({
   const [scopedRepoWorktrees] = useRepoWorktreeMap(scopedRepoPaths, inEnteredProject)
 
   // Re-probe worktree lanes on out-of-band git changes the renderer can't see.
-  // A turn can `git worktree add/remove` in the terminal (e.g. you ask Simmuse to
+  // A turn can `git worktree add/remove` in the terminal (e.g. you ask Saju Rai to
   // "remove that worktree"), and the window never blurs during an in-app chat,
   // so nothing would otherwise re-run the visual probe. Re-sync when a working
   // session settles (its turn finished) or the window refocuses (an external

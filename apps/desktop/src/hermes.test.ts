@@ -42,7 +42,7 @@ const emptySessionsResponse = {
   total: 0
 }
 
-describe('Simmuse REST helpers', () => {
+describe('Saju Rai REST helpers', () => {
   let api: ReturnType<typeof vi.fn>
 
   beforeEach(() => {

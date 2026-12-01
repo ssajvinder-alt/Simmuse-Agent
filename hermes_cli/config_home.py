@@ -1,4 +1,4 @@
-"""Directory initialization and storage diagnostics for the active Simmuse home."""
+"""Directory initialization and storage diagnostics for the active Saju Rai home."""
 
 import os
 from pathlib import Path
@@ -45,11 +45,11 @@ def _ensure_directory(path: Path, *, create: bool, secure: bool, home: Path) -> 
             _secure_dir(path)
     except OSError as exc:
         raise HomeInitializationError(
-            f"Cannot initialize Simmuse directory {path}: {exc}. "
+            f"Cannot initialize Saju Rai directory {path}: {exc}. "
             + (f"Directory links: {detail}. " if detail else "")
             + "Check the directory/link target, mount availability and access permissions; "
             "restore the mount or repair the link before retrying. "
-            "Simmuse has not replaced the link or created its missing target."
+            "Saju Rai has not replaced the link or created its missing target."
         ) from exc
 
 
@@ -69,7 +69,7 @@ def initialize_home(home: Path, subdirs: tuple[str, ...], ensured: set[str]) -> 
             _ensure_default_soul_md(home)
         except OSError as exc:
             raise HomeInitializationError(
-                f"Cannot initialize Simmuse home {home}: {exc}. "
+                f"Cannot initialize Saju Rai home {home}: {exc}. "
                 "Check storage availability and access permissions."
             ) from exc
     finally:
@@ -85,7 +85,7 @@ def config_load_issue(exc: Exception):
 
     if isinstance(exc, (HomeInitializationError, OSError)):
         return ConfigIssue(
-            "error", f"Simmuse storage is unavailable: {exc}",
+            "error", f"Saju Rai storage is unavailable: {exc}",
             "Check the reported path, link target, mount and permissions; keep config.yaml unchanged.",
         )
-    return ConfigIssue("error", "Could not load config.yaml", "Run 'hermes setup' to create a valid config")
+    return ConfigIssue("error", "Could not load config.yaml", "Run 'sajurai setup' to create a valid config")

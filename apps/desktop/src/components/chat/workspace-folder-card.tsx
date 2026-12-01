@@ -26,7 +26,7 @@ export function usesPlaceholderFolder(config: Record<string, unknown> | undefine
 
 /**
  * Offers the one first-launch choice the app cannot make for itself: where new conversations start and where
- * the files Simmuse creates are saved. It writes `terminal.cwd`, the field Settings → Workspace already owns,
+ * the files Saju Rai creates are saved. It writes `terminal.cwd`, the field Settings → Workspace already owns,
  * so there is one answer in two places. It shows on Home until a folder is chosen or the person says
  * "Not now"; it never picks a folder or creates one on its own.
  */

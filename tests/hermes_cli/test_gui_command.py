@@ -1,4 +1,4 @@
-"""Tests for ``hermes gui`` desktop launcher wiring."""
+"""Tests for ``sajurai gui`` desktop launcher wiring."""
 
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ def _make_packaged_executable(root: Path, monkeypatch) -> Path:
     """
     desktop_dir = root / "apps" / "desktop"
     if sys.platform == "darwin":
-        exe = desktop_dir / "release" / "mac-arm64" / "Hermes.app" / "Contents" / "MacOS" / "Simmuse"
+        exe = desktop_dir / "release" / "mac-arm64" / "Hermes.app" / "Contents" / "MacOS" / "Saju Rai"
     elif sys.platform == "win32":
         exe = desktop_dir / "release" / "win-unpacked" / "Hermes.exe"
     else:
@@ -125,14 +125,14 @@ def _staging_dir_from(cmd) -> Path:
 def _packaged_exe_rel() -> Path:
     """Packaged-exe path relative to electron-builder's output dir on THIS host."""
     if sys.platform == "darwin":
-        return Path("mac-arm64") / "Hermes.app" / "Contents" / "MacOS" / "Simmuse"
+        return Path("mac-arm64") / "Hermes.app" / "Contents" / "MacOS" / "Saju Rai"
     if sys.platform == "win32":
         return Path("win-unpacked") / "Hermes.exe"
     return Path("linux-unpacked") / "hermes"
 
 
 def _npm_argv(cmd) -> list:
-    """The npm command line inside a build call. A direct ``hermes desktop`` build holds the
+    """The npm command line inside a build call. A direct ``sajurai desktop`` build holds the
     checkout lock (review C5), so on POSIX it runs under the custody launcher
     (``python -I -S -c <reaper> <fds> npm ...``)."""
     cmd = list(cmd)
@@ -188,7 +188,7 @@ def test_source_launch_reads_bom_electron_path_without_provisioning(tmp_path, mo
 
 def _stamped_macos_bundle(app: Path, asar: bytes) -> Path:
     (app / "Contents" / "MacOS").mkdir(parents=True)
-    (app / "Contents" / "MacOS" / "Simmuse").write_bytes(b"\xcf\xfa\xed\xfe")
+    (app / "Contents" / "MacOS" / "Saju Rai").write_bytes(b"\xcf\xfa\xed\xfe")
     (app / "Contents" / "Resources").mkdir()
     (app / "Contents" / "Resources" / "app.asar").write_bytes(asar)
     (app / "Contents" / "Resources" / "install-stamp.json").write_text('{"updateMechanism": "self"}')
@@ -197,7 +197,7 @@ def _stamped_macos_bundle(app: Path, asar: bytes) -> Path:
 
 @pytest.mark.platforms("macos")
 def test_packaged_launch_opens_the_refreshed_installed_app(tmp_path, monkeypatch):
-    """#52339: Finder and the Dock open the installed Hermes.app, so ``hermes desktop`` must launch
+    """#52339: Finder and the Dock open the installed Hermes.app, so ``sajurai desktop`` must launch
     that copy (brought up to the checkout build) instead of a second bundle under release/."""
     import shutil
 
@@ -220,7 +220,7 @@ def test_packaged_launch_opens_the_refreshed_installed_app(tmp_path, monkeypatch
         main_desktop.cmd_gui(_ns(skip_build=True))
 
     assert exit_info.value.code == 0
-    assert calls == [[str(installed / "Contents" / "MacOS" / "Simmuse")]]
+    assert calls == [[str(installed / "Contents" / "MacOS" / "Saju Rai")]]
     assert (installed / "Contents" / "Resources" / "app.asar").read_bytes() == b"checkout build"
 
 
@@ -305,7 +305,7 @@ def test_gui_brew_install_launches_installed_app_when_present(tmp_path, monkeypa
 
 
 def test_gui_close_preview_flag_forwards_to_packaged_exe(tmp_path, monkeypatch):
-    """`hermes desktop --close-preview` must reach the Electron binary so the
+    """`sajurai desktop --close-preview` must reach the Electron binary so the
     running instance's single-instance handler can close a fullscreened
     preview pane the user cannot otherwise escape (#97213)."""
     root = _make_desktop_tree(tmp_path)
@@ -401,9 +401,9 @@ def _make_signable_app(desktop_dir: Path) -> Path:
     app = desktop_dir / "release" / "mac-arm64" / "Hermes.app"
     _write_info_plist(app, "com.nousresearch.hermes")
     (app / "Contents" / "MacOS").mkdir(parents=True)
-    (app / "Contents" / "MacOS" / "Simmuse").write_text("", encoding="utf-8")
+    (app / "Contents" / "MacOS" / "Saju Rai").write_text("", encoding="utf-8")
 
-    helper = app / "Contents" / "Frameworks" / "Simmuse Helper.app"
+    helper = app / "Contents" / "Frameworks" / "Saju Rai Helper.app"
     _write_info_plist(helper, "com.nousresearch.hermes.helper")
 
     framework = app / "Contents" / "Frameworks" / "Electron Framework.framework"
@@ -484,7 +484,7 @@ def test_setup_tcc_identity_creates_cert_imports_trusts_and_configures(tmp_path,
     )
     monkeypatch.setattr(cli_main.Path, "home", classmethod(lambda cls: tmp_path))
 
-    identity = "Simmuse Local Signing"
+    identity = "Saju Rai Local Signing"
     calls = []
     state = {"trusted": False}
 
@@ -533,7 +533,7 @@ def test_setup_tcc_identity_retries_pkcs12_with_legacy_on_mac_verification_failu
     )
     monkeypatch.setattr(cli_main.Path, "home", classmethod(lambda cls: tmp_path))
 
-    identity = "Simmuse Local Signing"
+    identity = "Saju Rai Local Signing"
     calls = []
     state = {"legacy_exported": False, "trusted": False}
 
@@ -592,7 +592,7 @@ def test_setup_tcc_identity_fails_when_trust_step_fails(tmp_path, monkeypatch, c
 
     monkeypatch.setattr(cli_main.subprocess, "run", fake_run)
 
-    assert main_desktop_tcc._desktop_macos_setup_tcc_identity("Simmuse Local Signing") is False
+    assert main_desktop_tcc._desktop_macos_setup_tcc_identity("Saju Rai Local Signing") is False
 
 
 @pytest.mark.platforms("macos")
@@ -614,7 +614,7 @@ def test_setup_tcc_identity_fails_when_identity_never_becomes_valid(tmp_path, mo
 
     monkeypatch.setattr(cli_main.subprocess, "run", fake_run)
 
-    assert main_desktop_tcc._desktop_macos_setup_tcc_identity("Simmuse Local Signing") is False
+    assert main_desktop_tcc._desktop_macos_setup_tcc_identity("Saju Rai Local Signing") is False
 
 
 @pytest.mark.platforms("macos")
@@ -632,7 +632,7 @@ def test_setup_tcc_identity_skips_generation_when_already_valid(tmp_path, monkey
     def fake_run(cmd, **kwargs):
         calls.append(list(cmd))
         if cmd[:4] == ["/usr/bin/security", "find-identity", "-v", "-p"]:
-            return _fake_proc(cmd, stdout='  1) ABCD "Simmuse Local Signing"\n     1 valid identities found')
+            return _fake_proc(cmd, stdout='  1) ABCD "Saju Rai Local Signing"\n     1 valid identities found')
         return _fake_proc(cmd)
 
     monkeypatch.setattr(cli_main.subprocess, "run", fake_run)
@@ -640,7 +640,7 @@ def test_setup_tcc_identity_skips_generation_when_already_valid(tmp_path, monkey
     monkeypatch.setattr(main_desktop, "_desktop_macos_relaunchable_fixup", lambda d: True)
     monkeypatch.setattr("hermes_cli.config.set_config_value", lambda key, value: None)
 
-    assert main_desktop_tcc._desktop_macos_setup_tcc_identity("Simmuse Local Signing") is True
+    assert main_desktop_tcc._desktop_macos_setup_tcc_identity("Saju Rai Local Signing") is True
 
     # No openssl generation, no security import — only find-identity + config.
     assert not any(c[0] == "/usr/bin/openssl" for c in calls)
@@ -668,7 +668,7 @@ def test_setup_tcc_identity_untrusted_existing_cert_is_repaired(tmp_path, monkey
             # -v never lists the untrusted cert; it only appears once the
             # repair path has run add-trusted-cert.
             if state["trusted"]:
-                return _fake_proc(cmd, stdout='  1) ABCD "Simmuse Local Signing"\n     1 valid identities found')
+                return _fake_proc(cmd, stdout='  1) ABCD "Saju Rai Local Signing"\n     1 valid identities found')
             return _fake_proc(cmd, stdout="     0 valid identities found")
         if cmd[0] == "/usr/bin/security" and cmd[1] == "add-trusted-cert":
             state["trusted"] = True
@@ -680,14 +680,14 @@ def test_setup_tcc_identity_untrusted_existing_cert_is_repaired(tmp_path, monkey
     monkeypatch.setattr(main_desktop, "_desktop_macos_relaunchable_fixup", lambda d: True)
     monkeypatch.setattr("hermes_cli.config.set_config_value", lambda key, value: None)
 
-    assert main_desktop_tcc._desktop_macos_setup_tcc_identity("Simmuse Local Signing") is True
+    assert main_desktop_tcc._desktop_macos_setup_tcc_identity("Saju Rai Local Signing") is True
     assert any(c[0] == "/usr/bin/security" and c[1] == "add-trusted-cert" for c in calls)
 
 
 
 
 def test_cmd_gui_setup_tcc_identity_exits_before_build(tmp_path, monkeypatch):
-    """`hermes desktop --setup-tcc-identity` calls the setup and exits 0/1
+    """`sajurai desktop --setup-tcc-identity` calls the setup and exits 0/1
     without building or launching the app."""
     root = _make_desktop_tree(tmp_path)
     monkeypatch.setattr(cli_main, "PROJECT_ROOT", root)
@@ -696,10 +696,10 @@ def test_cmd_gui_setup_tcc_identity_exits_before_build(tmp_path, monkeypatch):
     with patch("hermes_cli.main_desktop_tcc._desktop_macos_setup_tcc_identity", return_value=True) as mock_setup, \
          patch("hermes_cli.source_build.prepare_source_dependencies") as mock_install, \
          pytest.raises(SystemExit) as exc:
-        cli_main.cmd_gui(_ns(setup_tcc_identity=True, identity="Simmuse Local Signing"))
+        cli_main.cmd_gui(_ns(setup_tcc_identity=True, identity="Saju Rai Local Signing"))
 
     assert exc.value.code == 0
-    mock_setup.assert_called_once_with("Simmuse Local Signing")
+    mock_setup.assert_called_once_with("Saju Rai Local Signing")
     mock_install.assert_not_called()
 
 
@@ -772,7 +772,7 @@ def test_relaunchable_fixup_configured_identity_failure_never_falls_back_to_adho
     )
     monkeypatch.setattr(cli_main.subprocess, "run", fake_run)
     monkeypatch.setattr(main_desktop, "_desktop_macos_has_valid_real_signature", lambda a: False)
-    monkeypatch.setattr(main_desktop, "_desktop_macos_local_signing_identity", lambda: "Simmuse Local Signing")
+    monkeypatch.setattr(main_desktop, "_desktop_macos_local_signing_identity", lambda: "Saju Rai Local Signing")
     # The bundle being re-signed in place is publisher-signed (Team ID): a degraded
     # replacement would orphan its keychain ACLs and TCC grants.
     monkeypatch.setattr(
@@ -806,7 +806,7 @@ def test_relaunchable_fixup_configured_identity_success_still_signs(tmp_path, mo
 
     calls: list[list[str]] = []
     monkeypatch.setattr(main_desktop, "_desktop_macos_has_valid_real_signature", lambda a: False)
-    monkeypatch.setattr(main_desktop, "_desktop_macos_local_signing_identity", lambda: "Simmuse Local Signing")
+    monkeypatch.setattr(main_desktop, "_desktop_macos_local_signing_identity", lambda: "Saju Rai Local Signing")
 
     def fake_local_codesign(app, *, desktop_dir, identity):
         calls.append(["local-codesign", identity])
@@ -819,7 +819,7 @@ def test_relaunchable_fixup_configured_identity_success_still_signs(tmp_path, mo
     )
 
     assert cli_main._desktop_macos_relaunchable_fixup(desktop_dir) is True
-    assert ["local-codesign", "Simmuse Local Signing"] in calls
+    assert ["local-codesign", "Saju Rai Local Signing"] in calls
     assert not any("--deep" in c for c in calls)
     assert not any("delete-generic-password" in c for c in calls)
 
@@ -967,7 +967,7 @@ def test_relaunchable_fixup_failed_identity_uses_pinned_adhoc_before_legacy(tmp_
     """
     root = _make_desktop_tree(tmp_path)
     desktop_dir = root / "apps" / "desktop"
-    exe = desktop_dir / "release" / "mac-arm64" / "Hermes.app" / "Contents" / "MacOS" / "Simmuse"
+    exe = desktop_dir / "release" / "mac-arm64" / "Hermes.app" / "Contents" / "MacOS" / "Saju Rai"
     exe.parent.mkdir(parents=True)
     exe.write_text("", encoding="utf-8")
 
@@ -976,7 +976,7 @@ def test_relaunchable_fixup_failed_identity_uses_pinned_adhoc_before_legacy(tmp_
     monkeypatch.delenv("APPLE_SIGNING_IDENTITY", raising=False)
     monkeypatch.setattr(main_desktop, "_desktop_macos_has_valid_real_signature", lambda _app: False)
     monkeypatch.setattr(
-        main_desktop, "_desktop_macos_local_signing_identity", lambda: "Simmuse Local Signing",
+        main_desktop, "_desktop_macos_local_signing_identity", lambda: "Saju Rai Local Signing",
     )
 
     seen: list[str] = []
@@ -1001,7 +1001,7 @@ def test_relaunchable_fixup_failed_identity_uses_pinned_adhoc_before_legacy(tmp_
     monkeypatch.setattr(main_desktop.subprocess, "run", fake_run)
 
     assert main_desktop._desktop_macos_relaunchable_fixup(desktop_dir) is True
-    assert seen == ["Simmuse Local Signing", "-"]
+    assert seen == ["Saju Rai Local Signing", "-"]
     assert not any(cmd[:5] == ["/usr/bin/codesign", "--force", "--deep", "--sign", "-"] for cmd in calls)
 
 
@@ -1009,7 +1009,7 @@ def test_relaunchable_fixup_legacy_when_pinned_adhoc_also_fails(tmp_path, monkey
     """Legacy deep ad-hoc still runs when identifier-pinned signing fails too."""
     root = _make_desktop_tree(tmp_path)
     desktop_dir = root / "apps" / "desktop"
-    exe = desktop_dir / "release" / "mac-arm64" / "Hermes.app" / "Contents" / "MacOS" / "Simmuse"
+    exe = desktop_dir / "release" / "mac-arm64" / "Hermes.app" / "Contents" / "MacOS" / "Saju Rai"
     exe.parent.mkdir(parents=True)
     exe.write_text("", encoding="utf-8")
     app = exe.parents[2]
@@ -1019,7 +1019,7 @@ def test_relaunchable_fixup_legacy_when_pinned_adhoc_also_fails(tmp_path, monkey
     monkeypatch.delenv("APPLE_SIGNING_IDENTITY", raising=False)
     monkeypatch.setattr(main_desktop, "_desktop_macos_has_valid_real_signature", lambda _app: False)
     monkeypatch.setattr(
-        main_desktop, "_desktop_macos_local_signing_identity", lambda: "Simmuse Local Signing",
+        main_desktop, "_desktop_macos_local_signing_identity", lambda: "Saju Rai Local Signing",
     )
 
     seen: list[str] = []
@@ -1042,7 +1042,7 @@ def test_relaunchable_fixup_legacy_when_pinned_adhoc_also_fails(tmp_path, monkey
     monkeypatch.setattr(main_desktop.subprocess, "run", fake_run)
 
     assert main_desktop._desktop_macos_relaunchable_fixup(desktop_dir) is True
-    assert seen == ["Simmuse Local Signing", "-"]
+    assert seen == ["Saju Rai Local Signing", "-"]
     assert ["/usr/bin/codesign", "--force", "--deep", "--sign", "-", str(app)] in calls
 
 
@@ -1691,7 +1691,7 @@ def test_stop_desktop_processes_locking_build_posix_swap_bypasses_early_return(t
 
 def _stop_spares_the_desktop_driving_this_update(tmp_path, monkeypatch, *, also_posix):
     """A Desktop's own process tree runs this update (a historical Desktop's piped
-    `hermes update` child, or the launch-time tail its backend runs). Stopping that
+    `sajurai update` child, or the launch-time tail its backend runs). Stopping that
     Desktop kills the update with it. Its renderer/GPU/zygote helpers run the same
     exe but are not our ancestors; stopping them leaves a main process that can
     neither draw nor quit. Only an unrelated Desktop from the same release tree is
@@ -1746,7 +1746,7 @@ def _stop_spares_the_desktop_driving_this_update(tmp_path, monkeypatch, *, also_
 
 @pytest.mark.platforms("posix")
 def test_posix_swap_spares_the_desktop_driving_this_update(tmp_path, monkeypatch):
-    """A historical Desktop runs `hermes update` as a piped child and relaunches
+    """A historical Desktop runs `sajurai update` as a piped child and relaunches
     itself afterwards; stopping it breaks the update's stdout (EPIPE)."""
     _stop_spares_the_desktop_driving_this_update(tmp_path, monkeypatch, also_posix=True)
 

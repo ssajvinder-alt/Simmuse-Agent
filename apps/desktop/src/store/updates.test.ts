@@ -483,7 +483,7 @@ describe('checkBackendUpdates', () => {
   })
 })
 
-// The ⌘K "Update Simmuse" row. It used to call applyBackendUpdate() flat, which
+// The ⌘K "Update Saju Rai" row. It used to call applyBackendUpdate() flat, which
 // in local mode aimed at the backend checkout instead of the client and, with
 // no overlay open, showed nothing at all.
 describe('requestActiveUpdate', () => {
@@ -585,7 +585,7 @@ describe('requestActiveUpdate', () => {
       ok: false,
       name: 'hermes-update',
       error: 'dashboard_update_managed_externally',
-      message: 'Simmuse updates are managed outside this dashboard in containerized environments.',
+      message: 'Saju Rai updates are managed outside this dashboard in containerized environments.',
       update_command: ''
     })
 
@@ -598,13 +598,13 @@ describe('requestActiveUpdate', () => {
     expect($backendUpdateApply.get().message).toContain('managed outside this dashboard')
   })
 
-  it('falls back to `hermes update` only when an older backend omits update_command', async () => {
+  it('falls back to `sajurai update` only when an older backend omits update_command', async () => {
     setRemote(true)
     updateHermesSpy.mockResolvedValue({ ok: false, name: 'hermes-update', message: 'Run it yourself.' })
 
     await applyBackendUpdate()
 
-    expect($backendUpdateApply.get().command).toBe('hermes update')
+    expect($backendUpdateApply.get().command).toBe('sajurai update')
   })
 })
 
@@ -1091,7 +1091,7 @@ describe('applyUpdates terminal state', () => {
       guiUpdated: false,
       manualRestart: true,
       sandboxBlocked: true,
-      message: 'Backend updated. Quit and reopen Simmuse to finish.'
+      message: 'Backend updated. Quit and reopen Saju Rai to finish.'
     })
 
     const result = await applyUpdates()

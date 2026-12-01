@@ -16,7 +16,7 @@ export interface PtyBanner {
 
 /** Chat tab opened without the injected login token (loopback mode only). */
 export const PTY_TOKEN_MISSING_BANNER: PtyBanner = {
-  text: "Chat can't connect because this page was opened without a login token. Reload the page, or start it again with `hermes dashboard` in a terminal.",
+  text: "Chat can't connect because this page was opened without a login token. Reload the page, or start it again with `sajurai dashboard` in a terminal.",
   action: 'reload'
 }
 
@@ -27,15 +27,15 @@ const REJECTION_BANNERS: Record<number, PtyBanner> = {
     action: 'reload'
   },
   4403: {
-    text: 'The dashboard refused this chat connection because the page address does not match the server it was opened from. Open the dashboard from the address `hermes dashboard` printed.',
+    text: 'The dashboard refused this chat connection because the page address does not match the server it was opened from. Open the dashboard from the address `sajurai dashboard` printed.',
     action: null
   },
   4404: {
-    text: 'This Simmuse server does not offer the terminal chat. Update Simmuse (`hermes update`) and reload the page.',
+    text: 'This Saju Rai server does not offer the terminal chat. Update Saju Rai (`sajurai update`) and reload the page.',
     action: 'reload'
   },
   4408: {
-    text: 'This Simmuse server only accepts chat from the machine it runs on. Open the dashboard on that machine, or start it with a public bind.',
+    text: 'This Saju Rai server only accepts chat from the machine it runs on. Open the dashboard on that machine, or start it with a public bind.',
     action: null
   }
 }
@@ -49,7 +49,7 @@ export const PTY_RECONNECTING_BANNER = 'Chat connection interrupted. Reconnectin
 
 /** Shown after the last automatic attempt failed (overlay + banner). */
 export const PTY_GAVE_UP_BANNER: PtyBanner = {
-  text: 'Lost connection to the Simmuse dashboard server. If you stopped `hermes dashboard`, start it again; otherwise click Reconnect now.',
+  text: 'Lost connection to the Saju Rai dashboard server. If you stopped `sajurai dashboard`, start it again; otherwise click Reconnect now.',
   action: 'check-server'
 }
 

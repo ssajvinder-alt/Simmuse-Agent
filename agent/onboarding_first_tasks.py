@@ -58,10 +58,10 @@ def _macos(facts: Facts, picks: Mapping[str, Any]) -> bool:
 
 FIRST_TASKS: tuple[FirstTask, ...] = (
     FirstTask(
-        "hermes", "Explain how Simmuse works", lambda facts, picks: False, ("hermes-agent", "claude-design", "p5js"),
-        goal="build a living page that shows how Simmuse works, from this install",
+        "hermes", "Explain how Saju Rai works", lambda facts, picks: False, ("hermes-agent", "claude-design", "p5js"),
+        goal="build a living page that shows how Saju Rai works, from this install",
         steps=(
-            "Use the hermes-agent skill for how Simmuse works. Read no website: everything on the page comes from "
+            "Use the hermes-agent skill for how Saju Rai works. Read no website: everything on the page comes from "
             "that skill and this install.",
             "Read this install: the model, how many skills are installed, the connected apps, and what this chat did "
             "(tools called, skills loaded, their name and picks).",
@@ -139,8 +139,8 @@ FIRST_TASKS: tuple[FirstTask, ...] = (
             "MCP bridge on port 9876. Check again each time they say done.",
             "Offer three scene ideas in one clarify: two that fit them, one that shows off this machine.",
             "First capture their Blender window with get_screenshot_of_window_as_image, copy the image it saved "
-            "over preview.png and open that in the preview pane, so they watch Simmuse work. Then build it in a new "
-            "scene named Simmuse, in camera view, in four calls they can watch: ground and camera, main objects, "
+            "over preview.png and open that in the preview pane, so they watch Saju Rai work. Then build it in a new "
+            "scene named Saju Rai, in camera view, in four calls they can watch: ground and camera, main objects, "
             "materials and light, framing. After each, capture the window over preview.png again; the pane "
             "reloads it.",
             "Render one 1280x720 EEVEE still with render_viewport_to_path, copy the filepath it returns to "

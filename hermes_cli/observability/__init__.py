@@ -1,4 +1,4 @@
-"""First-party Simmuse observability integrations."""
+"""First-party Saju Rai observability integrations."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 
 def observe_lifecycle(hook_name: str, **kwargs: Any) -> None:
-    """Dispatch a Simmuse lifecycle event to built-in observability features."""
+    """Dispatch a Saju Rai lifecycle event to built-in observability features."""
     from . import relay_shared_metrics
 
     try:

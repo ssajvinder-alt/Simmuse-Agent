@@ -1,4 +1,4 @@
-"""Filesystem helpers shared across Simmuse CLI subsystems."""
+"""Filesystem helpers shared across Saju Rai CLI subsystems."""
 
 import os
 import shutil

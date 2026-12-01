@@ -103,7 +103,7 @@ def test_installed_desktop_app_can_be_read_but_never_changed(tmp_path, monkeypat
     monkeypatch.setattr(conftest, "_REAL_INSTALLED_GUI_APPS", [os.path.normcase(os.path.realpath(app))])
     assert plist.read_text(encoding="utf-8") == "unchanged"
     for change in changes:
-        with pytest.raises(pytest.fail.Exception, match="REAL installed Simmuse desktop app"):
+        with pytest.raises(pytest.fail.Exception, match="REAL installed Saju Rai desktop app"):
             change()
     assert plist.read_text(encoding="utf-8") == "unchanged"
 
@@ -219,7 +219,7 @@ def test_checkout_inside_a_guarded_root_is_not_hermes_state():
 @pytest.mark.parametrize("kind", ["environments", "test-environment"])
 def test_pm_generation_dir_around_the_running_venv_is_the_interpreter(tmp_path, kind):
     """scripts/run_tests.sh runs ``<home>/installs/<key>/<kind>/<gen>/venv`` with HOME pointed at the
-    run's fake home, so that venv sits under the guarded root. `hermes update` probes
+    run's fake home, so that venv sits under the guarded root. `sajurai update` probes
     ``<venv>/../hermes_cli/main.py`` (update_owning_install) and must not trip the guard."""
     from tests.home_io_guard import _pm_generation_dirs
 
@@ -235,7 +235,7 @@ def test_hermes_exported_scratch_tmp_is_not_the_test_temp_root(tmp_path):
     """A Hermes-launched shell hands pytest TMPDIR=<home>/cache/scratch (tagged by
     HERMES_SCRATCH_DIR). With that home guarded, honoring it would put the session
     sandbox, basetemp and every tempfile default inside the guarded root; the
-    conftest must drop Simmuse's own export before anything allocates temp space."""
+    conftest must drop Saju Rai's own export before anything allocates temp space."""
     home = tmp_path / "home"
     scratch = home / "cache" / "scratch"
     scratch.mkdir(parents=True)
