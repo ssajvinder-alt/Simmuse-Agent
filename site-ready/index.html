@@ -177,7 +177,7 @@ footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else{sel()}
   });
   var REPO='https://github.com/ssajvinder-alt/Simmuse-Agent.git';
-  var o=location.origin;
+  var o=location.origin+location.pathname.replace(/\/[^\/]*$/,'');
   var c=document.getElementById('cmd');
   if(/^https?:/.test(o)){c.textContent='curl -fsSL '+o+'/install.sh | HERMES_REPO_URL='+REPO+' bash';}
 })();
