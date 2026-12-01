@@ -148,7 +148,7 @@ source ~/.zshrc     # zsh
 
 如果仍然无效，请验证安装位置：
 ```bash
-which hermes
+which sajurai
 ls ~/.local/bin/hermes
 ```
 

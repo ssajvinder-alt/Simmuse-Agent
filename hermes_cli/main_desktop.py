@@ -165,11 +165,11 @@ def _desktop_packaged_executable_in(release_dir: Path) -> Optional[Path]:
         candidates = [
             release_dir / d / n
             for d in ("win-unpacked", "win-ia32-unpacked", "win-arm64-unpacked")
-            for n in ("Simmuse.exe", "Hermes.exe")
+            for n in ("Saju Rai.exe", "Simmuse.exe", "Hermes.exe")
         ]
     else:
         candidates = [
-            release_dir / d / n for d in ("linux-unpacked", "linux-arm64-unpacked") for n in ("hermes", "Simmuse")
+            release_dir / d / n for d in ("linux-unpacked", "linux-arm64-unpacked") for n in ("hermes", "Saju Rai", "Simmuse")
         ]
 
     existing = [p for p in candidates if p.exists()]
@@ -975,7 +975,7 @@ def _running_macos_app_bundles() -> set[Path]:
     bundles: set[Path] = set()
     for proc in psutil.process_iter(["exe"]):
         exe = proc.info.get("exe") or ""
-        if exe.endswith(("/Contents/MacOS/Simmuse", "/Contents/MacOS/Hermes")):
+        if exe.endswith(("/Contents/MacOS/Saju Rai", "/Contents/MacOS/Simmuse", "/Contents/MacOS/Hermes")):
             bundles.add(Path(exe).resolve().parents[2])
     return bundles
 
@@ -1106,7 +1106,7 @@ def _installed_desktop_launch_target(desktop_dir: Path, packaged_executable: Pat
     rebuilt_hash = _app_asar_hash(packaged_executable.parents[2])
     for app in _installed_desktop_apps():
         if rebuilt_hash is not None and _app_asar_hash(app) == rebuilt_hash:
-            return app / "Contents" / "MacOS" / "Simmuse"
+            return next((p for n in ("Saju Rai", "Simmuse") if (p := app / "Contents" / "MacOS" / n).exists()), app / "Contents" / "MacOS" / "Saju Rai")
     return packaged_executable
 
 
@@ -1670,7 +1670,7 @@ def _launch_installed_macos_desktop_app() -> bool:
         (
             p
             for p in (
-                Path("/Applications/Simmuse.app/Contents/MacOS/Simmuse"),
+                Path("/Applications/Saju Rai.app/Contents/MacOS/Saju Rai"), Path("/Applications/Simmuse.app/Contents/MacOS/Simmuse"),
                 Path("/Applications/Hermes.app/Contents/MacOS/Hermes"),
             )
             if p.is_file()

@@ -1,8 +1,8 @@
 """Invariant tests for the plain-language startup messages of the ``hermes`` CLI.
 
 Contracts (not snapshots): a mistyped subcommand names the typo, offers the closest
-match and ``sajurai --help`` without dumping the 70-entry choice list; a rejected
-profile name explains the rule; missing optional dependencies point at ``sajurai update``.
+match and ``hermes --help`` without dumping the 70-entry choice list; a rejected
+profile name explains the rule; missing optional dependencies point at ``hermes update``.
 """
 
 import io
@@ -28,7 +28,7 @@ def _parse_error(argv: list[str]) -> str:
 
 def test_unknown_subcommand_names_typo_suggests_closest_and_hides_choice_list():
     text = _parse_error(["sesions"])
-    assert "'sesions' is not a `hermes` command" in text
+    assert "'sesions' is not a `sajurai` command" in text
     assert "Did you mean: sessions" in text
     assert "sajurai --help" in text
     assert "choose from" not in text

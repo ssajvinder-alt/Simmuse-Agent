@@ -263,7 +263,7 @@ on_signal() {
     # Contract C3: the code is already updated, so the interruption is an owed
     # follow-up on an ok result, never "the update failed".
     FINAL_CODE=0
-    DONE_NOTE="Saju Rai was updated, but the update hand-off was interrupted by $sig before its remaining steps finished. The next launch or hermes update finishes them."
+    DONE_NOTE="Saju Rai was updated, but the update hand-off was interrupted by $sig before its remaining steps finished. The next launch or sajurai update finishes them."
     add_warning "handoff" "interrupted by $sig after the update was committed"
     exit 0
   fi
@@ -1310,27 +1310,27 @@ if [ "$CODE" -eq 0 ]; then FINAL_CODE=0 FINAL_MSG="Update complete." UPDATE_COMM
     # "serve/dashboard ", hermes_cli/update_cmd_fleet_verify.SERVE_ONLY_REASON_PREFIX) names their own
     # command in the log. The hint drops only when EVERY gateway_restart line is serve-only; any other
     # reason, including a raw restart-phase error, keeps it (#141071).
-    case " $OWED_STEPS " in *" gateway_restart "*) OWED_HINT=" Run hermes gateway restart to move the messaging gateway onto the new code now." ;; *) OWED_HINT="" ;; esac
+    case " $OWED_STEPS " in *" gateway_restart "*) OWED_HINT=" Run sajurai gateway restart to move the messaging gateway onto the new code now." ;; *) OWED_HINT="" ;; esac
     GW_REASONS="$(printf '%s\n' "$OUT" | grep "Update follow-up 'gateway_restart' did not finish: ")"
     if [ -n "$GW_REASONS" ] && ! printf '%s\n' "$GW_REASONS" | grep -vq "did not finish: serve/dashboard " \
-      && ! printf '%s\n' "$GW_REASONS" | grep -q "hermes gateway restart"; then
+      && ! printf '%s\n' "$GW_REASONS" | grep -Eq "(hermes|sajurai) gateway restart"; then
       OWED_HINT=""
     fi
     if [ -n "$DONE_NOTE" ]; then DONE_NOTE="$DONE_NOTE Follow-up steps still owed: $OWED_STEPS.$OWED_HINT"
-    else DONE_NOTE="Saju Rai was updated, but some follow-up steps did not finish ($OWED_STEPS). The next launch or hermes update retries them; the update log has the details.$OWED_HINT"; fi
+    else DONE_NOTE="Saju Rai was updated, but some follow-up steps did not finish ($OWED_STEPS). The next launch or sajurai update retries them; the update log has the details.$OWED_HINT"; fi
     add_warning "followup" "owed by the committed update: $OWED_STEPS"
   fi
 elif [ "$CODE" -ne 2 ] && update_committed_after_exit; then
   # Past the commit point: installed, with an owed follow-up (contract C3).
   FINAL_CODE=0 FINAL_MSG="Update complete." UPDATE_COMMITTED=1
   case "$RECEIPT_OUTCOME" in
-    partial) DONE_NOTE="Saju Rai was updated, but one step is left for you: your local source changes may still be parked in git stash. Run hermes update in a terminal for the exact commands." ;;
-    interrupted) DONE_NOTE="Saju Rai was updated, but its post-update steps were interrupted. The next launch or hermes update finishes them." ;;
-    *) DONE_NOTE="Saju Rai was updated, but hermes update exited with code $CODE afterwards. Run hermes update in a terminal to finish any remaining steps." ;;
+    partial) DONE_NOTE="Saju Rai was updated, but one step is left for you: your local source changes may still be parked in git stash. Run sajurai update in a terminal for the exact commands." ;;
+    interrupted) DONE_NOTE="Saju Rai was updated, but its post-update steps were interrupted. The next launch or sajurai update finishes them." ;;
+    *) DONE_NOTE="Saju Rai was updated, but sajurai update exited with code $CODE afterwards. Run sajurai update in a terminal to finish any remaining steps." ;;
   esac
   add_warning "update" "hermes update exited $CODE after the commit point (receipt outcome: $RECEIPT_OUTCOME)"
 else
-  FINAL_CODE="$CODE" FINAL_MSG="Update failed (exit $CODE). Run hermes debug share in a terminal to send a report."
+  FINAL_CODE="$CODE" FINAL_MSG="Update failed (exit $CODE). Run sajurai debug share in a terminal to send a report."
   # Name the failing layer where the user can see it: the updater's own tail
   # rides the result file and the shim message (empty output keeps the
   # original generic copy, byte-identical).

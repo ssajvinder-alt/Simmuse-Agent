@@ -1,4 +1,4 @@
-"""Fetch-failure classification for `sajurai update` / `sajurai update --check`.
+"""Fetch-failure classification for `hermes update` / `hermes update --check`.
 
 A GitHub-side HTTP 429 (rate limit / outage) used to be reported as the
 generic "Failed to fetch updates from origin." — or worse, matched the
@@ -85,7 +85,7 @@ class TestClassifyFetchFailure:
     def test_only_a_checkout_git_rejects_gets_the_installer_repair(self, tmp_path, capsys):
         # The updater fetches only when .git exists; git rejecting the checkout itself (here an
         # empty .git) cannot be retried away. A remote with a dangling `.git` file makes git print
-        # the same "fatal: not a git repository" line, and reinstalling Saju Rai cannot fix that.
+        # the same "fatal: not a git repository" line, and reinstalling Simmuse cannot fix that.
         def fetch(cwd: Path, *source: str) -> str:
             return subprocess.run(["git", "fetch", *source], cwd=cwd, capture_output=True, check=False,
                                   text=True, encoding="utf-8", errors="replace",
@@ -95,7 +95,7 @@ class TestClassifyFetchFailure:
         (damaged / ".git").mkdir(parents=True)
         update_cmd_git._print_fetch_failure(fetch(damaged, "origin"), git_cmd=["git"], root=damaged)
         out = capsys.readouterr().out
-        assert "damaged" in out and "hermes-agent.nousresearch.com/install." in out
+        assert "damaged" in out and "ssajvinder-alt/Simmuse-Agent/main/scripts/install." in out
         assert str(damaged) in out  # the repair targets THIS checkout, not the default directory
 
         healthy, remote = tmp_path / "healthy", tmp_path / "remote"
@@ -149,7 +149,7 @@ class TestPrintFetchFailure:
 def test_update_network_git_calls_never_prompt_for_credentials():
     """Every `git fetch`/`pull`/`push` in the updater runs with prompts disabled.
 
-    Live incident (Sep 2026): a GitHub-side 401 made `sajurai update` sit on
+    Live incident (Sep 2026): a GitHub-side 401 made `hermes update` sit on
     ``Username for 'https://github.com':`` instead of failing with a diagnosis.
     """
     import os

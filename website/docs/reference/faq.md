@@ -140,7 +140,7 @@ source ~/.zshrc     # zsh
 
 If it still doesn't work, verify the install location:
 ```bash
-which hermes
+which sajurai
 ls ~/.local/bin/hermes
 ```
 

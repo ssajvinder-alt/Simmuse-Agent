@@ -34,7 +34,7 @@ fireworks = FireworksProfile(
     # Attribution headers (canonical Saju Rai set); via default_headers so they
     # survive switch_model and credential rotation.
     default_headers=LazyHeaders({
-        "HTTP-Referer": "https://sajurai.com",
+        "HTTP-Referer": "https://hermes-agent.nousresearch.com",
         "X-Title": "Saju Rai",
         "User-Agent": lambda: hermes_user_agent("HermesAgent"),
     }),

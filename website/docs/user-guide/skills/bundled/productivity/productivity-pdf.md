@@ -59,7 +59,7 @@ Create PDFs from structured specs, build and fill AcroForm forms (with layout li
   exact block in every document skill so they all share one environment:
 
   ```bash
-  python -c "import pypdf, reportlab, pdfplumber" 2>/dev/null && PY=python || if command -v hermes >/dev/null 2>&1; then
+  python -c "import pypdf, reportlab, pdfplumber" 2>/dev/null && PY=python || if command -v sajurai >/dev/null 2>&1; then
     PY="$(sajurai pm environment documents --extra documents --extra documents-pdf)"
   else
     PY="$HOME/.cache/hermes-docs-venv/bin/python"

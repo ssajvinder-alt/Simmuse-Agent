@@ -15,7 +15,7 @@ from datetime import UTC
 # Attribution headers (same values as OpenRouter / Vercel / Fireworks); via
 # default_headers so they survive model switches and credential rotation.
 _ATTRIBUTION_HEADERS = {
-    "HTTP-Referer": "https://sajurai.com",
+    "HTTP-Referer": "https://hermes-agent.nousresearch.com",
     "X-Title": "Saju Rai",
     "User-Agent": lambda: hermes_user_agent("HermesAgent"),
 }

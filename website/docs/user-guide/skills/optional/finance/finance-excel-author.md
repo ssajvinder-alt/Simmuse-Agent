@@ -52,7 +52,7 @@ microsoft-office/pdf skills. Never `pip install` into the interpreter that
 runs Saju Rai:
 
 ```bash
-python -c "import openpyxl" 2>/dev/null && PY=python || if command -v hermes >/dev/null 2>&1; then
+python -c "import openpyxl" 2>/dev/null && PY=python || if command -v sajurai >/dev/null 2>&1; then
   PY="$(sajurai pm environment documents --extra documents --extra documents-pdf)"
 else
   PY="$HOME/.cache/hermes-docs-venv/bin/python"

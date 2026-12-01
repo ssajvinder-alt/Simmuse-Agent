@@ -320,8 +320,7 @@ def _is_our_wrapper(path: Path) -> bool:
     """True when *path* reads as a Hermes-generated wrapper (``sajurai -p`` in its head)."""
     try:
         with open(path, encoding="utf-8-sig") as f:
-            head = f.read(_WRAPPER_READ_LIMIT)
-            return "hermes -p" in head or "sajurai -p" in head
+            return "sajurai -p" in (head := f.read(_WRAPPER_READ_LIMIT)) or "hermes -p" in head
     except Exception:
         return False
 
@@ -624,10 +623,9 @@ def build_alias_map() -> dict[str, str]:
                 content = f.read(_WRAPPER_READ_LIMIT)
         except (OSError, UnicodeDecodeError):
             continue  # UnicodeDecodeError = a binary on PATH, not a wrapper
-        found = [(i, p) for p in prefixes if (i := content.find(p)) != -1]
-        if not found:
+        idx, prefix = min(((i, p) for p in prefixes if (i := content.find(p)) != -1), default=(-1, ""))
+        if idx == -1:
             continue
-        idx, prefix = min(found)
         rest = content[idx + len(prefix):]
         # Profile id is the first whitespace-delimited token after the flag.
         canon = rest.split(None, 1)[0].strip() if rest.strip() else ""

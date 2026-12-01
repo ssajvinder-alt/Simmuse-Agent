@@ -144,7 +144,7 @@ Stop the source runtime, leave its activation, and open the packaged app.
 Inspect which CLI command resolves before using `sajurai` again:
 
 ```bash
-command -v hermes
+command -v sajurai
 ```
 
 On Windows, use `Get-Command hermes -All`. Do not replace an unrelated command
