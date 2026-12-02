@@ -1,3 +1,6 @@
+// >>> WhatsApp Studio route entry (self-registering; remove this line to drop the page) <<<
+import '@/app/studio/whatsapp/route-entry'
+
 import { useStore } from '@nanostores/react'
 import { atom, computed } from 'nanostores'
 import type { CSSProperties, ReactElement, PointerEvent as ReactPointerEvent } from 'react'
