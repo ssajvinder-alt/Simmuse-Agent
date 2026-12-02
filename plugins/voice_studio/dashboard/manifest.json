@@ -1,0 +1,12 @@
+{
+  "name": "voice_studio",
+  "label": "Voice Studio",
+  "description": "Backend for the desktop Voice Agent Builder: agent definitions, STT/LLM/TTS test turns with per-stage latency, telephony adapter seam (mock).",
+  "icon": "Mic",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/voice-studio",
+    "hidden": true
+  },
+  "api": "plugin_api.py"
+}

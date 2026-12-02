@@ -118,6 +118,7 @@ import { terminalPaletteToggle } from '../right-sidebar/terminal/reveal-focus'
 import { $workspaceIsPage, WORKSPACE_PAGE_HEADER_AREA } from '../routes'
 import { Butterbar } from '../shell/butterbar'
 import { TermsButterbar } from '../shell/terms-butterbar'
+import { voiceStudioRoute } from '../studio/voice/route'
 
 import { BASIC_TREE, DEFAULT_TREE, registerLayoutPresets } from './layout-presets'
 import { bindLayoutSides } from './layout-sides'
@@ -672,6 +673,10 @@ registerPaneCloser('logs', () => $logsOpen.set(false))
 registerPaneOpener('logs', () => $logsOpen.set(true))
 syncLogsPane($logsOpen.get())
 $logsOpen.listen(syncLogsPane)
+
+// ── STUDIO / VOICE: the Voice Agent Builder page's only core entry (/voice-studio). ──
+// Everything else lives in app/studio/voice/. The Studio sidebar section links to VOICE_STUDIO_ROUTE.
+registry.register(voiceStudioRoute)
 
 registry.register(
   paletteToggle({
