@@ -134,6 +134,7 @@ const sidebars: SidebarsConfig = {
             'user-guide/features/browser',
             'user-guide/features/credential-vault',
             'user-guide/features/computer-use',
+            'user-guide/features/meta-studio',
             'user-guide/features/bot-screen',
             'user-guide/features/vision',
             'user-guide/features/image-generation',
