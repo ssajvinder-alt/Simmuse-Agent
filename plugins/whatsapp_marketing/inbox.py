@@ -40,7 +40,6 @@ def record_inbound(phone: str, wamid: str, kind: str, body: str, at: float, camp
     sender becomes a contact with NO consent; the message only opens the 24-hour reply window."""
     with store.connect() as conn:
         contact_id, _ = contacts.upsert_contact(conn, phone, name)
-        row = {"id": contact_id}
         cur = conn.execute(
             "INSERT OR IGNORE INTO inbox (contact_id, phone, direction, wamid, kind, body, at, campaign_id) "
             "VALUES (?,?,'in',?,?,?,?,?)", (contact_id, phone, wamid or None, kind, body, at, campaign_id))

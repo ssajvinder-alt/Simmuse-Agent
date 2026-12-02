@@ -780,7 +780,10 @@ class WhatsAppCloudAdapter(WhatsAppBehaviorMixin, BasePlatformAdapter):
             return
         for entry in payload.get("entry") or []:
             for change in (entry.get("changes") or []) if isinstance(entry, dict) else []:
-                if not isinstance(change, dict) or change.get("field") != "messages":
+                if not isinstance(change, dict):
+                    continue
+                claimed = await self._notify_webhook_observers(change, entry)
+                if change.get("field") != "messages":
                     continue  # account_alerts, template_status_update, … — not message ingress
                 value = change.get("value") or {}
                 if not isinstance(value, dict):
@@ -805,11 +808,17 @@ class WhatsAppCloudAdapter(WhatsAppBehaviorMixin, BasePlatformAdapter):
                     if isinstance(contact, dict) and (wa_id := str(contact.get("wa_id") or "").strip())
                 }
                 for raw_message in value.get("messages") or []:
-                    if isinstance(raw_message, dict):
+                    if isinstance(raw_message, dict) and str(raw_message.get("id") or "") not in claimed:
                         await self._ingest_message(raw_message, contacts_by_waid, metadata)
                 for status in value.get("statuses") or []:
                     if isinstance(status, dict):
                         logger.debug("[whatsapp_cloud] status %s for %s", status.get("status"), status.get("id"))
+
+    async def _notify_webhook_observers(self, change: dict[str, Any], entry: dict[str, Any]) -> set[str]:
+        """Hand a raw ``changes`` entry to registered observers (whatsapp-marketing); the ids they
+        return were consumed (e.g. an opt-out keyword) and skip agent dispatch."""
+        from gateway.platforms.whatsapp_common import run_webhook_observers
+        return await asyncio.to_thread(run_webhook_observers, change, entry)
 
     async def _ingest_message(self, raw_message: dict[str, Any], contacts_by_waid: dict[str, str], metadata: dict[str, Any]) -> None:
         """Dedup → build event → handle_message. Neither build nor dispatch errors may
