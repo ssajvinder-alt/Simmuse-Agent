@@ -33,6 +33,7 @@ import type { PluginUpdateTranslations } from './types_plugin_update'
 import type { SidebarProjectsTranslations } from './types_projects'
 import type { RightSidebarTranslations } from './types_right_sidebar'
 import type { SharedMetricsTranslations } from './types_shared_metrics'
+import type { StudioTranslations } from './types_studio'
 import type { ThemePickerCopy } from './types_theme_picker'
 import type { UninstallSectionTranslations } from './types_uninstall_section'
 import type { UpdateChannelCopy } from './types_update_channel'
@@ -427,6 +428,8 @@ export interface Translations extends NoticeTranslations {
   }
 
   boot: BootTranslations
+
+  studio: StudioTranslations
 
   notifications: {
     sharedProfileWarning: string
