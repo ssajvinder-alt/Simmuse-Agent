@@ -70,7 +70,8 @@ def next_step_index(definition: dict[str, Any], step_index: int, turns_in_step: 
 
 
 def run_turn(definition: dict[str, Any], *, audio: P.AudioClip | None = None, text: str | None = None,
-             history: list[dict[str, str]] | None = None, step_index: int = 0) -> dict[str, Any]:
+             history: list[dict[str, str]] | None = None, step_index: int = 0,
+             turns_in_step: int = 0) -> dict[str, Any]:
     """Execute one turn. Raises ``ProviderError`` only when STT/LLM fail (nothing to return)."""
     defaults = configured_defaults()
     pick = {s: definition["providers"].get(s) or defaults[s] for s in P.STAGES}
@@ -122,4 +123,6 @@ def run_turn(definition: dict[str, Any], *, audio: P.AudioClip | None = None, te
         "fallbacks": fallbacks,
         "errors": errors,
         "step_index": step,
+        # Where the call stands after this turn (auto-advances when the step's max_turns is reached).
+        "next_step_index": next_step_index(definition, step, turns_in_step + 1) if step is not None else None,
     }

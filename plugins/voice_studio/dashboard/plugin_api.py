@@ -36,6 +36,7 @@ class TurnRequest(BaseModel):
     audio_mime: str = "audio/webm"
     history: list[dict[str, str]] = Field(default_factory=list)
     step_index: int = 0
+    turns_in_step: int = 0
 
 
 class CallBody(BaseModel):
@@ -145,7 +146,7 @@ async def turn(req: TurnRequest) -> dict[str, Any]:
     try:
         result = await asyncio.to_thread(
             pipeline.run_turn, definition, audio=audio, text=req.text, history=req.history,
-            step_index=req.step_index)
+            step_index=req.step_index, turns_in_step=req.turns_in_step)
     except providers.ProviderError as exc:
         raise _bad(exc, 502) from exc
     result["opening"] = D.opening_lines(definition)

@@ -112,6 +112,12 @@ def test_flow_auto_advances_after_max_turns():
     assert pipeline.next_step_index(d, 1, 50) == 1
 
 
+def test_turn_reports_next_flow_step(mock_defaults):
+    d = D.normalize({"name": "Ada", "flow": [{"id": "a", "max_turns": 2}, {"id": "b"}]})
+    assert pipeline.run_turn(d, text="hi", step_index=0, turns_in_step=0)["next_step_index"] == 0
+    assert pipeline.run_turn(d, text="hi", step_index=0, turns_in_step=1)["next_step_index"] == 1
+
+
 def test_rest_crud_import_export_roundtrip(client):
     saved = client.put(f"{URL}/agents/ada", json={"name": "Ada", "persona": "p"}).json()
     exported = client.get(f"{URL}/agents/ada/export").json()
