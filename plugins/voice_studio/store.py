@@ -27,7 +27,7 @@ def list_agents() -> list[dict[str, Any]]:
     out = []
     for path in sorted(agents_dir().glob("*.json")):
         try:
-            out.append(json.loads(path.read_text(encoding="utf-8")))
+            out.append(json.loads(path.read_text(encoding="utf-8-sig")))
         except (OSError, ValueError):
             continue  # a hand-edited broken file must not hide the other agents
     return sorted(out, key=lambda d: d.get("updated_at", 0), reverse=True)
@@ -35,7 +35,7 @@ def list_agents() -> list[dict[str, Any]]:
 
 def get_agent(agent_id: str) -> dict[str, Any] | None:
     try:
-        return json.loads(_path(agent_id).read_text(encoding="utf-8"))
+        return json.loads(_path(agent_id).read_text(encoding="utf-8-sig"))
     except FileNotFoundError:
         return None
 
