@@ -1,28 +1,57 @@
-name: Simmuse Installers
+name: Saju Rai Installers
 
 # Builds downloadable desktop installers from this repository's own code and
-# attaches them to a GitHub release, so https://simmuse.pro can link to them.
+# attaches them to a DRAFT GitHub release, so the download page can link to them.
 #
-# Run it by hand: Actions -> "Simmuse Installers" -> Run workflow, and give a
-# release tag such as v0.1.0. It creates the tag and a PRE-RELEASE with the
-# files attached. Review the pre-release, then publish it from the Releases page.
+# Triggers:
+#   - push of a tag such as v0.1.0: builds every platform and leaves a draft
+#     pre-release. Review it on the Releases page, then publish it by hand.
+#   - Actions -> "Saju Rai Installers" -> Run workflow, with a release tag. Tick
+#     "publish" to publish the pre-release once every file is attached;
+#     otherwise it stays a draft.
 #
-# These builds are UNSIGNED. They need no Apple, Azure or Cloudflare accounts:
-#   - macOS: DMG + ZIP, for Apple silicon and Intel Macs. First launch needs right-click -> Open (Gatekeeper).
-#   - Linux: AppImage.
-#   - Windows: sideload MSIX. An unsigned MSIX will not install until it is
-#     signed with a certificate the user trusts, so this job is best-effort
-#     and never blocks the macOS and Linux files.
-# Signed and notarized releases use desktop-bundled-release.yml, which needs
-# the project's signing and storage secrets.
+# Every job also uploads its installers as workflow artifacts (installers-<os>),
+# whether or not a release is made.
+#
+# Files per runner:
+#   - macOS (macos-latest = Apple silicon, macos-15-intel = Intel): DMG + ZIP.
+#   - Linux (ubuntu-latest): AppImage. (deb is not built: the pinned bundle driver packages
+#     AppImage only, see scripts/bundles/desktop.py.)
+#   - Windows (windows-latest): sideload MSIX. This repository packages Windows as
+#     MSIX, not NSIS (apps/desktop/BUILDING.md); an MSIX only installs once it is
+#     signed with a certificate the user trusts, so this job is best-effort and
+#     never blocks the macOS and Linux files.
+#
+# Builds succeed UNSIGNED with no secrets. Signing is optional and gated on
+# repository secrets:
+#   macOS signing + notarization (all five must exist, else the build is unsigned):
+#     CSC_LINK            base64 of the Developer ID Application .p12
+#     CSC_KEY_PASSWORD    password of that .p12
+#     APPLE_API_KEY_P8    contents of the App Store Connect API key (.p8)
+#     APPLE_API_KEY_ID    key id of that API key
+#     APPLE_API_ISSUER    issuer id of that API key
+#   Windows: Azure Trusted Signing needs an OIDC login plus the AZURE_* repository
+#   variables and is only wired into desktop-bundled-release.yml, the project's
+#   fully signed release pipeline (it also needs the R2 and Store secrets listed
+#   there). This workflow leaves the MSIX unsigned.
+#   Linux: not signed.
+# See website/docs/getting-started/download.md for the user-facing steps.
 
 on:
+  push:
+    tags:
+      - 'v[0-9]*'
   workflow_dispatch:
     inputs:
       tag:
         description: Release tag to create, for example v0.1.0
         required: true
         type: string
+      publish:
+        description: Publish the pre-release when every file is attached (otherwise it stays a draft)
+        required: false
+        default: false
+        type: boolean
       platforms:
         description: 'Which installers to build now: all, or a comma list of mac-arm, mac-intel, linux, windows (use none to only publish)'
         required: false
@@ -38,7 +67,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: simmuse-installers-${{ inputs.tag }}
+  group: saju-rai-installers-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -51,13 +80,13 @@ jobs:
     steps:
       - id: plan
         env:
-          PLATFORMS: ${{ inputs.platforms }}
+          PLATFORMS: ${{ inputs.platforms || 'all' }}
         run: |
           all='[
-            {"key":"mac-arm","name":"macOS (Apple silicon)","os":"macos-15","shell":"bash","best-effort":false},
+            {"key":"mac-arm","name":"macOS (Apple silicon)","os":"macos-latest","shell":"bash","best-effort":false},
             {"key":"mac-intel","name":"macOS (Intel)","os":"macos-15-intel","shell":"bash","best-effort":false},
-            {"key":"linux","name":"Linux (x64)","os":"ubuntu-24.04","shell":"bash","best-effort":false},
-            {"key":"windows","name":"Windows (x64)","os":"windows-2022","shell":"pwsh","best-effort":true}
+            {"key":"linux","name":"Linux (x64)","os":"ubuntu-latest","shell":"bash","best-effort":false},
+            {"key":"windows","name":"Windows (x64)","os":"windows-latest","shell":"pwsh","best-effort":true}
           ]'
           want=$(printf '%s' "${PLATFORMS:-all}" | tr -d ' ')
           if [ "$want" = all ]; then
@@ -90,15 +119,48 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Signing is optional. Only when every Apple secret exists does the macOS build
+      # get --sign; with none (or a partial set) it builds unsigned and still succeeds.
+      - name: Check for macOS signing secrets
+        id: signing
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          if [ -n "$CSC_LINK" ] && [ -n "$CSC_KEY_PASSWORD" ] && [ -n "$APPLE_API_KEY_P8" ] \
+             && [ -n "$APPLE_API_KEY_ID" ] && [ -n "$APPLE_API_ISSUER" ]; then
+            # notarytool takes a file path for the key, not its contents.
+            printf '%s\n' "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/apple-api-key.p8"
+            echo "APPLE_API_KEY=$RUNNER_TEMP/apple-api-key.p8" >> "$GITHUB_ENV"
+            echo "sign=--sign" >> "$GITHUB_OUTPUT"
+            echo "macOS signing secrets found: the build will be signed and notarized."
+          else
+            echo "sign=" >> "$GITHUB_OUTPUT"
+            echo "::notice::macOS signing secrets not set: building unsigned."
+          fi
+
       # A build can fail for reasons that have nothing to do with the code (a dropped
       # download, a flaky runner). Try twice from a clean output folder before giving up.
       - name: Build installers (macOS, Linux)
         if: runner.os != 'Windows'
         shell: bash
+        env:
+          SIGN_ARG: ${{ steps.signing.outputs.sign }}
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
           for attempt in 1 2; do
             rm -rf apps/desktop/release
-            if scripts/build-bundle.sh; then exit 0; fi
+            # SIGN_ARG is empty or --sign, so it must stay unquoted.
+            # shellcheck disable=SC2086
+            if scripts/build-bundle.sh $SIGN_ARG; then exit 0; fi
             echo "::warning::build attempt $attempt failed"
           done
           echo "::error::build failed twice"; exit 1
@@ -150,7 +212,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Create pre-release
+    name: Create draft release
     needs: [plan, build]
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.build.result != 'cancelled' }}
     runs-on: ubuntu-24.04
@@ -176,10 +238,11 @@ jobs:
           run-id: ${{ inputs.reuse_run_id }}
           github-token: ${{ github.token }}
 
-      - name: Create the pre-release
+      - name: Create the draft release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+          PUBLISH: ${{ inputs.publish && 'true' || 'false' }}
           TARGET: ${{ github.sha }}
         run: |
           set -euo pipefail
@@ -195,10 +258,11 @@ jobs:
           [ -n "$(ls -A installers)" ] || { echo "every installer is over the 2 GiB release-file limit" >&2; exit 1; }
           (cd installers && sha256sum * > SHA256SUMS.txt)
           ls -lh installers too-big
-          notes="Unsigned pre-release build of Simmuse for testing. See TESTER_GUIDE.md.
+          notes="Pre-release build of Saju Rai for testing. See TESTER_GUIDE.md. Files are unsigned unless the maintainer added signing secrets.
 
           - macOS: open the DMG, then right-click the app and choose Open on first launch (Gatekeeper).
           - Linux: make the AppImage executable and run it.
+          - Windows: the MSIX needs a trusted signing certificate to install; otherwise use the command-line installer.
           - Verify downloads against SHA256SUMS.txt."
           if [ -n "$(ls -A too-big)" ]; then
             notes="$notes
@@ -210,6 +274,7 @@ jobs:
           ls installers | grep -q 'mac-arm64.*\.dmg$' || missing="$missing macOS-Apple-silicon"
           ls installers | grep -q 'mac-x64.*\.dmg$'   || missing="$missing macOS-Intel"
           ls installers | grep -q '\.AppImage$'       || missing="$missing Linux"
+          ls installers | grep -q '\.msix$'          || missing="$missing Windows"
           if [ -n "$missing" ]; then
             notes="$notes
 
@@ -220,12 +285,16 @@ jobs:
           # then publish it, so a half-uploaded release is never visible.
           if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$TARGET" \
-              --draft --prerelease --title "Simmuse $TAG" --notes "$notes"
+              --draft --prerelease --title "Saju Rai $TAG" --notes "$notes"
           fi
           retry gh release upload "$TAG" installers/* --clobber --repo "$GITHUB_REPOSITORY"
           # Confirm every file really arrived.
           uploaded=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sort)
           expected=$(ls installers | sort)
           [ "$uploaded" = "$expected" ] || { echo "::error::release assets do not match what was built"; diff <(echo "$expected") <(echo "$uploaded") || true; exit 1; }
-          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease \
-            --title "Simmuse $TAG" --notes "$notes"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "Saju Rai $TAG" --notes "$notes"
+          # A tag push, or a dispatch without "publish", leaves the release as a draft for review.
+          if [ "$PUBLISH" = true ]; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease
+          fi
