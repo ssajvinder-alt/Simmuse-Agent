@@ -5,8 +5,6 @@ actions, and no model tool reaches them. Handlers are sync ``def`` so FastAPI ru
 Graph calls on its thread pool.
 """
 
-from __future__ import annotations
-
 import functools
 from datetime import datetime
 from typing import Any, Callable, Optional

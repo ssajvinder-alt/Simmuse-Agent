@@ -52,10 +52,10 @@ def _consume_state(state: str) -> bool:
 def parse_redirect(redirect: str) -> tuple[str, str]:
     """``(code, state)`` from the full redirect URL the user pastes back (or a bare ``code``)."""
     parsed = parse_qs(urlparse(redirect.strip()).query)
-    if not parsed.get("code"):
-        raise ValueError("The pasted address has no 'code' parameter; paste the full URL from the address bar.")
     if parsed.get("error"):
         raise ValueError(f"Meta reported: {parsed.get('error_description', parsed['error'])[0]}")
+    if not parsed.get("code"):
+        raise ValueError("The pasted address has no 'code' parameter; paste the full URL from the address bar.")
     return parsed["code"][0], (parsed.get("state") or [""])[0]
 
 
