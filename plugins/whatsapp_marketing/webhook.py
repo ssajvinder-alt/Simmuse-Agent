@@ -148,11 +148,12 @@ def _has_campaign_history(phone: str) -> bool:
 
 
 def _attribute_reply(phone: str, at: float) -> Optional[int]:
-    """Mark the contact's latest recent campaign message as replied; returns its campaign id."""
+    """Mark the contact's latest recent campaign message as replied; returns its campaign id.
+    Meta timestamps are whole seconds, so allow one second of rounding against ``sent_at``."""
     with store.connect() as conn:
         row = conn.execute(
             "SELECT id, campaign_id FROM campaign_messages WHERE phone=? AND sent_at IS NOT NULL AND sent_at<=? AND sent_at>=? "
-            "ORDER BY sent_at DESC LIMIT 1", (phone, at, at - REPLY_ATTRIBUTION_WINDOW)).fetchone()
+            "ORDER BY sent_at DESC LIMIT 1", (phone, at + 1, at - REPLY_ATTRIBUTION_WINDOW)).fetchone()
         if row is None:
             return None
         conn.execute("UPDATE campaign_messages SET replied_at=COALESCE(replied_at, ?) WHERE id=?", (at, row["id"]))
