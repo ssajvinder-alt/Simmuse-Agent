@@ -191,7 +191,8 @@ test('a channel that copies the stable identity packages and runs as the regular
   assert.equal(
     applyDesktopIdentity(
       {
-        getPath: (): string => assert.fail('stable userData must not be relocated'),
+        // Read-only: stable only looks for legacy state to migrate; it never sets a path.
+        getPath: (): string => path.join(os.tmpdir(), 'channel-build-version-absent', 'Saju Rai'),
         setPath: (): void => assert.fail('stable userData must not be relocated'),
         setName: (): void => assert.fail('stable name must not change')
       },

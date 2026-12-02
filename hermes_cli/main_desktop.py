@@ -159,7 +159,7 @@ def _desktop_packaged_executable_in(release_dir: Path) -> Optional[Path]:
     stage-and-swap staging dir (#86443).
     """
     if sys.platform == "darwin":
-        # The bundle holds one executable, named after the product (Simmuse, formerly Hermes).
+        # The bundle holds one executable, named after the product (Saju Rai, formerly Simmuse and Hermes).
         candidates = list(release_dir.glob("mac*/*.app/Contents/MacOS/*"))
     elif sys.platform == "win32":
         candidates = [

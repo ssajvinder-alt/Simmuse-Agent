@@ -48,9 +48,9 @@ export default function Success() {
           }
         >
           <span>
-            <span>Simmuse is ready</span>
+            <span>Saju Rai is ready</span>
           </span>
-          <span aria-hidden="true">Simmuse is ready</span>
+          <span aria-hidden="true">Saju Rai is ready</span>
         </p>
 
         <p className="m-0 text-center text-base leading-normal tracking-tight text-muted-foreground">

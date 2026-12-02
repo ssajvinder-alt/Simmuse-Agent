@@ -8,9 +8,9 @@ import Welcome from './routes/welcome'
 import { $bootstrap, $route, initialize } from './store'
 
 /*
- * App shell — Simmuse Setup.
+ * App shell — Saju Rai Setup.
  *
- * No header chrome (the OS title bar already says "Simmuse Setup"; an
+ * No header chrome (the OS title bar already says "Saju Rai Setup"; an
  * in-window repeat of the H mark + words was redundant slop).
  *
  * Route state lives in a single $route atom — 4 screens, no react-router.

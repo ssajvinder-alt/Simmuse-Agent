@@ -76,7 +76,7 @@ def test_how_simmuse_works_uses_this_install_reads_no_website_and_builds_three_s
     # Saju Rai does not send the first task to another company's website.
     assert "nousresearch" not in text.lower() and "web_extract" not in text
     assert "Read no website" in text and "from this install" in text
-    assert all(f"Screen {n}" in text for n in (1, 2, 3)) and "~/Simmuse/first-task/" in text
+    assert all(f"Screen {n}" in text for n in (1, 2, 3)) and "~/SajuRai/first-task/" in text
 
 
 @pytest.mark.parametrize("facts", [MAC, PC, Facts(os="linux"), Facts(os="linux", facts_source="remote")],
@@ -127,7 +127,7 @@ def test_plan_my_week_asks_for_three_goals_and_saves_a_file_it_names():
 
     assert text.startswith('They picked "Plan my week from three goals". Your job: ')
     assert "three goals" in text and "Never invent goals" in text
-    assert "week-plan.md" in text and "~/Simmuse/first-task/" in text
+    assert "week-plan.md" in text and "~/SajuRai/first-task/" in text
     assert "you said where the file is" in text
     assert "Load these skills with skill_view first: weekly-review-planning, humanizer." in text
 

@@ -51,11 +51,11 @@ export default function ProgressScreen({ bootstrap }: ProgressProps) {
   }, [bootstrap.status])
 
   const isUpdate = mode === 'update'
-  const title = bootstrap.status === 'completed' ? 'Done' : isUpdate ? 'Updating Simmuse' : 'Setting up Simmuse Agent'
+  const title = bootstrap.status === 'completed' ? 'Done' : isUpdate ? 'Updating Saju Rai' : 'Setting up Saju Rai Agent'
 
   const description = isUpdate
-    ? 'Simmuse is updating to the latest version — this only takes a moment.'
-    : 'This is a one-time setup. The Simmuse installer is downloading dependencies and configuring your machine. Subsequent launches will skip this step.'
+    ? 'Saju Rai is updating to the latest version — this only takes a moment.'
+    : 'This is a one-time setup. The Saju Rai installer is downloading dependencies and configuring your machine. Subsequent launches will skip this step.'
 
   const pct = Math.round(progress.fraction * 100)
 
