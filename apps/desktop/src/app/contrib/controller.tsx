@@ -118,6 +118,7 @@ import { terminalPaletteToggle } from '../right-sidebar/terminal/reveal-focus'
 import { $workspaceIsPage, WORKSPACE_PAGE_HEADER_AREA } from '../routes'
 import { Butterbar } from '../shell/butterbar'
 import { TermsButterbar } from '../shell/terms-butterbar'
+import { registerStudio } from '../studio/register'
 
 import { BASIC_TREE, DEFAULT_TREE, registerLayoutPresets } from './layout-presets'
 import { bindLayoutSides } from './layout-sides'
@@ -444,6 +445,7 @@ registry.registerMany([
 ])
 
 registerLayoutPresets()
+registerStudio()
 
 declareDefaultTree(DEFAULT_TREE, BASIC_TREE)
 

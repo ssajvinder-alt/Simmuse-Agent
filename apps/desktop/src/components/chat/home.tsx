@@ -1,5 +1,5 @@
 import { useStore } from '@nanostores/react'
-import { useEffect, useMemo, useState } from 'react'
+import { type CSSProperties, useEffect, useMemo, useState } from 'react'
 import { useInRouterContext, useNavigate } from 'react-router'
 
 import { getToolsets } from '@/api/toolsets'
@@ -303,8 +303,8 @@ function HomeView({ navigate }: { navigate?: OpenSessionNavigate }) {
         <WorkspaceFolderCard className="relative mb-4" />
 
         <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
-          {visibleActions.map(action => (
-            <li key={action.id}>
+          {visibleActions.map((action, index) => (
+            <li data-home-item key={action.id} style={{ '--i': index } as CSSProperties}>
               <Button
                 className="h-auto w-full justify-start gap-3 px-3 py-2.5 text-left"
                 data-starter={action.id}

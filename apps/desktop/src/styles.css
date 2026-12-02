@@ -78,7 +78,8 @@
     .progress-slide,
     .kanban-arc,
     .glyph-spinner__strip,
-    .decode-cursor-blink
+    .decode-cursor-blink,
+    .studio-glyph
   ),
 :root[data-renderer-animations-paused] .arc-border::before,
 :root[data-renderer-animations-paused]
@@ -491,6 +492,50 @@
        polished corners modern apps use (md ≈ 6px, xl ≈ 9px, 2xl ≈ 13px). */
     --radius-scalar: 0.55;
 
+    /* ── Premium design tokens (DESIGN.md → "Design tokens") ─────────────────
+       Motion: durations + easings. Animate ONLY transform/opacity with these
+       (compositor-only); reduced motion is handled by the blanket rule up top. */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --dur-instant: 90ms;
+    --dur-fast: 140ms;
+    --dur-base: 220ms;
+    --dur-slow: 360ms;
+
+    /* Type scale: size / line-height / tracking triples consumed by the
+       `type-*` utilities below. Tight negative tracking only on large sizes. */
+    --type-eyebrow-size: 0.6875rem;
+    --type-eyebrow-leading: 1rem;
+    --type-eyebrow-tracking: 0.08em;
+    --type-caption-size: 0.75rem;
+    --type-caption-leading: 1.0625rem;
+    --type-body-size: 0.875rem;
+    --type-body-leading: 1.4375rem;
+    --type-heading-size: 1.0625rem;
+    --type-heading-leading: 1.5rem;
+    --type-heading-tracking: -0.011em;
+    --type-title-size: 1.5rem;
+    --type-title-leading: 1.875rem;
+    --type-title-tracking: -0.02em;
+    --type-display-size: 2.25rem;
+    --type-display-leading: 2.5rem;
+    --type-display-tracking: -0.03em;
+
+    /* Elevation: 1 = resting card, 2 = raised/hover, 3 = popover, 4 = modal.
+       A 1px key-light ring + layered contact→ambient falloff; the dark pair is
+       overridden below because black shadows vanish on dark surfaces. */
+    --elev-1: 0 0 0 0.0625rem color-mix(in srgb, var(--ui-base) 6%, transparent), 0 0.0625rem 0.125rem color-mix(in srgb, #000 6%, transparent);
+    --elev-2: 0 0 0 0.0625rem color-mix(in srgb, var(--ui-base) 8%, transparent), 0 0.25rem 0.75rem -0.125rem color-mix(in srgb, #000 10%, transparent), 0 0.125rem 0.25rem color-mix(in srgb, #000 5%, transparent);
+    --elev-3: 0 0 0 0.0625rem color-mix(in srgb, var(--ui-base) 9%, transparent), 0 0.75rem 1.5rem -0.5rem color-mix(in srgb, #000 16%, transparent), 0 0.25rem 0.5rem color-mix(in srgb, #000 6%, transparent);
+    --elev-4: 0 0 0 0.0625rem color-mix(in srgb, var(--ui-base) 10%, transparent), 0 1.5rem 3rem -1rem color-mix(in srgb, #000 28%, transparent), 0 0.5rem 1rem color-mix(in srgb, #000 8%, transparent);
+
+    /* Focus: one ring for every keyboard-focusable control. The accent is
+       pulled toward the foreground so it clears 3:1 on light AND dark chrome. */
+    --focus-ring-color: color-mix(in srgb, var(--ui-accent) 74%, var(--ui-base));
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+
     /* Space under last message vs overlay composer — driven by the measured composer DOCK height (see
        composer/index.tsx), which covers the micro-action strip, the status stack, the composer, and the
        underside strip in one number.
@@ -615,6 +660,12 @@
     --ui-tab-hover-darken: 6%;
     /* Dark needs a lighter resting border than light mode. */
     --dt-input-border: 4%;
+    /* Dark elevation: lighter hairline ring + a top-edge sheen so raised
+       surfaces separate from the chrome without a visible black halo. */
+    --elev-1: 0 0 0 0.0625rem color-mix(in srgb, var(--ui-base) 9%, transparent), inset 0 0.0625rem 0 color-mix(in srgb, #fff 3%, transparent);
+    --elev-2: 0 0 0 0.0625rem color-mix(in srgb, var(--ui-base) 12%, transparent), inset 0 0.0625rem 0 color-mix(in srgb, #fff 4%, transparent), 0 0.5rem 1rem -0.25rem color-mix(in srgb, #000 45%, transparent);
+    --elev-3: 0 0 0 0.0625rem color-mix(in srgb, var(--ui-base) 14%, transparent), inset 0 0.0625rem 0 color-mix(in srgb, #fff 5%, transparent), 0 1rem 2rem -0.5rem color-mix(in srgb, #000 60%, transparent);
+    --elev-4: 0 0 0 0.0625rem color-mix(in srgb, var(--ui-base) 16%, transparent), inset 0 0.0625rem 0 color-mix(in srgb, #fff 6%, transparent), 0 2rem 4rem -1rem color-mix(in srgb, #000 75%, transparent);
 
     --ui-inline-code-background: color-mix(in srgb, #ffffff 7%, transparent);
     --ui-inline-code-foreground: color-mix(in srgb, #ffffff 88%, transparent);
@@ -1414,6 +1465,31 @@
 *:focus-visible {
   --tw-ring-shadow: 0 0 #0000 !important;
   --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
+/* Keyboard focus is visible, everywhere it matters. Pointer focus never paints
+   (`:focus-visible`), text fields and the composer keep their own focus glow,
+   and menu/listbox items keep their highlight band (a ring on top would
+   double-mark them). Tokenized: tune --focus-ring-* in one place. */
+:where(
+    button,
+    a[href],
+    summary,
+    [role='button'],
+    [role='tab'],
+    [role='switch'],
+    [role='checkbox'],
+    [role='radio'],
+    [role='link'],
+    [tabindex]:not([tabindex='-1'], [contenteditable], [role='menuitem'], [role='option'])
+  ):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Rows packed edge-to-edge (sidebar, lists) ring INSIDE so neighbours never clip it. */
+:where([data-slot='sidebar-menu-button'], [data-sidebar='menu-button']):focus-visible {
+  outline-offset: -2px;
 }
 
 button {
@@ -4249,17 +4325,36 @@ html[data-hermes-desktop-host='browser'] [data-slot='sidebar-container'] {
 
 [data-slot='aui_home'] [data-starter] {
   background: color-mix(in srgb, var(--card) 80%, transparent);
-  box-shadow: inset 0 0 0 1px var(--ui-stroke-tertiary);
+  box-shadow: var(--elev-1);
   transition:
-    box-shadow 140ms,
-    background-color 140ms;
+    box-shadow var(--dur-fast) var(--ease-out-expo),
+    background-color var(--dur-fast) var(--ease-out-expo),
+    transform var(--dur-fast) var(--ease-out-expo);
 }
 
-/* Hover paints instantly; only the return eases (DESIGN.md, Motion). */
+/* Hover paints instantly; only the return eases (DESIGN.md, Motion). The lift is
+   a compositor transform, never a margin/top change. */
 [data-slot='aui_home'] [data-starter]:hover {
   background: color-mix(in srgb, var(--midground) 7%, var(--card));
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--midground) 60%, transparent),
     0 6px 28px -10px color-mix(in srgb, var(--midground) 50%, transparent);
+  transform: translate3d(0, -1px, 0);
   transition: none;
+}
+
+[data-slot='aui_home'] [data-starter]:active {
+  transform: translate3d(0, 0, 0) scale(0.995);
+}
+
+/* Starter cards arrive in a short stagger (index via --i on the <li>). */
+[data-slot='aui_home'] [data-home-item] {
+  animation: motion-rise var(--dur-slow) var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 80ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='aui_home'] [data-home-item] {
+    animation: none;
+  }
 }

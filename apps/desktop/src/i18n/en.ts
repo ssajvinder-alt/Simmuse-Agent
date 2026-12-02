@@ -29,6 +29,7 @@ import { enPluginUpdate } from './en_plugin_update'
 import { enPreviewWeb } from './en_preview_web'
 import { enProjects } from './en_projects'
 import { enSharedMetrics } from './en_shared_metrics'
+import { enStudio } from './en_studio'
 import { enThemePicker } from './en_theme_picker'
 import { enUninstallSection } from './en_uninstall_section'
 import { enUpdateChannel } from './en_update_channel'
@@ -391,6 +392,8 @@ export const en: Translations = {
   },
 
   boot: enBoot.boot,
+
+  studio: enStudio.studio,
 
   notifications: {
     sharedProfileWarning:
