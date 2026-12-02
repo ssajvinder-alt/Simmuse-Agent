@@ -1,3 +1,7 @@
+import { useStore } from '@nanostores/react'
+import { useMemo } from 'react'
+
+import { Codicon } from '@/components/ui/codicon'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { KbdGroup } from '@/components/ui/kbd'
 import {
@@ -8,17 +12,137 @@ import {
   SidebarMenuItem
 } from '@/components/ui/sidebar'
 import { TipKeybindLabel } from '@/components/ui/tooltip'
+import { useContributions } from '@/contrib/react/use-contributions'
 import { useI18n } from '@/i18n'
+import { comboTokens } from '@/lib/keybinds/combo'
 import { cn } from '@/lib/utils'
 import { recordAction } from '@/store/desktop-metrics'
+import { $interfaceMode, shownInMode } from '@/store/interface-mode'
+import { $bindings } from '@/store/keybinds'
 import { $newChatProfile } from '@/store/profile'
 import { openRouteTile } from '@/store/route-tiles'
+import { applySidebarNavPrefs, SIDEBAR_NAV_PREFS_AREA } from '@/store/sidebar-nav'
 
-import type { AppView } from '../../routes'
+import {
+  type AppView,
+  ARTIFACTS_ROUTE,
+  CAPABILITIES_ROUTE,
+  CRON_ROUTE,
+  MESSAGING_ROUTE,
+  SIDEBAR_NAV_AREA,
+  type SidebarNavContribution
+} from '../../routes'
 import type { SidebarNavItem } from '../../types'
 import { type NewSessionSplitHandler, startNewSessionDrag } from '../new-session-drag'
 
 import { CONTEXT_SPLIT_KIT, SplitSubmenu } from './split-submenu'
+import { SidebarStudioSection } from './studio-section'
+
+// A row's `tier` is the one mode it belongs to (Simple keeps the setup rows,
+// Advanced adds the readouts); the list filters once, nothing is passed down.
+const SIDEBAR_NAV: SidebarNavItem[] = [
+  {
+    id: 'new-session',
+    label: '',
+    icon: props => <Codicon name="robot" {...props} />,
+    action: 'new-session',
+    keybindActionId: 'session.new'
+  },
+  {
+    id: 'capabilities',
+    label: '',
+    icon: props => <Codicon name="symbol-misc" {...props} />,
+    route: CAPABILITIES_ROUTE,
+    keybindActionId: 'nav.capabilities'
+  },
+  {
+    id: 'messaging',
+    label: '',
+    icon: props => <Codicon name="comment" {...props} />,
+    route: MESSAGING_ROUTE,
+    keybindActionId: 'nav.messaging',
+    // Chat-app connections (Telegram, Discord, ...) are beyond what an individual's first session needs.
+    tier: 'advanced'
+  },
+  // Artifacts holds the saved reports and drafts, so Simple keeps it. Scheduled jobs are an
+  // outcome of running Simmuse the developer way and rest in Advanced.
+  {
+    id: 'artifacts',
+    label: '',
+    icon: props => <Codicon name="files" {...props} />,
+    route: ARTIFACTS_ROUTE,
+    keybindActionId: 'nav.artifacts'
+  },
+  {
+    id: 'cron',
+    label: '',
+    icon: props => <Codicon name="watch" {...props} />,
+    route: CRON_ROUTE,
+    keybindActionId: 'nav.cron',
+    tier: 'advanced'
+  }
+]
+
+/** Built-in rows light up for their own view; contributed rows at their own route. */
+const VIEW_BY_NAV_ID: Record<string, AppView> = {
+  artifacts: 'artifacts',
+  capabilities: 'capabilities',
+  cron: 'cron',
+  messaging: 'messaging'
+}
+
+function isNavActive(item: SidebarNavItem, currentView: AppView, pathname: string): boolean {
+  return (
+    VIEW_BY_NAV_ID[item.id] === currentView || (currentView === 'extension' && Boolean(item.route) && pathname === item.route)
+  )
+}
+
+/** The nav rows after contributions, interface mode and plugin preferences. */
+function useSidebarNavItems(): SidebarNavItem[] {
+  // Contributed nav rows (plugins pairing a page with a sidebar entry) render
+  // below the built-ins with the same chrome; active = at their route.
+  const navContributions = useContributions(SIDEBAR_NAV_AREA)
+
+  const contributedNav = useMemo<SidebarNavItem[]>(
+    () =>
+      navContributions.flatMap(c => {
+        const data = c.data as Partial<SidebarNavContribution> | undefined
+
+        if (!data?.path?.startsWith('/') || !data.label) {
+          return []
+        }
+
+        const codicon = data.codicon || 'plug'
+
+        return [
+          {
+            id: c.id,
+            label: data.label,
+            icon: (props: { className?: string }) => <Codicon name={codicon} {...props} />,
+            route: data.path,
+            tier: data.tier
+          }
+        ]
+      }),
+    [navContributions]
+  )
+
+  const interfaceMode = useStore($interfaceMode)
+
+  // Nav preferences (`sidebarNav.prefs` contributions): a plugin may hide rows
+  // or re-order them. Merged here, at render, from the registry — so the
+  // preference never mutates the default list, and a plugin's disable/reload
+  // disposes its contribution and the rows come straight back.
+  const navPrefs = useContributions(SIDEBAR_NAV_PREFS_AREA)
+
+  const navItems = useMemo(
+    () => applySidebarNavPrefs([...SIDEBAR_NAV, ...contributedNav].filter(shownInMode(interfaceMode)), navPrefs),
+    [contributedNav, interfaceMode, navPrefs]
+  )
+
+
+  return navItems
+}
 
 /** Shared nav-row chrome (top nav + Studio entries).
  *  no-drag: these rows sit directly under the titlebar's
@@ -40,8 +164,6 @@ export function navRowClass(active: boolean, interactive = true): string {
 
 interface SidebarNavGroupProps {
   currentView: AppView
-  items: SidebarNavItem[]
-  newSessionKbd: string[]
   newSessionKbdFlash: boolean
   onNavigate: (item: SidebarNavItem) => void
   onNewSessionSplit: NewSessionSplitHandler
@@ -52,8 +174,6 @@ interface SidebarNavGroupProps {
  *  facade so the Studio section can sit beside it without growing that file. */
 export function SidebarNavGroup({
   currentView,
-  items,
-  newSessionKbd,
   newSessionKbdFlash,
   onNavigate,
   onNewSessionSplit,
@@ -61,21 +181,19 @@ export function SidebarNavGroup({
 }: SidebarNavGroupProps) {
   const { t } = useI18n()
   const s = t.sidebar
+  const items = useSidebarNavItems()
+  const newSessionCombo = useStore($bindings)['session.new']?.[0]
+  const newSessionKbd = newSessionCombo ? comboTokens(newSessionCombo) : []
 
   return (
+    <>
     <SidebarGroup className="shrink-0 p-0 pb-2 pt-[calc(var(--titlebar-height)+0.375rem)]">
       <SidebarGroupContent>
         <SidebarMenu className="gap-px">
           {items.map(item => {
             const isInteractive = Boolean(item.action) || Boolean(item.route)
 
-            const active =
-              (item.id === 'capabilities' && currentView === 'capabilities') ||
-              (item.id === 'messaging' && currentView === 'messaging') ||
-              (item.id === 'artifacts' && currentView === 'artifacts') ||
-              (item.id === 'cron' && currentView === 'cron') ||
-              // Contributed rows light up at their own route.
-              (currentView === 'extension' && Boolean(item.route) && pathname === item.route)
+            const active = isNavActive(item, currentView, pathname)
 
             const isNewSession = item.id === 'new-session'
 
@@ -184,5 +302,7 @@ export function SidebarNavGroup({
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
+    <SidebarStudioSection currentView={currentView} onNavigate={onNavigate} pathname={pathname} />
+    </>
   )
 }

@@ -11,7 +11,6 @@ import { createRoot } from 'react-dom/client'
 import { MemoryRouter } from 'react-router'
 
 import { SidebarNavGroup } from '../../src/app/chat/sidebar/nav-group'
-import { SidebarStudioSection } from '../../src/app/chat/sidebar/studio-section'
 import { HUD_HEADING, HUD_POSITION, HUD_SURFACE, HUD_TEXT } from '../../src/app/floating-hud'
 import { STUDIO_PAGES } from '../../src/app/studio/pages'
 import { StudioPlaceholder } from '../../src/app/studio/placeholder'
@@ -50,28 +49,6 @@ function ModeSetter() {
   return null
 }
 
-const NAV = [
-  { id: 'new-session', action: 'new-session' as const, label: 'New session', icon: (p: { className?: string }) => <Codicon name="robot" {...p} /> },
-  {
-    id: 'capabilities',
-    label: 'Capabilities',
-    icon: (p: { className?: string }) => <Codicon name="symbol-misc" {...p} />,
-    route: '/capabilities'
-  },
-  {
-    id: 'messaging',
-    label: 'Messaging',
-    icon: (p: { className?: string }) => <Codicon name="comment" {...p} />,
-    route: '/messaging'
-  },
-  {
-    id: 'artifacts',
-    label: 'Artifacts',
-    icon: (p: { className?: string }) => <Codicon name="files" {...p} />,
-    route: '/artifacts'
-  }
-]
-
 const SESSIONS = [
   ['Quarterly launch plan', '2m'],
   ['Refactor billing webhook', '1h'],
@@ -93,19 +70,12 @@ function MockSidebar({ current }: { current: string }) {
           <div style={{ ['--titlebar-height' as string]: '34px' }}>
             <SidebarNavGroup
               currentView={page ? 'extension' : 'chat'}
-              items={NAV}
-              newSessionKbd={['Ctrl', 'N']}
               newSessionKbdFlash={false}
               onNavigate={() => undefined}
               onNewSessionSplit={() => undefined}
               pathname={page?.path ?? '/'}
             />
           </div>
-          <SidebarStudioSection
-            currentView={page ? 'extension' : 'chat'}
-            onNavigate={() => undefined}
-            pathname={page?.path ?? '/'}
-          />
           <div className="type-eyebrow px-2 pt-1 pb-1 text-(--ui-text-tertiary)">Sessions</div>
           <ul className="m-0 grid list-none gap-px p-0">
             {SESSIONS.map(([title, age], i) => (

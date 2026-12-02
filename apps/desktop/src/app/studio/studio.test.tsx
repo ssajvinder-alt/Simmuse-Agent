@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 
 import { PALETTE_AREA } from '@/app/command-palette/contrib'
+import { ContribRender } from '@/contrib/react/boundary'
 import { registry } from '@/contrib/registry'
 
 import { appViewForPath, contributedRoutes, isWorkspacePageRoute, ROUTES_AREA, routeSessionId } from '../routes'
@@ -42,7 +43,11 @@ it('adds a palette row per page', () => {
 it('renders the tasteful placeholder for a page without a feature loader', () => {
   const route = registry.getArea(ROUTES_AREA).find(c => c.id === 'studio.youtube')
 
-  render(<MemoryRouter>{route?.render?.()}</MemoryRouter>)
+  render(
+    <MemoryRouter>
+      <ContribRender render={route!.render!} />
+    </MemoryRouter>
+  )
 
   expect(screen.getByRole('heading', { name: 'YouTube is on its way' })).toBeTruthy()
   expect(screen.getByText('Coming soon')).toBeTruthy()
