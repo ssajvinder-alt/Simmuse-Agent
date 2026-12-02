@@ -123,7 +123,7 @@ export const S = {
     confirmStartBody: (name: string) =>
       `"${name}" will message only opted-in contacts, re-checked one by one at send time. Opt-outs received meanwhile are honoured.`,
     stats: { total: 'Audience', sent: 'Sent', delivered: 'Delivered', read: 'Read', replied: 'Replied', failed: 'Failed', skipped: 'Skipped', optOuts: 'Opt-outs' },
-    keepOpen: 'Sending continues while this window is open. Schedule `sajurai whatsapp-marketing tick` in cron to send in the background.'
+    keepOpen: 'Sending continues while this window is open. Schedule `hermes whatsapp-marketing tick` in cron to send in the background.'
   },
   inbox: {
     empty: 'No replies yet',
