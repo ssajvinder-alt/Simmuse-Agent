@@ -33,7 +33,7 @@ the old `Simmuse` application-data folder to the `Saju Rai` one. Your agent data
 
 ## Maintainers: building and signing releases
 
-Push a tag such as `v0.1.0`, or run **Saju Rai Installers** from the Actions tab. Every build
+Run **Saju Rai Installers** from the Actions tab with a tag such as `v0.1.0`. Every build
 succeeds without secrets and produces unsigned files; the release is created as a draft for you
 to review and publish. To sign, add these repository secrets (Settings, Secrets and variables, Actions):
 

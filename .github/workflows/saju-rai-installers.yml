@@ -3,12 +3,11 @@ name: Saju Rai Installers
 # Builds downloadable desktop installers from this repository's own code and
 # attaches them to a DRAFT GitHub release, so the download page can link to them.
 #
-# Triggers:
-#   - push of a tag such as v0.1.0: builds every platform and leaves a draft
-#     pre-release. Review it on the Releases page, then publish it by hand.
-#   - Actions -> "Saju Rai Installers" -> Run workflow, with a release tag. Tick
-#     "publish" to publish the pre-release once every file is attached;
-#     otherwise it stays a draft.
+# Run it by hand: Actions -> "Saju Rai Installers" -> Run workflow, with a release
+# tag such as v0.1.0 (it creates the tag). The release is a DRAFT pre-release;
+# review it on the Releases page and publish it, or tick "publish" to have this
+# workflow publish it once every file is attached. (Repository policy: no
+# workflow runs from a tag push, see tests/ci/test_workflow_job_graph.py.)
 #
 # Every job also uploads its installers as workflow artifacts (installers-<os>),
 # whether or not a release is made.
@@ -38,9 +37,6 @@ name: Saju Rai Installers
 # See website/docs/getting-started/download.md for the user-facing steps.
 
 on:
-  push:
-    tags:
-      - 'v[0-9]*'
   workflow_dispatch:
     inputs:
       tag:
@@ -67,7 +63,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: saju-rai-installers-${{ inputs.tag || github.ref_name }}
+  group: saju-rai-installers-${{ inputs.tag }}
   cancel-in-progress: false
 
 jobs:
@@ -80,7 +76,7 @@ jobs:
     steps:
       - id: plan
         env:
-          PLATFORMS: ${{ inputs.platforms || 'all' }}
+          PLATFORMS: ${{ inputs.platforms }}
         run: |
           all='[
             {"key":"mac-arm","name":"macOS (Apple silicon)","os":"macos-latest","shell":"bash","best-effort":false},
@@ -241,7 +237,7 @@ jobs:
       - name: Create the draft release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag || github.ref_name }}
+          TAG: ${{ inputs.tag }}
           PUBLISH: ${{ inputs.publish && 'true' || 'false' }}
           TARGET: ${{ github.sha }}
         run: |
@@ -294,7 +290,7 @@ jobs:
           [ "$uploaded" = "$expected" ] || { echo "::error::release assets do not match what was built"; diff <(echo "$expected") <(echo "$uploaded") || true; exit 1; }
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease \
             --title "Saju Rai $TAG" --notes "$notes"
-          # A tag push, or a dispatch without "publish", leaves the release as a draft for review.
+          # A dispatch without "publish" leaves the release as a draft for review.
           if [ "$PUBLISH" = true ]; then
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease
           fi
