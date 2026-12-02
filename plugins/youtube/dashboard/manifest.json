@@ -1,0 +1,12 @@
+{
+  "name": "youtube",
+  "label": "YouTube",
+  "description": "YouTube Studio backend for the desktop app: OAuth, analytics, uploads, playlists, comment approval, content calendar",
+  "icon": "Video",
+  "version": "0.1.0",
+  "tab": {
+    "path": "/youtube",
+    "hidden": true
+  },
+  "api": "plugin_api.py"
+}

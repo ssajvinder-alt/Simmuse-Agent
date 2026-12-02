@@ -60,6 +60,7 @@ The repo ships these bundled plugins under `plugins/`. All are opt-in — enable
 | `meta_studio` | tools + dashboard API + skill | Instagram and Facebook Pages through the official Meta Graph API: scheduling, media library, approval-gated inbox, insights ([guide](./meta-studio.md)) |
 | `teams_pipeline` | standalone | Microsoft Teams meeting pipeline — Graph-backed, transcript-first meeting summaries |
 | `google_meet` | standalone | Join Meet calls, live-caption transcription, optional realtime duplex audio |
+| `youtube` | standalone + dashboard API | Manage a YouTube channel: analytics, uploads, playlists, comment replies with human approval, content calendar. See [YouTube Studio](./youtube.md). |
 | `image_gen/openai` | image backend | OpenAI GPT Image 2 and 2.5 Flare/Sunburst generation and editing (API key) |
 | `image_gen/openai-codex` | image backend | OpenAI image generation via Codex OAuth |
 | `image_gen/xai` | image backend | xAI `grok-2-image` backend |

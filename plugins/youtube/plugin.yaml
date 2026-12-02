@@ -1,0 +1,10 @@
+name: youtube
+version: 0.1.0
+description: "Manage a YouTube channel: OAuth sign-in, analytics, uploads, metadata, playlists, comment replies with human approval, and a content calendar."
+author: Saju Rai
+kind: standalone
+provides_tools:
+  - youtube_read
+  - youtube_manage
+  - youtube_draft_reply
+  - youtube_calendar

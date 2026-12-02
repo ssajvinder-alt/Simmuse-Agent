@@ -1,3 +1,6 @@
+// YOUTUBE-STUDIO: registers the /studio/youtube route + palette command (self-contained; see register.tsx).
+import '../studio/youtube/register'
+
 import { useStore } from '@nanostores/react'
 import { atom, computed } from 'nanostores'
 import type { CSSProperties, ReactElement, PointerEvent as ReactPointerEvent } from 'react'
