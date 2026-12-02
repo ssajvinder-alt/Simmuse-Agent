@@ -79,9 +79,10 @@ def _put(session_uri: str, content: bytes, content_range: str) -> httpx.Response
 
 
 def upload_file(path: Path, metadata: dict[str, Any], *, session_uri: str = "", progress: Optional[ProgressFn] = None,
-                on_session: Optional[Callable[[str], None]] = None, chunk_size: int = CHUNK_SIZE,
+                on_session: Optional[Callable[[str], None]] = None, chunk_size: int = 0,
                 sleep: Callable[[float], None] = time.sleep) -> dict[str, Any]:
     """Upload *path*; pass a previous ``session_uri`` to resume. Returns the created video resource."""
+    chunk_size = chunk_size or CHUNK_SIZE
     total = path.stat().st_size
     if total == 0:
         raise UploadError("The video file is empty.")
