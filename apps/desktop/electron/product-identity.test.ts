@@ -117,6 +117,30 @@ test('nonstable runtime pins userData before the app name can change', async ():
   }
 })
 
+test('stable launch carries the legacy Simmuse userData over, once', async (): Promise<void> => {
+  const stable: ProductIdentity = await identityForVariant('bundled')
+  const runtime: { applyDesktopIdentity: typeof applyDesktopIdentity } = await import('./product-identity')
+  const root: string = fs.mkdtempSync(path.join(os.tmpdir(), 'identity-migrate-'))
+  const legacy: string = path.join(root, 'Simmuse')
+  const userData: string = path.join(root, 'Saju Rai')
+  const app: Parameters<typeof applyDesktopIdentity>[0] = {
+    getPath: (key: string): string => (key === 'userData' ? userData : root),
+    setPath: (): void => {},
+    setName: (): void => {}
+  }
+
+  fs.mkdirSync(legacy)
+  fs.writeFileSync(path.join(legacy, 'connection.json'), '{}')
+
+  try {
+    assert.equal(runtime.applyDesktopIdentity(app, stable), null)
+    assert.ok(fs.existsSync(path.join(userData, 'connection.json')))
+    assert.equal(fs.existsSync(legacy), false)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test.each([
   [undefined, 'Saju Rai', 'hermes', 'latest', 'canary'],
   ['bundled', 'Saju Rai Agent', 'hermes', 'latest', 'canary'],
