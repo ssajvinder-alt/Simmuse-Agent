@@ -4358,3 +4358,119 @@ html[data-hermes-desktop-host='browser'] [data-slot='sidebar-container'] {
     animation: none;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Premium layer: type utilities, motion primitives, accent aura               */
+/* Everything animates transform/opacity only. Reduced motion: see the blanket  */
+/* rule at the top of this file (durations collapse; fill-mode keeps end state).*/
+/* -------------------------------------------------------------------------- */
+
+@utility type-eyebrow {
+  font-size: var(--type-eyebrow-size);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@utility type-caption {
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+}
+
+@utility type-body {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
+}
+
+@utility type-heading {
+  font-size: var(--type-heading-size);
+  line-height: var(--type-heading-leading);
+  letter-spacing: var(--type-heading-tracking);
+  font-weight: 600;
+}
+
+@utility type-title {
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-leading);
+  letter-spacing: var(--type-title-tracking);
+  font-weight: 600;
+}
+
+@utility type-display {
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-leading);
+  letter-spacing: var(--type-display-tracking);
+  font-weight: 650;
+}
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes motion-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes motion-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -0.375rem, 0) scale(1.015);
+  }
+}
+
+/* Entrance: opacity + 8px rise. `--i` staggers siblings (45ms apart). */
+.motion-rise {
+  animation: motion-rise var(--dur-slow) var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.motion-pop {
+  animation: motion-pop var(--dur-base) var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-rise,
+  .motion-pop,
+  .studio-glyph {
+    animation: none;
+  }
+}
+
+/* A soft accent aura behind hero content (Studio empty state, onboarding). A
+   static gradient: no filter or animated blur, so it costs one paint. */
+.aura-accent {
+  background:
+    radial-gradient(ellipse 42% 38% at 50% 42%, color-mix(in srgb, var(--ui-accent) 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, color-mix(in srgb, var(--ui-accent) 7%, transparent), transparent 75%);
+}
+
+/* The hero glyph tile; only it drifts, on the compositor. */
+.studio-glyph {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--ui-accent) 26%, var(--ui-bg-editor)),
+    color-mix(in srgb, var(--ui-accent) 8%, var(--ui-bg-editor))
+  );
+  box-shadow:
+    var(--elev-2),
+    inset 0 0 0 1px color-mix(in srgb, var(--ui-accent) 30%, transparent);
+  animation: motion-drift 6s var(--ease-in-out-quart) infinite;
+}

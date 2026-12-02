@@ -17,7 +17,7 @@ export function StudioPlaceholder({ onBack, page }: { onBack: () => void; page: 
       aria-labelledby={`studio-${page.id}-title`}
       className="relative grid h-full min-h-0 place-items-center overflow-hidden px-6 py-12"
     >
-      <div aria-hidden className="studio-aura pointer-events-none absolute inset-0" />
+      <div aria-hidden className="aura-accent pointer-events-none absolute inset-0" />
       <div className="motion-rise relative flex max-w-md flex-col items-center text-center">
         <div className="studio-glyph mb-6 grid size-16 place-items-center rounded-2xl text-primary">
           <Codicon name={page.codicon} size="1.75rem" />

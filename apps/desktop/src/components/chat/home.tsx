@@ -284,7 +284,7 @@ function HomeView({ navigate }: { navigate?: OpenSessionNavigate }) {
           AI workspace
         </p>
 
-        <Wordmark className="relative mb-5 dark:text-midground" text="SIMMUSE" />
+        <Wordmark className="relative mb-5 mix-blend-normal dark:mix-blend-plus-lighter dark:text-midground" text="SIMMUSE" />
 
         <h2 className="relative m-0 text-xl font-medium tracking-tight text-foreground">What would you like to work on?</h2>
         <p className="mt-1 mb-2 text-muted-foreground">Pick a starting point, or just type below.</p>
