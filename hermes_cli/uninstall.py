@@ -1,4 +1,4 @@
-"""Simmuse Agent Uninstaller."""
+"""Saju Rai Uninstaller."""
 
 import os
 import shutil
@@ -70,11 +70,11 @@ def get_project_root() -> Path:
 def code_removal_refusal() -> str | None:
     """Why the uninstaller must not remove this tree's code, or ``None``.
 
-    A git checkout (the install.sh / install.ps1 / `hermes desktop` layout)
+    A git checkout (the install.sh / install.ps1 / `sajurai desktop` layout)
     is ours to remove. A sealed tree (no ``.git``) belongs to a steward —
     the Nix store, the bundled desktop app, a Docker image — and only the
     steward removes it. Returns the user-facing refusal text for sealed
-    trees; the text always points at ``hermes uninstall --data`` for the
+    trees; the text always points at ``sajurai uninstall --data`` for the
     user-data cleanup that IS allowed everywhere.
     """
     from hermes_cli.steward import sealed_steward, steward_uninstall_message
@@ -117,7 +117,7 @@ def find_shell_configs() -> list:
 
 
 def remove_path_from_shell_configs():
-    """Remove Simmuse PATH entries from shell configuration files."""
+    """Remove Saju Rai PATH entries from shell configuration files."""
     removed_from = []
     for config_path in find_shell_configs():
         try:
@@ -129,8 +129,8 @@ def remove_path_from_shell_configs():
             skip_next = False
             
             for line in content.split('\n'):
-                # Skip the "# Simmuse Agent" comment and following line
-                if '# Simmuse Agent' in line or '# hermes-agent' in line:
+                # Skip the "# Saju Rai" comment and following line
+                if '# Saju Rai' in line or '# hermes-agent' in line:
                     skip_next = True
                     continue
                 if skip_next and ('hermes' in line.lower() and 'PATH' in line):
@@ -209,7 +209,7 @@ def remove_node_symlinks(hermes_home: Path) -> list:
     We check all candidate directories so that uninstall works regardless of
     how the install was done (e.g. a root FHS install that placed links in
     ``/usr/local/bin``, or an older install that used ``~/.local/bin`` before
-    the FHS fix).  Only symlinks that resolve into this Simmuse home's ``node``
+    the FHS fix).  Only symlinks that resolve into this Saju Rai home's ``node``
     directory are removed — links the user has repointed elsewhere (nvm, fnm,
     etc.) are left untouched.
     """
@@ -238,7 +238,7 @@ def uninstall_gateway_service():
     - Linux: user + system systemd services (with proper DBUS env setup)
     - macOS: launchd plists
     - Windows: Scheduled Task + Startup-folder fallback, via ``gateway_windows``
-    - All platforms: standalone ``hermes gateway run`` processes
+    - All platforms: standalone ``sajurai gateway run`` processes
     """
     import platform
     stopped_something = False
@@ -532,7 +532,7 @@ def remove_legacy_runtime_trees(hermes_home: Path) -> list[Path]:
 
 
 def remove_windows_bin_launchers(*, windows: bool | None = None) -> list[Path]:
-    """Delete the managed binary dir (the default Simmuse root's ``bin``).
+    """Delete the managed binary dir (the default Saju Rai root's ``bin``).
 
     The dir holds only hermes-owned launcher copies (the relocatable venv's
     console scripts, staged onto PATH by first-run repair) — pm keeps uv in
@@ -610,7 +610,7 @@ def _discover_named_profiles():
 
 def _uninstall_profile(profile) -> None:
     """Fully uninstall a named profile: stop its gateway, remove its alias, wipe its home. Shells
-    out to ``hermes -p <name> gateway stop|uninstall`` because service names / unit paths derive
+    out to ``sajurai -p <name> gateway stop|uninstall`` because service names / unit paths derive
     from the current HERMES_HOME and can't be switched in-process."""
     name = profile.name
     log_info(f"Uninstalling profile '{name}'...")
@@ -652,7 +652,7 @@ def run_data_uninstall(args):
         log_warn(str(exc))
         raise SystemExit(1) from exc
     if not plan.remove:
-        print(f"No Simmuse user data found in {home}.")
+        print(f"No Saju Rai user data found in {home}.")
         return
     print("Data-only removal: installed code and other profiles stay intact.")
     print("Will remove:")
@@ -678,17 +678,17 @@ def run_data_uninstall(args):
     for path in removed:
         log_success(f"Removed {path}")
     if failed:
-        print("Simmuse data was only partially removed. Surviving targets:")
+        print("Saju Rai data was only partially removed. Surviving targets:")
         for path, reason in failed:
             log_warn(f"{path}: {reason}")
         raise SystemExit(1)
-    log_success("Simmuse data removed.")
+    log_success("Saju Rai data removed.")
 
 
 def run_gui_uninstall(args):
     """GUI-only uninstall: remove the Chat GUI, leave the agent + data intact.
 
-    Mirrors ``hermes uninstall --gui``. Removes the desktop app's built
+    Mirrors ``sajurai uninstall --gui``. Removes the desktop app's built
     artifacts, the packaged app bundle (best-effort), and the Electron
     userData dir — nothing under ``$HERMES_HOME`` config/sessions/.env, and
     never the Python agent or its venv.
@@ -707,15 +707,15 @@ def run_gui_uninstall(args):
     skip_confirm = bool(getattr(args, "yes", False))
 
     print()
-    _print_box("│         ☤ Simmuse Chat GUI Uninstaller                  │", Colors.MAGENTA)
+    _print_box("│         ☤ Saju Rai Chat GUI Uninstaller                  │", Colors.MAGENTA)
     print()
 
     if not summary["gui_installed"]:
-        print("No Simmuse Chat GUI installation was found.")
+        print("No Saju Rai Chat GUI installation was found.")
         print(f"  Checked: {hermes_home}, and the standard app locations for this OS.")
         return
 
-    print(color("This removes the Chat GUI only. The Simmuse agent stays installed.", Colors.CYAN))
+    print(color("This removes the Chat GUI only. The Saju Rai agent stays installed.", Colors.CYAN))
     print()
     print(color("Will remove:", Colors.YELLOW, Colors.BOLD))
     for p in (*summary["source_built_artifacts"], *summary["packaged_app_paths"]):
@@ -727,7 +727,7 @@ def run_gui_uninstall(args):
     print()
     if agent_is_installed(hermes_home):
         print(color("Kept intact:", Colors.GREEN, Colors.BOLD))
-        print(f"  • The Simmuse agent at {hermes_home / 'hermes-agent'}")
+        print(f"  • The Saju Rai agent at {hermes_home / 'hermes-agent'}")
         print(f"  • Your config, sessions, and secrets under {hermes_home}")
         if (shared_modules := hermes_home / "hermes-agent" / "node_modules").exists():
             print(f"  • Shared workspace dependencies at {shared_modules}")
@@ -748,8 +748,8 @@ def run_gui_uninstall(args):
     print()
     _print_box("│            ✓ Chat GUI Uninstalled!                      │", Colors.GREEN)
     print()
-    print("The Simmuse agent is still installed. Run 'hermes' to use the CLI,")
-    print("or 'hermes uninstall' to remove the agent too.")
+    print("The Saju Rai agent is still installed. Run 'hermes' to use the CLI,")
+    print("or 'sajurai uninstall' to remove the agent too.")
     print()
 
 
@@ -786,7 +786,7 @@ def run_uninstall(args):
         return
 
     print()
-    _print_box("│            ☤ Simmuse Agent Uninstaller                  │", Colors.MAGENTA)
+    _print_box("│            ☤ Saju Rai Uninstaller                  │", Colors.MAGENTA)
     print()
 
     # Show what will be affected
@@ -846,12 +846,12 @@ def run_uninstall(args):
     # Final confirmation
     print()
     if full_uninstall:
-        print(color("⚠️  WARNING: This will permanently delete ALL Simmuse data!", Colors.RED, Colors.BOLD))
+        print(color("⚠️  WARNING: This will permanently delete ALL Saju Rai data!", Colors.RED, Colors.BOLD))
         print(color("   Including: configs, API keys, sessions, scheduled jobs, logs", Colors.RED))
         if remove_profiles:
             print(color(f"   Plus {n_profiles} profile(s): {profile_names}", Colors.RED))
     else:
-        print("This will remove the Simmuse code but keep your configuration and data.")
+        print("This will remove the Saju Rai code but keep your configuration and data.")
 
     print()
     if not _confirm_yes("to confirm"):
@@ -869,18 +869,18 @@ def _print_uninstall_dry_run(*, project_root: Path, hermes_home: Path, full_unin
     print()
     print(color("Would inspect/remove:", Colors.YELLOW, Colors.BOLD))
     print("  • Gateway services and standalone gateway processes")
-    print("  • Simmuse PATH entries from shell configs / Windows User PATH")
-    print("  • Simmuse wrapper scripts and Hermes-managed node/npm/npx symlinks")
+    print("  • Saju Rai PATH entries from shell configs / Windows User PATH")
+    print("  • Saju Rai wrapper scripts and Hermes-managed node/npm/npx symlinks")
     print("  • Desktop Chat GUI artifacts")
     print(f"  • Code checkout: {project_root}")
     from hermes_cli.gui_uninstall import desktop_userdata_dir
     userdata = desktop_userdata_dir()
     if not full_uninstall:
-        print(f"  • Keep Simmuse config/data: {hermes_home}")
+        print(f"  • Keep Saju Rai config/data: {hermes_home}")
         if userdata.exists():
             print(f"  • Keep desktop app data: {userdata}")
     else:
-        print(f"  • Simmuse config/data: {hermes_home}")
+        print(f"  • Saju Rai config/data: {hermes_home}")
         if sys.platform == "darwin":
             print("  • macOS: dashboard/serve launchd jobs, Electron + setup caches")
         if userdata.exists():
@@ -923,6 +923,7 @@ def _macos_cache_leftover_dirs() -> list[Path]:
     (``Application Support/Hermes``) but never these (#62209)."""
     caches = Path.home() / "Library" / "Caches"
     return [
+        caches / "Saju Rai",
         caches / "Simmuse",
         caches / "com.nousresearch.hermes",
         caches / "hermes-setup",
@@ -940,7 +941,7 @@ def _rmtree_if_exists(path: Path) -> bool:
 
 def remove_dashboard_launchd_jobs() -> list[Path]:
     """macOS: boot out and delete every launchd job whose ``ProgramArguments`` runs a
-    ``hermes dashboard`` / ``hermes serve`` backend, returning the removed plist paths.
+    ``sajurai dashboard`` / ``sajurai serve`` backend, returning the removed plist paths.
 
     The gateway uninstall only reaches the gateway label, so a dashboard/serve
     LaunchAgent survives a full uninstall and launchd keeps respawning its backend.
@@ -1033,7 +1034,7 @@ def _perform_uninstall(
          "Removed from User PATH: {}", "No Hermes-owned PATH entries in User environment"),
         (windows, "Removing HERMES_HOME / HERMES_GIT_BASH_PATH User env vars...",
          remove_hermes_env_vars_windows, "Removed User env var: {}", "No Hermes-set User env vars to remove"),
-        (True, "Removing hermes command...", remove_wrapper_script, "Removed {}", "No wrapper script found"),
+        (True, "Removing sajurai command...", remove_wrapper_script, "Removed {}", "No wrapper script found"),
         (windows, "Removing Windows hermes launchers...",
          remove_windows_bin_launchers, "Removed {}", "No Windows hermes launchers found"),
         (True, "Removing Hermes-managed node/npm/npx symlinks...",
@@ -1138,13 +1139,13 @@ def _perform_uninstall(
     for line, col in _RELOAD_HINT[windows]:
         print(color(line, col) if col else line)
     print()
-    print("Thank you for using Simmuse Agent! ☤")
+    print("Thank you for using Saju Rai! ☤")
     print()
 
 
 _REINSTALL_HINT = {
-    True: "  iex (irm https://hermes-agent.nousresearch.com/install.ps1)",
-    False: "  curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash"}
+    True: "  $env:HERMES_REPO_URL = 'https://github.com/ssajvinder-alt/Simmuse-Agent.git'; iex (irm https://raw.githubusercontent.com/ssajvinder-alt/Simmuse-Agent/main/scripts/install.ps1)",
+    False: "  curl -fsSL https://raw.githubusercontent.com/ssajvinder-alt/Simmuse-Agent/main/scripts/install.sh | HERMES_REPO_URL=https://github.com/ssajvinder-alt/Simmuse-Agent.git bash"}
 # windows -> [(line, color or None)]
 _RELOAD_HINT = {
     True: [("Open a new terminal (PowerShell / Windows Terminal) to pick up", Colors.YELLOW),

@@ -25,7 +25,7 @@ YouTube transcripts to summaries, threads, blogs.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Simmuse loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Saju Rai loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # YouTube Content Tool
@@ -38,12 +38,12 @@ Extract transcripts from YouTube videos and convert them into useful formats.
 
 ## Setup
 
-Use `terminal` with the Python from a PM-prepared Simmuse source checkout. The
+Use `terminal` with the Python from a PM-prepared Saju Rai source checkout. The
 `youtube` extra declares the helper's dependency; do not install packages into
-Simmuse with raw pip or project-discovering `uv run`.
+Saju Rai with raw pip or project-discovering `uv run`.
 
 From that checkout, first follow the isolated development-home setup in
-[Package Management](https://hermes-agent.nousresearch.com/docs/reference/package-management#developer-workflow),
+[Package Management](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/reference/package-management#developer-workflow),
 then prepare the extra and reactivate before running the helper:
 
 ```bash

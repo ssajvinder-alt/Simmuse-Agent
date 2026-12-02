@@ -1,4 +1,4 @@
-"""Behavior-contract compatibility tests for native Simmuse plugins."""
+"""Behavior-contract compatibility tests for native Saju Rai plugins."""
 
 from pathlib import Path
 import shutil

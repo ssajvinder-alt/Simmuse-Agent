@@ -2,10 +2,10 @@
 sidebar_position: 5
 ---
 
-# Connecting Desktop to Many Simmuse Instances
+# Connecting Desktop to Many Saju Rai Instances
 
-Register every Simmuse backend you own — the local runtime, remote gateways on
-your LAN or VPS, SSH hosts, and Simmuse Cloud instances — in one desktop app,
+Register every Saju Rai backend you own — the local runtime, remote gateways on
+your LAN or VPS, SSH hosts, and Saju Rai Cloud instances — in one desktop app,
 and use the agents on all of them side by side. Connections are persistent:
 each registered gateway dials its own backends and WebSockets on demand, and
 background agents keep streaming while you look at another gateway.
@@ -25,7 +25,7 @@ redirect there). Three doors lead to it:
   **Gateways** in the settings nav). The connections registry is a section
   of that page, below the machine-level connection-mode controls.
 - **The sidebar profile rail** — the plug button at the right end of the rail
-  (tooltip: **"Connect another Simmuse gateway…"**) deep-links straight to
+  (tooltip: **"Connect another Saju Rai gateway…"**) deep-links straight to
   the Gateways page. It is always visible, even before you have created
   a second profile or a second connection.
 - **The command palette** — **Cmd/Ctrl+K**, then type *Gateways* (also
@@ -34,16 +34,16 @@ redirect there). Three doors lead to it:
 ## The gateway registry
 
 The **Registered gateways** section of **Settings → Gateways** manages a named
-list of Simmuse gateways. Its intro says it plainly: *"Manage this device and
-every Simmuse gateway it can reach through remote, SSH, or Cloud connections."*
+list of Saju Rai gateways. Its intro says it plainly: *"Manage this device and
+every Saju Rai gateway it can reach through remote, SSH, or Cloud connections."*
 Each entry is a *connection*:
 
 | Kind | What it is | Auth |
 |---|---|---|
-| **Local** | "The Simmuse runtime managed by this app." | automatic |
-| **Remote gateway** | "A Simmuse gateway reachable over HTTP(S) — LAN, Tailscale, or the internet." | session token or OAuth |
-| **SSH** | "A Simmuse install reached over SSH." The app opens the tunnel and starts the dashboard for you | SSH key + adopted token |
-| **Simmuse Cloud** | "A hosted instance discovered through your Simmuse Cloud account." | portal sign-in |
+| **Local** | "The Saju Rai runtime managed by this app." | automatic |
+| **Remote gateway** | "A Saju Rai gateway reachable over HTTP(S) — LAN, Tailscale, or the internet." | session token or OAuth |
+| **SSH** | "A Saju Rai install reached over SSH." The app opens the tunnel and starts the dashboard for you | SSH key + adopted token |
+| **Saju Rai Cloud** | "A hosted instance discovered through your Saju Rai Cloud account." | portal sign-in |
 
 Rules worth knowing:
 
@@ -72,8 +72,8 @@ Rules worth knowing:
   kinds, so a cloud entry and a remote entry can't point at the same URL);
   **SSH** entries are deduplicated on the normalized `user@host:port` plus
   remote profile.
-- Cloud entries normally come from the Simmuse Cloud sign-in/discovery flow at
-  the top of the Gateways page — the **Simmuse Cloud** kind in the add-connection
+- Cloud entries normally come from the Saju Rai Cloud sign-in/discovery flow at
+  the top of the Gateways page — the **Saju Rai Cloud** kind in the add-connection
   editor points you there.
 
 Switch gateways from the **Sessions** sidebar. Profiles, chats, messaging, and
@@ -99,7 +99,7 @@ are remembered on this desktop. Collapsing a gateway preserves its profiles'
 individual collapse states. Each profile's new-session action targets that
 profile on its owning gateway.
 
-The Simmuse Cloud panel also lists **Saved Cloud gateways** when portal discovery
+The Saju Rai Cloud panel also lists **Saved Cloud gateways** when portal discovery
 is signed out. **Use gateway** selects an existing saved connection without
 changing the default gateway; **Active in this window** identifies the current
 one. Adding a new instance uses its friendly Cloud name, while existing custom
@@ -111,15 +111,15 @@ authentication; manage sign-in from the registered connection controls.
 1. Open **Settings → Gateways** and scroll to the connections registry (or
    click the plug in the profile rail).
 2. Click **Add connection**.
-3. Pick the kind: **Local**, **Simmuse Cloud**, **Remote gateway**, or **SSH**.
+3. Pick the kind: **Local**, **Saju Rai Cloud**, **Remote gateway**, or **SSH**.
    (**Local** is disabled while the app-managed local entry exists — which is
-   almost always; **Simmuse Cloud** directs you to the cloud sign-in/discovery
+   almost always; **Saju Rai Cloud** directs you to the cloud sign-in/discovery
    flow above.)
 4. Fill the fields:
    - **Name** — required, unique; the "device name" shown everywhere this
      instance appears (placeholder: `Homelab`). Max 64 characters.
    - *Remote gateway only:*
-     - **Gateway URL** — the base URL of a running `hermes serve` backend,
+     - **Gateway URL** — the base URL of a running `sajurai serve` backend,
        e.g. `http://homelab.lan:9119`. Reverse-proxy path prefixes work.
      - **Authentication** — choose **Session token** or **OAuth**:
        - **Session token** — paste the dashboard session token from the
@@ -134,10 +134,10 @@ authentication; manage sign-in from the registered connection controls.
        shell; on a `zsh` login shell the probe watchdog cannot kill the whole
        process group, so a hung probe's grandchildren may linger on the remote
        (bash/sh remotes reap them).
-     - **Simmuse path (optional)** — full path to the `hermes` executable on
+     - **Saju Rai path (optional)** — full path to the `sajurai` executable on
        the remote (for example `/opt/hermes/bin/hermes`). Leave blank to
        auto-detect. Set it when the remote's non-interactive shell does not
-       have `hermes` on its `PATH` and **Test** reports *"Simmuse is not
+       have `sajurai` on its `PATH` and **Test** reports *"Saju Rai is not
        installed on the remote host"*; clearing the field restores
        auto-detection.
 5. Click **Save connection** (or **Cancel**).
@@ -147,7 +147,7 @@ Edit any non-local entry later with the pencil button, or remove it with the
 trash button — removal asks for confirmation and reminds you that *"The
 instance itself is not touched — you can add it again any time."*
 
-:::info The remote backend is a running `hermes serve` process
+:::info The remote backend is a running `sajurai serve` process
 Nothing here works unless the backend is actually up and reachable on the
 other machine. The desktop app attaches to it; it does not start it for you
 (except for SSH connections, where the app starts the dashboard over the
@@ -191,11 +191,11 @@ Each `(connection, profile)` pair gets its own socket, and Desktop caches the
 gateway descriptor it dialed so the next open joins the same connection —
 background agents keep streaming while you look at another gateway. Desktop
 never spawns or reaps a *remote* gateway; each one owns its own lifetime. For a
-**local** profile, the first open runs `hermes gateway ensure`, which attaches
+**local** profile, the first open runs `sajurai gateway ensure`, which attaches
 to that profile's running gateway or, when there is none, installs and starts a
 persistent per-profile gateway (a systemd/launchd service where one exists,
 otherwise a detached daemon). That gateway keeps running after you close the
-app — it has no idle shutdown — until you stop it with `hermes gateway stop`.
+app — it has no idle shutdown — until you stop it with `sajurai gateway stop`.
 
 Approval buttons route back to the session's owning backend, not whichever
 profile is currently selected. For a local secondary profile, Desktop can use
@@ -207,7 +207,7 @@ an obsolete backend.
 ### Switching and scoping
 
 The sidebar foot follows one hierarchy: **gateway → profile → sessions**.
-Gateways are machines or hosted backends; profiles are isolated Simmuse agents
+Gateways are machines or hosted backends; profiles are isolated Saju Rai agents
 that live on one gateway.
 
 - With one registered gateway, no gateway control is added. Local-only Desktop
@@ -297,14 +297,14 @@ side effect of sharing one Desktop window.
 ## Updating every instance at once
 
 **Settings → Gateways → Update all instances** (shown once more than one
-connection is registered) dispatches `hermes update` to every eligible
+connection is registered) dispatches `sajurai update` to every eligible
 connection in parallel:
 
 - **Local** updates through the app's own update pipeline (the same flow as
   Settings → Updates).
 - **Remote and SSH** connections are told to update themselves via their own
   backend — the update runs on *that* machine.
-- **Simmuse Cloud** instances are skipped with a *"Managed by Simmuse Cloud"*
+- **Saju Rai Cloud** instances are skipped with a *"Managed by Saju Rai Cloud"*
   note: the platform manages their versions.
 
 Each instance reports independently, so one unreachable box never wedges the
@@ -313,7 +313,7 @@ with their own message, per row.
 
 You rarely need the Settings button, though: once more than one update target
 exists, the app's regular update affordances (**Update now** on the About
-panel, ⌘K **Update Simmuse**, the update-ready toast) run the same fan-out
+panel, ⌘K **Update Saju Rai**, the update-ready toast) run the same fan-out
 automatically — active backend first, then every other eligible gateway, then
 the desktop app itself last. See
 [Updating](./desktop.md#updating) in the desktop guide.
@@ -359,7 +359,7 @@ multi-gateway roster is the reference consumer.
 ## Troubleshooting
 
 - **"Connection test failed"** — the backend isn't reachable at that URL from
-  this machine. Check that `hermes serve` is running on the remote host, the
+  this machine. Check that `sajurai serve` is running on the remote host, the
   port is open, and (for token auth) the token is current. Re-run **Test**
   after fixing.
 - **An agent shows but won't open** — run **Test** on its connection. The
@@ -368,7 +368,7 @@ multi-gateway roster is the reference consumer.
 - **A remote gateway is missing from the roster** — its backend is down or
   unreachable; the roster lists it under gateways with the error. SSH connections
   show *connect-on-demand* until first use — that's by design, not a failure.
-- **"Update Simmuse Desktop to chat with agents on other connections"** — the
+- **"Update Saju Rai Desktop to chat with agents on other connections"** — the
   app predates the multi-connection stack; update the desktop app itself.
 - **Duplicate device names** — not possible; names are enforced unique at
   save time. If a migrated name collided, it was suffixed (`Homelab 2`).

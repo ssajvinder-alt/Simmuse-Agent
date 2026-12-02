@@ -13,7 +13,7 @@ class StuckSocket extends EventTarget {
   }
 }
 
-const connectErrorMessage = 'Could not connect to Simmuse gateway'
+const connectErrorMessage = 'Could not connect to Saju Rai gateway'
 
 const rejection = (pending: Promise<void>): Promise<Error> =>
   pending.then(

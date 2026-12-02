@@ -3,53 +3,53 @@ import type { Translations } from './types'
 // The boot screen's copy (including the update-hold screen), composed by en.ts.
 export const enBoot = {
   boot: {
-    ready: 'Simmuse Desktop is ready',
+    ready: 'Saju Rai Desktop is ready',
     desktopBootFailedWithMessage: message => `Desktop boot failed: ${message}`,
     steps: {
       connectingGateway: 'Connecting live desktop gateway',
-      loadingSettings: 'Loading Simmuse settings',
+      loadingSettings: 'Loading Saju Rai settings',
       loadingSessions: 'Loading recent sessions',
-      retryingRemoteBackend: 'Reconnecting to the remote Simmuse backend…',
+      retryingRemoteBackend: 'Reconnecting to the remote Saju Rai backend…',
       startingDesktopConnection: 'Starting desktop connection',
-      startingHermesDesktop: 'Starting Simmuse Desktop…'
+      startingHermesDesktop: 'Starting Saju Rai Desktop…'
     },
     errors: {
       backgroundExited:
         'The service that runs your chats closed unexpectedly. Restart it to keep going — your chats and settings are safe.',
-      backgroundExitedDuringStartup: 'Simmuse stopped right after it started.',
-      backendStopped: 'Simmuse stopped working in the background',
-      restartHermes: 'Restart Simmuse',
+      backgroundExitedDuringStartup: 'Saju Rai stopped right after it started.',
+      backendStopped: 'Saju Rai stopped working in the background',
+      restartHermes: 'Restart Saju Rai',
       openLogs: 'Open logs',
-      desktopBootFailed: "Simmuse couldn't start",
-      gatewayConnectionLost: 'Simmuse lost its connection',
+      desktopBootFailed: "Saju Rai couldn't start",
+      gatewayConnectionLost: 'Saju Rai lost its connection',
       gatewayConnectionLostDetail:
         'Still trying to reconnect. You can keep reading and drafting. If this keeps up, reconnect now or check your connection settings.',
       reconnectNow: 'Reconnect now',
       connectionSettings: 'Connection settings',
-      gatewaySignInRequired: 'Your remote Simmuse signed you out',
+      gatewaySignInRequired: 'Your remote Saju Rai signed you out',
       gatewaySignInRequiredDetail: 'Sign in again to reconnect. Your chats and settings are safe.',
       signInAgain: 'Sign in again',
-      ipcBridgeUnavailable: "Simmuse Desktop couldn't talk to its own background layer. Restart the app."
+      ipcBridgeUnavailable: "Saju Rai Desktop couldn't talk to its own background layer. Restart the app."
     },
     // Plain causes for a local backend boot failure (`classifyBootFailure`);
     // the raw output stays behind "Show recent logs".
     causes: {
-      exitedEarly: "Simmuse's background service stopped right after starting.",
-      timedOut: "Simmuse's background service didn't answer in time.",
-      permission: "Simmuse couldn't write to its data folder (permission problem).",
-      diskFull: 'The disk is full, so Simmuse could not start.',
-      portInUse: 'Another program is using the network port Simmuse needs.',
-      installMissing: "Part of Simmuse's installation is missing. Choose Repair install to put it back."
+      exitedEarly: "Saju Rai's background service stopped right after starting.",
+      timedOut: "Saju Rai's background service didn't answer in time.",
+      permission: "Saju Rai couldn't write to its data folder (permission problem).",
+      diskFull: 'The disk is full, so Saju Rai could not start.',
+      portInUse: 'Another program is using the network port Saju Rai needs.',
+      installMissing: "Part of Saju Rai's installation is missing. Choose Repair install to put it back."
     },
     failure: {
-      title: "Simmuse couldn't start",
+      title: "Saju Rai couldn't start",
       description:
-        "Simmuse's background service didn't come up. Try one of the recovery steps below. Nothing here deletes your chats or settings.",
+        "Saju Rai's background service didn't come up. Try one of the recovery steps below. Nothing here deletes your chats or settings.",
       details: 'Details',
       remoteTitle: 'Remote gateway sign-in required',
       remoteDescription:
         'Your remote gateway session has expired. Sign in again to reconnect. Nothing here deletes your chats or settings.',
-      webappTitle: 'Sign in to Simmuse',
+      webappTitle: 'Sign in to Saju Rai',
       webappDescription: 'Run hermes webapp on this computer to sign this browser in.',
       retry: 'Retry',
       repairInstall: 'Repair install',
@@ -84,28 +84,28 @@ export const enBoot = {
       identityProvider: 'your identity provider'
     },
     updateHold: {
-      title: 'An earlier update still holds Simmuse',
-      titleUnverified: "Simmuse can't confirm the last update finished",
+      title: 'An earlier update still holds Saju Rai',
+      titleUnverified: "Saju Rai can't confirm the last update finished",
       description:
-        "Simmuse is holding off on starting so it can't load files an update may still be changing. It starts by itself as soon as the hold ends.",
+        "Saju Rai is holding off on starting so it can't load files an update may still be changing. It starts by itself as soon as the hold ends.",
       heldByProcess: pid =>
-        `The update (process ${pid}) exited, but a process it started still holds the Simmuse install.`,
-      heldUnknown: 'An update exited, but a process it started still holds the Simmuse install.',
-      unverified: "The update helper couldn't check who owns the Simmuse install right now. Simmuse keeps checking.",
+        `The update (process ${pid}) exited, but a process it started still holds the Saju Rai install.`,
+      heldUnknown: 'An update exited, but a process it started still holds the Saju Rai install.',
+      unverified: "The update helper couldn't check who owns the Saju Rai install right now. Saju Rai keeps checking.",
       since: time => `Waiting since ${time}`,
       lastChecked: time => `Last checked ${time}`,
       recoveryHint:
-        'This usually clears in a few minutes. If it does not: quit Simmuse, end leftover git or hermes processes (or restart the computer), then open Simmuse again.',
+        'This usually clears in a few minutes. If it does not: quit Saju Rai, end leftover git or hermes processes (or restart the computer), then open Saju Rai again.',
       checkAgain: 'Check again',
-      quit: 'Quit Simmuse',
+      quit: 'Quit Saju Rai',
       openLogs: 'Open logs',
       startAnyway: 'Start anyway…',
-      confirmTitle: 'Start Simmuse while the update still holds it?',
+      confirmTitle: 'Start Saju Rai while the update still holds it?',
       confirmBody:
-        "The leftover update process may still be changing Simmuse's files. Starting now can load a half-updated install, which may not work until you run the update again. Simmuse records this choice in its log and leaves the update marker in place.",
+        "The leftover update process may still be changing Saju Rai's files. Starting now can load a half-updated install, which may not work until you run the update again. Saju Rai records this choice in its log and leaves the update marker in place.",
       confirmKeepWaiting: 'Keep waiting',
       confirmStart: 'Start anyway',
-      startAnywayRefused: 'What holds the install changed before Simmuse could start. Review it and try again.'
+      startAnywayRefused: 'What holds the install changed before Saju Rai could start. Review it and try again.'
     }
   }
 } satisfies Pick<Translations, 'boot'>

@@ -1,5 +1,5 @@
 /**
- * Raw palette table for every built-in Simmuse theme preset — the single source
+ * Raw palette table for every built-in Saju Rai theme preset — the single source
  * of truth shared by the desktop app (which layers OKLCH synthesis, terminal
  * palettes and typography on top) and the web dashboard (which projects each
  * preset down to its 3-slot background/midground/foreground model via
@@ -438,7 +438,7 @@ export const THEME_PRESET_PALETTES = {
       userBubbleBorder: '#242466'
     }
   },
-  // Simmuse's own look: true black surfaces with a single hot-orange accent. Neutrals stay
+  // Saju Rai's own look: true black surfaces with a single hot-orange accent. Neutrals stay
   // cool-neutral so the orange is the only colour that moves; orange on black is ~8:1 and
   // black ink on the orange fill is ~8:1, so both text and buttons clear WCAG AA.
   simmuse: {

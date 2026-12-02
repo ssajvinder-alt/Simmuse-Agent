@@ -243,7 +243,7 @@ def _spawn(monkeypatch, tmp_path) -> dict[str, str]:
 
 @pytest.mark.platforms("posix")
 def test_the_launcher_runs_its_idle_check_through_the_installs_stable_command(tmp_path, monkeypatch):
-    """The screen outlives ``hermes update``: a check pinned to the starter's interpreter and its inherited
+    """The screen outlives ``sajurai update``: a check pinned to the starter's interpreter and its inherited
     dependency generation fails with ModuleNotFoundError once that generation is collected, forever. On a store
     install the launcher gets the ``hermes --run-module`` launcher, which loads the current one at every run."""
     from hermes_cli import _launchers

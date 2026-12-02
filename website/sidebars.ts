@@ -25,7 +25,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Using Simmuse',
+      label: 'Using Saju Rai',
       collapsed: true,
       items: [
         'user-guide/cli',
@@ -101,6 +101,8 @@ const sidebars: SidebarsConfig = {
             'user-guide/features/plugins',
             'user-guide/features/built-in-plugins',
             'user-guide/features/plugin-catalog',
+            'user-guide/features/whatsapp-marketing',
+            'user-guide/features/whatsapp-marketing-policy',
           ],
         },
         {
@@ -128,16 +130,19 @@ const sidebars: SidebarsConfig = {
           label: 'Media & Web',
           items: [
             'user-guide/features/voice-mode',
+            'user-guide/features/voice-agent-builder',
             'user-guide/features/wake-word',
             'user-guide/features/web-search',
             'user-guide/features/x-search',
             'user-guide/features/browser',
             'user-guide/features/credential-vault',
             'user-guide/features/computer-use',
+            'user-guide/features/meta-studio',
             'user-guide/features/bot-screen',
             'user-guide/features/vision',
             'user-guide/features/image-generation',
             'user-guide/features/spotify',
+            'user-guide/features/youtube',
             'user-guide/features/pets',
             'user-guide/features/tts',
             'user-guide/features/deliverable-mode',

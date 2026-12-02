@@ -1,0 +1,10 @@
+{
+  "name": "meta_studio",
+  "label": "Meta Studio",
+  "description": "Backend API for the Meta Studio desktop page (Instagram and Facebook Pages).",
+  "icon": "Share2",
+  "version": "0.1.0",
+  "tab": { "path": "/meta-studio", "hidden": true },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

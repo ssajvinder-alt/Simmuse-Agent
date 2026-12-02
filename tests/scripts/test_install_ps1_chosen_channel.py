@@ -1,6 +1,6 @@
-"""install.ps1 reads the update channel a checkout chose, as Simmuse wrote it (#137714).
+"""install.ps1 reads the update channel a checkout chose, as Saju Rai wrote it (#137714).
 
-The Windows twin of test_install_sh_chosen_channel: the record comes from Simmuse's
+The Windows twin of test_install_sh_chosen_channel: the record comes from Saju Rai's
 own writer, and the installer's pre-Python reader must find it by this install's id.
 """
 from pathlib import Path

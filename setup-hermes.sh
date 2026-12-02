@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# Simmuse Agent Setup Script — THE dev-environment entry point.
+# Saju Rai Setup Script — THE dev-environment entry point.
 # ============================================================================
 # Sets up the pm-managed development environment from a fresh clone:
 #   1. Stage the pinned uv from pm/lock.json (sha256-verified, into the pm
@@ -41,7 +41,7 @@ cd "$SCRIPT_DIR"
 export UV_NO_CONFIG=1
 
 echo ""
-echo -e "${CYAN}☤ Simmuse Agent Setup${NC}"
+echo -e "${CYAN}☤ Saju Rai Setup${NC}"
 echo ""
 
 # ============================================================================
@@ -210,7 +210,7 @@ fi
 # Publish user-facing launchers
 # ============================================================================
 
-echo -e "${CYAN}→${NC} Setting up hermes command..."
+echo -e "${CYAN}→${NC} Setting up sajurai command..."
 
 # Reuse the bootstrap interpreter only to run the shared launcher writer.
 bin_dir="$HOME/.local/bin"
@@ -221,7 +221,7 @@ if ! "$boot_py" -I -X utf8 hermes_cli/_launchers.py "$bin_dir"; then
     echo -e "${RED}✗${NC} launcher publication failed" >&2
     exit 1
 fi
-echo -e "${GREEN}✓${NC} Published Simmuse commands in $bin_dir"
+echo -e "${GREEN}✓${NC} Published Saju Rai commands in $bin_dir"
 
 if [ "$os" != win32 ]; then
     # Determine the appropriate shell config file
@@ -249,7 +249,7 @@ if [ "$os" != win32 ]; then
             if ! echo "$PATH" | tr ':' '\n' | grep -q "^$HOME/.local/bin$"; then
                 if ! grep -q '\.local/bin' "$SHELL_CONFIG" 2>/dev/null; then
                     echo "" >> "$SHELL_CONFIG"
-                    echo "# Simmuse Agent — ensure ~/.local/bin is on PATH" >> "$SHELL_CONFIG"
+                    echo "# Saju Rai — ensure ~/.local/bin is on PATH" >> "$SHELL_CONFIG"
                     echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$SHELL_CONFIG"
                     echo -e "${GREEN}✓${NC} Added ~/.local/bin to PATH in $SHELL_CONFIG"
                 else
@@ -293,14 +293,14 @@ echo "  1. Activate the dev environment (venv-style, in THIS shell):"
 echo "     source ./activate"
 echo ""
 echo "  2. Run the setup wizard to configure API keys:"
-echo "     hermes setup"
+echo "     sajurai setup"
 echo ""
 echo "  3. Start chatting:"
-echo "     hermes"
+echo "     sajurai"
 echo ""
 echo "Other commands:"
-echo "  hermes pm install     # Re-run the tool + dependency install"
-echo "  hermes status         # Check configuration"
-echo "  hermes doctor         # Diagnose issues"
+echo "  sajurai pm install     # Re-run the tool + dependency install"
+echo "  sajurai status         # Check configuration"
+echo "  sajurai doctor         # Diagnose issues"
 echo "  deactivate            # Undo the activation (restore PATH etc.)"
 echo ""

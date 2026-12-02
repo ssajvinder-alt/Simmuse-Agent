@@ -1,4 +1,4 @@
-"""Helpers for loading Simmuse .env files consistently across entrypoints."""
+"""Helpers for loading Saju Rai .env files consistently across entrypoints."""
 
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ _DOTENV_LOCK = threading.RLock()
 # (#115955). A value an earlier dotenv pass published is still reloaded normally.
 _SPAWN_CREDENTIAL_KEYS: frozenset[str] = frozenset({"HERMES_DASHBOARD_SESSION_TOKEN"})
 
-# Behavioral routing keys a parent Simmuse process injects into child env that silently redirect a profile
+# Behavioral routing keys a parent Saju Rai process injects into child env that silently redirect a profile
 # onto the wrong provider path; these — and ONLY these — are scrubbed at startup when absent from the
 # profile's .env. Credentials are excluded: shell exports are a documented way to supply them, and
 # read-time secret-scope checks (agent/secret_scope.py) own cross-profile credential isolation.
@@ -341,7 +341,7 @@ def _sanitize_loaded_credentials() -> None:
             "rich-text editor, or web page that substituted lookalike\n"
             "  Unicode glyphs for ASCII letters. If authentication fails "
             "(e.g. \"API key not valid\"), re-copy the key from the\n"
-            "  provider's dashboard and run `hermes setup` (or edit the "
+            "  provider's dashboard and run `sajurai setup` (or edit the "
             ".env file in a plain-text editor).",
             file=sys.stderr,
         )
@@ -426,7 +426,7 @@ def _load_dotenv_with_fallback(
 
     ``load_pass`` groups the layered files of one ``load_hermes_dotenv`` call: within a pass a later layer
     (project, managed) still sees the earlier layer's output, as it always did; only OTHER passes' output
-    is peeled. A bare call (``hermes send``'s direct reload) is its own pass."""
+    is peeled. A bare call (``sajurai send``'s direct reload) is its own pass."""
     assignments = _parse_dotenv_file(path)
     with _DOTENV_LOCK:
         if load_pass is None:
@@ -518,7 +518,7 @@ def _bootstrap_env(home: Path | None = None, project_env: Path | None = None) ->
 
 def selected_config_backend_name(home: Path | None = None) -> str:
     """The config backend ``load_hermes_dotenv`` selects for *home*, decided without loading or
-    booting anything. For a caller that must decide before Simmuse starts (Docker stage2 skips the
+    booting anything. For a caller that must decide before Saju Rai starts (Docker stage2 skips the
     config-file migration in remote mode, D12)."""
     from hermes_cli.config_backend import BACKEND_ENV
 
@@ -655,7 +655,7 @@ def load_hermes_dotenv(
     project_env: str | os.PathLike | None = None,
     load_external_secrets: bool = True,
 ) -> list[Path]:
-    """Load Simmuse env files: ``~/.hermes/.env`` overrides stale shell exports; project ``.env`` is a dev
+    """Load Saju Rai env files: ``~/.hermes/.env`` overrides stale shell exports; project ``.env`` is a dev
     fallback that only fills gaps when the user env exists (and overrides shell vars when it does not)."""
     from agent.safe_worker_policy import worker_config_snapshot
 
@@ -898,8 +898,8 @@ def _refuse_protected_env_from_sources(report, backend=None, environ_before=None
         print(f"  Secret sources: ignored {BACKEND_ENV} from a secrets: source (the config backend is "
               "chosen by .env or the process environment only).", file=sys.stderr)
         return
-    outcome = (f"Simmuse does not serve profile home {routed_home} with it." if routed_home is not None
-               else "Simmuse does not start with it.")
+    outcome = (f"Saju Rai does not serve profile home {routed_home} with it." if routed_home is not None
+               else "Saju Rai does not start with it.")
     raise ConfigBackendUnavailable(
         f"A secrets: source supplies {', '.join(clash)}, which the {backend.name!r} config "
         "backend uses to reach its config plane. That credential must come from auth.json or .env, never "
@@ -917,7 +917,7 @@ def _publish_staged_env(staged: dict, environ_before: dict) -> None:
 
 def _apply_external_secret_sources(home_path: Path) -> None:
     """Pull secrets from every enabled external source into env — AFTER dotenv (sources need .env bootstrap
-    tokens), BEFORE Simmuse reads credentials; failures never block startup. Precedence/conflicts/provenance
+    tokens), BEFORE Saju Rai reads credentials; failures never block startup. Precedence/conflicts/provenance
     live in ``registry.apply_all``; this wrapper owns the once-per-home guard, the post-apply ASCII sweep,
     the ``_SECRET_SOURCES`` map and status lines."""
     home_key = str(Path(home_path).resolve())

@@ -13,7 +13,7 @@ facts this branch already ships:
 
 A sealed tree (no ``.git``) belongs to a steward: only the steward removes
 or replaces its code. The refusal messages below always leave the user a
-working next step for their data (``hermes uninstall --data`` / the
+working next step for their data (``sajurai uninstall --data`` / the
 desktop app's Settings -> About page).
 """
 
@@ -37,20 +37,20 @@ STEWARD_APT_TERMUX = "apt-termux"
 # code).
 STEWARD_UPDATE_MESSAGES = {
     STEWARD_DESKTOP: (
-        "✗ This Simmuse runs from inside the desktop app bundle.\n"
+        "✗ This Saju Rai runs from inside the desktop app bundle.\n"
         "\n"
         "Manage updates from within the desktop app.\n"
         "Prefer a self-managed source install? See:\n"
         "  https://ssajvinder-alt.github.io/Simmuse-Agent/docs/user-guide/switching-to-source"
     ),
     STEWARD_NIX: (
-        "✗ This Simmuse runs from the Nix store.\n"
+        "✗ This Saju Rai runs from the Nix store.\n"
         "\n"
         "The store path is immutable. Update through your flake:\n"
         "  nix flake update && rebuild your profile or system"
     ),
     STEWARD_APT_TERMUX: (
-        "✗ This Simmuse runs from a Termux APT package.\n"
+        "✗ This Saju Rai runs from a Termux APT package.\n"
         "\n"
         "The package manager owns the code tree. Update with:\n"
         "  pkg upgrade hermes-agent"
@@ -61,9 +61,9 @@ STEWARD_UPDATE_MESSAGES = {
 # pins a bionic CPython with no Android wheels, so a source sync would
 # build sdists on the phone. The APT package is the only supported shape.
 SOURCE_ON_TERMUX_UPDATE_MESSAGE = (
-    "✗ This Simmuse is a source checkout running under Termux.\n"
+    "✗ This Saju Rai is a source checkout running under Termux.\n"
     "\n"
-    "Source installs are not supported on Termux — `hermes update` would\n"
+    "Source installs are not supported on Termux — `sajurai update` would\n"
     "build Python packages on the device. Switch to the APT package:\n"
     "  pkg install hermes-agent"
 )
@@ -71,9 +71,9 @@ SOURCE_ON_TERMUX_UPDATE_COMMAND = "pkg install hermes-agent"
 
 
 _STEWARD_UPDATE_FALLBACK = (
-    "✗ This Simmuse install is managed by {steward}.\n"
+    "✗ This Saju Rai install is managed by {steward}.\n"
     "\n"
-    "The tree has no git checkout, so `hermes update` cannot update it.\n"
+    "The tree has no git checkout, so `sajurai update` cannot update it.\n"
     "Update it with the tool that installed it."
 )
 
@@ -81,13 +81,13 @@ _STEWARD_UPDATE_FALLBACK = (
 # tree. The steward put the code there; the steward removes it. The
 # desktop-app message is per-OS because each OS owns app removal
 # differently.
-_STEWARD_DELETE_DATA_PREAMBLE = "To delete your Simmuse data (chats, configuration, etc),\n"
-_STEWARD_DELETE_DATA_CLI = "run:\n$ hermes uninstall --data\n"
-_STEWARD_DELETE_DATA_DESKTOP = "Open Simmuse Desktop, go to Settings -> About, and delete your data from there.\n"
+_STEWARD_DELETE_DATA_PREAMBLE = "To delete your Saju Rai data (chats, configuration, etc),\n"
+_STEWARD_DELETE_DATA_CLI = "run:\n$ sajurai uninstall --data\n"
+_STEWARD_DELETE_DATA_DESKTOP = "Open Saju Rai Desktop, go to Settings -> About, and delete your data from there.\n"
 
 _STEWARD_UNINSTALL_MESSAGES = {
     STEWARD_DOCKER: (
-        "✗ This Simmuse runs from a Docker image.\n"
+        "✗ This Saju Rai runs from a Docker image.\n"
         "\n"
         "There is no code to uninstall — remove the container and image:\n"
         "  docker rm <container> && docker rmi nousresearch/hermes-agent\n"
@@ -96,7 +96,7 @@ _STEWARD_UNINSTALL_MESSAGES = {
         _STEWARD_DELETE_DATA_CLI
     ),
     STEWARD_APT_TERMUX: (
-        "✗ This Simmuse was installed by a Termux APT package.\n"
+        "✗ This Saju Rai was installed by a Termux APT package.\n"
         "\n"
         "The package manager owns the code tree — uninstall it with:\n"
         "  pkg uninstall hermes-agent\n"
@@ -105,7 +105,7 @@ _STEWARD_UNINSTALL_MESSAGES = {
         _STEWARD_DELETE_DATA_CLI
     ),
     STEWARD_NIX: (
-        "✗ This Simmuse was installed by Nix.\n"
+        "✗ This Saju Rai was installed by Nix.\n"
         "\n"
         "The store path is immutable — uninstall it the same way you\n"
         "installed it: remove hermes-agent from your flake / profile\n"
@@ -116,7 +116,7 @@ _STEWARD_UNINSTALL_MESSAGES = {
     ),
 }
 
-_STEWARD_MANAGED_BY_DESKTOP = "✗ Simmuse is managed by the desktop app.\n"
+_STEWARD_MANAGED_BY_DESKTOP = "✗ Saju Rai is managed by the desktop app.\n"
 
 _STEWARD_DESKTOP_UNINSTALL_BY_PLATFORM = {
     "win32": (
@@ -138,14 +138,14 @@ _STEWARD_DESKTOP_UNINSTALL_BY_PLATFORM = {
 _STEWARD_DESKTOP_UNINSTALL_DEFAULT = (
     _STEWARD_MANAGED_BY_DESKTOP +
     "\n"
-    "Delete the Simmuse AppImage (or app directory) from wherever you\n"
+    "Delete the Saju Rai AppImage (or app directory) from wherever you\n"
     "saved it.\n" +
     _STEWARD_DELETE_DATA_PREAMBLE +
     _STEWARD_DELETE_DATA_DESKTOP
 )
 
 _STEWARD_UNINSTALL_FALLBACK = (
-    "✗ Simmuse is managed by {steward}.\n"
+    "✗ Saju Rai is managed by {steward}.\n"
     "\n"
     "The tree has no git checkout, so the uninstaller will not remove it.\n"
     "Remove it with the tool that installed it.\n"
@@ -158,7 +158,7 @@ _STEWARD_UNINSTALL_FALLBACK = (
 
 
 def steward_update_message(steward: str) -> str:
-    """The `hermes update` refusal text for a sealed tree."""
+    """The `sajurai update` refusal text for a sealed tree."""
     message = STEWARD_UPDATE_MESSAGES.get(steward)
     if message is not None:
         return message

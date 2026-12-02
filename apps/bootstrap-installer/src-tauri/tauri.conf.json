@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Simmuse",
+  "productName": "Saju Rai",
   "version": "0.0.0",
   "identifier": "com.simmuse.setup",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Simmuse",
+        "title": "Saju Rai",
         "width": 880,
         "height": 620,
         "minWidth": 720,
@@ -34,9 +34,9 @@
   "bundle": {
     "active": true,
     "category": "DeveloperTool",
-    "shortDescription": "Simmuse",
-    "longDescription": "Installs Simmuse Agent on your machine. Drives scripts/install.ps1 (Windows) and scripts/install.sh (macOS/Linux).",
-    "publisher": "Simmuse",
+    "shortDescription": "Saju Rai",
+    "longDescription": "Installs Saju Rai Agent on your machine. Drives scripts/install.ps1 (Windows) and scripts/install.sh (macOS/Linux).",
+    "publisher": "Saju Rai",
     "copyright": "Based on Hermes Agent, Copyright © 2025 Nous Research (MIT License)",
     "targets": [
       "app",

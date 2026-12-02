@@ -1,4 +1,4 @@
-"""Audit: actual boto3 HTTP/EventStream parsing before Simmuse normalization."""
+"""Audit: actual boto3 HTTP/EventStream parsing before Saju Rai normalization."""
 
 import json
 import struct

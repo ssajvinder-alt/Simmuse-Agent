@@ -1,6 +1,6 @@
 /**
- * A `display.*` method-not-found from a Portal-managed (Simmuse Cloud) backend must not be
- * rendered as "Update the bot's Simmuse": the user cannot update a managed release, and the
+ * A `display.*` method-not-found from a Portal-managed (Saju Rai Cloud) backend must not be
+ * rendered as "Update the bot's Saju Rai": the user cannot update a managed release, and the
  * managed Cloud tab already reports it is on the latest release (#120852). A self-upgradable
  * (git/remote) backend keeps the update instruction.
  *
@@ -43,11 +43,11 @@ vi.mock('./i18n', () => ({
   useBots: () => ({
     screen: {
       title: 'Screen',
-      portalUnavailable: 'Update the bot’s Simmuse to use Screen',
-      portalUnavailableManaged: 'Screen is not available on this managed Simmuse release yet',
-      unavailableTitle: 'Screen needs a newer Simmuse',
+      portalUnavailable: 'Update the bot’s Saju Rai to use Screen',
+      portalUnavailableManaged: 'Screen is not available on this managed Saju Rai release yet',
+      unavailableTitle: 'Screen needs a newer Saju Rai',
       managedNotIncludedTitle: 'Screen isn’t included on this bot',
-      managedNotIncludedBody: 'Simmuse Cloud includes Screen on bots with 8 GB of memory or more.',
+      managedNotIncludedBody: 'Saju Rai Cloud includes Screen on bots with 8 GB of memory or more.',
       notInstalledTitle: 'Screen packages missing',
       install: 'Install on host'
     }
@@ -79,8 +79,8 @@ it('a managed Cloud backend gets the managed-release copy, not a self-update ins
   const view = render(<BotScreenPane bot={cloudBot} />)
   await act(async () => {})
 
-  expect(view.getByText('Screen is not available on this managed Simmuse release yet')).toBeTruthy()
-  expect(view.queryByText('Update the bot’s Simmuse to use Screen')).toBeNull()
+  expect(view.getByText('Screen is not available on this managed Saju Rai release yet')).toBeTruthy()
+  expect(view.queryByText('Update the bot’s Saju Rai to use Screen')).toBeNull()
   view.unmount()
 })
 
@@ -89,8 +89,8 @@ it('a self-upgradable backend keeps the update instruction', async () => {
   const view = render(<BotScreenPane bot={gitBot} />)
   await act(async () => {})
 
-  expect(view.getByText('Update the bot’s Simmuse to use Screen')).toBeTruthy()
-  expect(view.queryByText('Screen is not available on this managed Simmuse release yet')).toBeNull()
+  expect(view.getByText('Update the bot’s Saju Rai to use Screen')).toBeTruthy()
+  expect(view.queryByText('Screen is not available on this managed Saju Rai release yet')).toBeNull()
   view.unmount()
 })
 

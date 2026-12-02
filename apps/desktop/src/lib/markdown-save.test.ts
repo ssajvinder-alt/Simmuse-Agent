@@ -84,7 +84,7 @@ it('exports a conversation as Markdown named after its title', async () => {
 
   expect(content).toContain('# Plan')
   expect(content).toContain('## You\n\nHi')
-  expect(content).toContain('## Simmuse\n\nHello!')
+  expect(content).toContain('## Saju Rai\n\nHello!')
   expect(options).toEqual({ filename: 'Plan.md', title: 'Export conversation' })
   expect(notify).toHaveBeenCalledWith(expect.objectContaining({ message: 'Conversation saved to /n/Plan.md' }))
 })

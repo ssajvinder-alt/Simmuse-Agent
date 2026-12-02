@@ -1,4 +1,4 @@
-// Simmuse ships in Simple mode, which rests panes, rows and readouts that inherited suites
+// Saju Rai ships in Simple mode, which rests panes, rows and readouts that inherited suites
 // assert on. Import this module FIRST in a suite that exercises the full (Advanced) app, so
 // the stored choice exists before any store reads it. Suites about Simple or the unstored
 // default must not import it.

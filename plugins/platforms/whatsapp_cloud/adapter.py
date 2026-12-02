@@ -615,7 +615,7 @@ class WhatsAppCloudAdapter(WhatsAppBehaviorMixin, BasePlatformAdapter):
     async def send_voice(self, chat_id: str, audio_path: str, caption: Optional[str] = None, reply_to: Optional[str] = None,
                          is_voice: Optional[bool] = None, **kwargs) -> SendResult:
         """Voice message: ``audio/ogg; codecs=opus`` renders as a voice bubble, so a
-        local MP3 (Simmuse TTS output) is converted via ffmpeg first; other audio is sent as-is.
+        local MP3 (Saju Rai TTS output) is converted via ffmpeg first; other audio is sent as-is.
         A plain audio MEDIA file (``is_voice=False``) is never converted into a voice bubble."""
         mime_type: Optional[str] = None
         if is_voice is False and audio_path.lower().endswith(".mp3"):
@@ -780,7 +780,10 @@ class WhatsAppCloudAdapter(WhatsAppBehaviorMixin, BasePlatformAdapter):
             return
         for entry in payload.get("entry") or []:
             for change in (entry.get("changes") or []) if isinstance(entry, dict) else []:
-                if not isinstance(change, dict) or change.get("field") != "messages":
+                if not isinstance(change, dict):
+                    continue
+                claimed = await self._notify_webhook_observers(change, entry)
+                if change.get("field") != "messages":
                     continue  # account_alerts, template_status_update, … — not message ingress
                 value = change.get("value") or {}
                 if not isinstance(value, dict):
@@ -805,11 +808,17 @@ class WhatsAppCloudAdapter(WhatsAppBehaviorMixin, BasePlatformAdapter):
                     if isinstance(contact, dict) and (wa_id := str(contact.get("wa_id") or "").strip())
                 }
                 for raw_message in value.get("messages") or []:
-                    if isinstance(raw_message, dict):
+                    if isinstance(raw_message, dict) and str(raw_message.get("id") or "") not in claimed:
                         await self._ingest_message(raw_message, contacts_by_waid, metadata)
                 for status in value.get("statuses") or []:
                     if isinstance(status, dict):
                         logger.debug("[whatsapp_cloud] status %s for %s", status.get("status"), status.get("id"))
+
+    async def _notify_webhook_observers(self, change: dict[str, Any], entry: dict[str, Any]) -> set[str]:
+        """Hand a raw ``changes`` entry to registered observers (whatsapp-marketing); the ids they
+        return were consumed (e.g. an opt-out keyword) and skip agent dispatch."""
+        from gateway.platforms.whatsapp_common import run_webhook_observers
+        return await asyncio.to_thread(run_webhook_observers, change, entry)
 
     async def _ingest_message(self, raw_message: dict[str, Any], contacts_by_waid: dict[str, str], metadata: dict[str, Any]) -> None:
         """Dedup → build event → handle_message. Neither build nor dispatch errors may
@@ -1086,7 +1095,7 @@ def _is_connected(config) -> bool:
 
 
 def _interactive_setup() -> None:
-    """``hermes gateway setup`` entry: the same wizard ``hermes whatsapp-cloud`` runs."""
+    """``sajurai gateway setup`` entry: the same wizard ``sajurai whatsapp-cloud`` runs."""
     from .setup_wizard import run_whatsapp_cloud_setup
     run_whatsapp_cloud_setup()
 
@@ -1103,7 +1112,7 @@ _PLATFORM_HINT = (
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Simmuse plugin system.
+    """Plugin entry point — called by the Saju Rai plugin system.
 
     No ``validate_config``: an unconfigured adapter still reaches ``connect()``, which records the
     ``whatsapp_cloud_unconfigured`` fatal error (same outcome as the former core wiring). No
@@ -1113,8 +1122,8 @@ def register(ctx) -> None:
     ctx.register_platform(
         name="whatsapp_cloud", label="WhatsApp Business (Cloud)", adapter_factory=WhatsAppCloudAdapter,
         dashboard_label="WhatsApp Cloud API",
-        dashboard_description="Use Simmuse via Meta's hosted WhatsApp Cloud API (no local bridge).",
-        docs_url="https://ssajvinder-alt.github.io/Simmuse-Agent/docs/user-guide/messaging/whatsapp-cloud",
+        dashboard_description="Use Saju Rai via Meta's hosted WhatsApp Cloud API (no local bridge).",
+        docs_url="https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp-cloud",
         check_fn=check_whatsapp_cloud_requirements, is_connected=_is_connected,
         config_connected_fn=config_connected_extra("phone_number_id", "access_token"),
         required_env=["WHATSAPP_CLOUD_PHONE_NUMBER_ID", "WHATSAPP_CLOUD_ACCESS_TOKEN"],

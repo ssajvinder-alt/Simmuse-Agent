@@ -9,9 +9,9 @@ import { type LoadedInstructions, loadProjectInstructions, saveProjectInstructio
 import { notify, notifyError } from '@/store/notifications'
 import { $projectInstructionsDialog, closeProjectInstructions } from '@/store/project-instructions-dialog'
 
-// Plain-language guidance for Simmuse that applies to every conversation in a project's main folder.
+// Plain-language guidance for Saju Rai that applies to every conversation in a project's main folder.
 // It is saved inside a marked block in the project folder's context file (see lib/project-instructions),
-// the same file Simmuse already reads, so nothing else in that file is changed.
+// the same file Saju Rai already reads, so nothing else in that file is changed.
 
 function problemText(loaded: LoadedInstructions): null | string {
   if (loaded.status === 'remote') {
@@ -19,7 +19,7 @@ function problemText(loaded: LoadedInstructions): null | string {
   }
 
   if (loaded.status === 'unsafe') {
-    return `${loaded.file} is ${loaded.reason === 'binary' ? 'not a text file' : 'too large to edit here'}, so Simmuse will not change it.`
+    return `${loaded.file} is ${loaded.reason === 'binary' ? 'not a text file' : 'too large to edit here'}, so Saju Rai will not change it.`
   }
 
   return null
@@ -96,7 +96,7 @@ export function ProjectInstructionsDialog() {
         <DialogHeader>
           <DialogTitle>Instructions for {request.name}</DialogTitle>
           <DialogDescription>
-            Tell Simmuse how to work in this project. These apply to every conversation in it.
+            Tell Saju Rai how to work in this project. These apply to every conversation in it.
           </DialogDescription>
         </DialogHeader>
 

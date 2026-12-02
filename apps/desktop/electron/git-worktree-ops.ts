@@ -212,7 +212,7 @@ async function ensureGitRepo(gitBin, dir) {
         '-c',
         'user.email=hermes@localhost',
         '-c',
-        'user.name=Simmuse',
+        'user.name=Saju Rai',
         'commit',
         '--allow-empty',
         '-m',

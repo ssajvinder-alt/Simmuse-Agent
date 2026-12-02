@@ -3,7 +3,7 @@
  * pin the precedence contract — sessionReveal ?? policy[mode] ?? userPref —
  * and the promise that matters to an existing install: Advanced is a no-op and
  * a round trip through Simple leaves every preference byte-identical. Simple is
- * Simmuse's default, so it is the one answer that is never stored.
+ * Saju Rai's default, so it is the one answer that is never stored.
  */
 
 import { atom } from 'nanostores'

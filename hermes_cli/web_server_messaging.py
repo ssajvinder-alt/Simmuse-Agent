@@ -25,7 +25,7 @@ _log = logging.getLogger("hermes_cli.web_server")
 _PLATFORM_OVERRIDES: dict[str, dict[str, Any]] = {
     "api_server": {
         "name": "API server",
-        "description": "Expose Simmuse as an OpenAI-compatible HTTP API for tools like Open WebUI.",
+        "description": "Expose Saju Rai as an OpenAI-compatible HTTP API for tools like Open WebUI.",
         "docs_url": "https://ssajvinder-alt.github.io/Simmuse-Agent/docs/user-guide/messaging/",
         "env_vars": (
             "API_SERVER_ENABLED", "API_SERVER_KEY", "API_SERVER_PORT", "API_SERVER_HOST",
@@ -47,7 +47,7 @@ _PLATFORM_OVERRIDES: dict[str, dict[str, Any]] = {
     },
     "relay": {
         "name": "Relay (experimental)",
-        "description": "Generic relay adapter fronted by the Simmuse Relay connector.",
+        "description": "Generic relay adapter fronted by the Saju Rai Relay connector.",
         "docs_url": "", "required_env": (),
     },
 }

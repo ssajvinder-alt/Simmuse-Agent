@@ -429,17 +429,18 @@ export function DesktopOnboardingOverlay({
       // `[data-glass-opaque]` in styles.css.
       data-glass-opaque=""
     >
+      <div aria-hidden className="aura-accent pointer-events-none absolute inset-0" />
       <div
         className={cn(
-          'relative w-full max-w-[45rem] transition-all duration-500 ease-out',
+          'relative w-full max-w-[45rem] transition-[transform,opacity] duration-500 ease-out',
           bare
             ? ''
-            : 'overflow-hidden rounded-xl border border-(--stroke-nous) bg-(--ui-chat-bubble-background) shadow-nous',
+            : 'motion-pop overflow-hidden rounded-2xl border border-(--ui-stroke-secondary) bg-(--ui-chat-bubble-background) shadow-(--elev-4)',
           // Bare confirm screen orchestrates its own per-element exit; the
           // carded states use the simple lift/blur dissolve.
           leaving && !bare
-            ? '-translate-y-1 scale-[0.985] opacity-0 blur-[2px]'
-            : 'translate-y-0 scale-100 opacity-100 blur-0'
+            ? '-translate-y-1 scale-[0.985] opacity-0'
+            : 'translate-y-0 scale-100 opacity-100'
         )}
       >
         {showPicker || !ready ? <Header /> : null}
@@ -593,7 +594,7 @@ export const FEATURED_ID = 'nous'
 // (it failed or came back empty, which drops the picker onto the key form).
 // Starting sign-in only needs the id; the backend's start reply decides the flow.
 const NOUS_FALLBACK: OAuthProvider = {
-  cli_command: 'hermes auth add nous',
+  cli_command: 'sajurai auth add nous',
   docs_url: 'https://portal.nousresearch.com',
   flow: 'device_code',
   id: FEATURED_ID,
@@ -690,7 +691,7 @@ export function Picker({ ctx }: { ctx: OnboardingContext }) {
   return (
     <div className="grid gap-2">
       <div className="grid max-h-[60dvh] gap-2 overflow-y-auto p-1">
-        {/* Simmuse's suggestion for someone bringing their own key leads the list, always visible. */}
+        {/* Saju Rai's suggestion for someone bringing their own key leads the list, always visible. */}
         <OpenRouterProviderRow onClick={() => openKeyForm('OPENROUTER_API_KEY')} />
         {featured ? <FeaturedProviderRow onSelect={select} provider={featured} /> : null}
         {/* The no-account path: everything runs on this machine. Shipped

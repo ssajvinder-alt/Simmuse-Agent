@@ -1,4 +1,4 @@
-//! Simmuse Setup — Tauri entrypoint.
+//! Saju Rai Setup — Tauri entrypoint.
 //!
 //! Spawns a single window pointed at the React frontend (apps/bootstrap-installer/src/).
 //! All install-time work lives in `bootstrap.rs` and is invoked through the Tauri
@@ -70,7 +70,7 @@ where
 /// The runtime's default activation policy is Regular. Entering it registers
 /// this bootstrap process as a Dock app even when Info.plist sets
 /// `LSUIElement`, and the real desktop is a different bundle id, so that
-/// registration is a second Simmuse icon. Update, repair, and non-macOS
+/// registration is a second Saju Rai icon. Update, repair, and non-macOS
 /// launches still build the installer UI. The installed-on-disk check is I/O
 /// and stays with the caller.
 pub fn handoff_before_appkit(is_macos: bool, mode: AppMode, force_setup: bool) -> bool {
@@ -113,10 +113,10 @@ pub fn run() {
 
     let mode = AppMode::from_args(std::env::args().skip(1));
     // Escape hatch: `--reinstall`/`--repair` forces the installer UI even when
-    // Simmuse is already installed, so users can re-run setup to repair a broken
+    // Saju Rai is already installed, so users can re-run setup to repair a broken
     // install instead of the launcher fast path silently relaunching the app.
     let force_setup = force_setup_from_args(std::env::args().skip(1));
-    tracing::info!(?mode, force_setup, "Simmuse installer starting");
+    tracing::info!(?mode, force_setup, "Saju Rai installer starting");
 
     // Hand off before constructing Tauri/AppKit. The setup callback is too
     // late: by then the process has already been registered as a regular
@@ -189,7 +189,7 @@ pub fn run() {
             paths::open_log_dir,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Simmuse Setup");
+        .expect("error while running Saju Rai Setup");
 }
 
 #[cfg(test)]

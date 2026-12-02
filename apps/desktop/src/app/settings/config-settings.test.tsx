@@ -83,7 +83,7 @@ afterEach(() => {
   vi.clearAllMocks()
 })
 
-// Settings → Safety now opens with Simmuse's plain-language permissions panel, which has its own
+// Settings → Safety now opens with Saju Rai's plain-language permissions panel, which has its own
 // switch ("Controlling the whole screen"). These cases are about the config field's switch.
 const findConfigSwitch = () =>
   vi.waitFor(() => {

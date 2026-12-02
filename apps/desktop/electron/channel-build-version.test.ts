@@ -28,13 +28,13 @@ function request(sequence: number = 65536, token: string = 'ab12cd34ef56ab78'): 
     windowsVersion: `0.${Math.floor(sequence / 65536)}.${sequence % 65536}.0`,
     identity: {
       token,
-      displayName: 'Simmuse no-registry-needed',
+      displayName: 'Saju Rai no-registry-needed',
       appId: `com.nousresearch.hermes-channel-${token}`,
       appNamePascal: `HermesChannel${token}`,
       artifactNamePascal: `HermesChannel${token}`,
       cliName: 'hermes-no-registry-needed',
       windowsExecutableName: 'hermes-no-registry-needed',
-      msixAppIdWithOrg: `Simmuse.SimmuseChannel${token}`
+      msixAppIdWithOrg: `SajuRai.SajuRaiChannel${token}`
     },
     bundleEnv: { HERMES_PREVIEW_FULL_CONNECTORS: '1' },
     publicBase: 'https://builds.example.test'
@@ -191,7 +191,8 @@ test('a channel that copies the stable identity packages and runs as the regular
   assert.equal(
     applyDesktopIdentity(
       {
-        getPath: (): string => assert.fail('stable userData must not be relocated'),
+        // Read-only: stable only looks for legacy state to migrate; it never sets a path.
+        getPath: (): string => path.join(os.tmpdir(), 'channel-build-version-absent', 'Saju Rai'),
         setPath: (): void => assert.fail('stable userData must not be relocated'),
         setName: (): void => assert.fail('stable name must not change')
       },

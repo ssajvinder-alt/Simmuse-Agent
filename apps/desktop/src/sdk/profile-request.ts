@@ -10,7 +10,7 @@ export interface PluginProfileRoute {
   primary?: true
   /** Desktop profile used to select the connection route. */
   profile: string
-  /** Backend Simmuse profile served by that route. */
+  /** Backend Saju Rai profile served by that route. */
   targetProfile: string
 }
 

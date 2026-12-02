@@ -55,7 +55,7 @@ export async function resolveSiblingWsUrl(
   const desktop = window.hermesDesktop
 
   if (!desktop?.getConnection) {
-    throw new Error('Simmuse Desktop connection bridge unavailable')
+    throw new Error('Saju Rai Desktop connection bridge unavailable')
   }
 
   const connectionId = route.connectionId?.trim() || null

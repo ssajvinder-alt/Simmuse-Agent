@@ -1,4 +1,4 @@
-"""Shared platform registry for Simmuse Agent."""
+"""Shared platform registry for Saju Rai."""
 
 from collections import OrderedDict
 from typing import NamedTuple

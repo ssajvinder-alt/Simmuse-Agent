@@ -109,7 +109,7 @@ it('does not show the old product name', () => {
   expect(container.textContent).not.toMatch(/hermes/i)
 })
 
-it('says in plain words whether Simmuse is ready', () => {
+it('says in plain words whether Saju Rai is ready', () => {
   expect(setupStatus('open', 'Mock Model')).toEqual({ tone: 'ok', text: 'Ready · Model: Mock Model' })
   expect(setupStatus('open', '  ').tone).toBe('pending')
   expect(setupStatus('connecting', 'x').text).toBe('Starting up…')

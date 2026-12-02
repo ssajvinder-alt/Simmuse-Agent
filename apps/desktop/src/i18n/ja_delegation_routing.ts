@@ -20,7 +20,7 @@ export const jaDelegationRouting: DelegationRoutingTranslations = {
   pluginMissing: 'モデルルートとプロファイルルートは Advanced Delegation プラグインが提供します。',
   pluginDisabled: 'Advanced Delegation はインストール済みですが、このプロファイルではオフです。',
   pluginNotLoaded:
-    'Advanced Delegation はオンですが、Simmuse がまだ読み込んでいません。完了するには Simmuse を再起動してください。',
+    'Advanced Delegation はオンですが、Saju Rai がまだ読み込んでいません。完了するには Saju Rai を再起動してください。',
   installPlugin: 'プラグインをインストール',
   installUnavailable:
     'Advanced Delegation はまだプラグインカタログにありません。スキルとツール › プラグイン からインストールしてください。',
@@ -29,11 +29,11 @@ export const jaDelegationRouting: DelegationRoutingTranslations = {
   modeFailed: 'サブエージェントのルーティングを変更できませんでした',
   loadFailed: 'サブエージェントのルーティングを読み込めませんでした',
   blockedPill: '動作していません',
-  blockedDetail: 'このモードが保存されているため、Simmuse は黙って既定を使わず、すべてのサブエージェントを拒否します。',
+  blockedDetail: 'このモードが保存されているため、Saju Rai は黙って既定を使わず、すべてのサブエージェントを拒否します。',
   blockedMissing: 'Advanced Delegation をインストールするまで、サブエージェントは起動しません。',
   blockedDisabled: 'このプロファイルで Advanced Delegation をオンにするまで、サブエージェントは起動しません。',
   blockedNotLoaded:
-    'Simmuse が Advanced Delegation を読み込むまで、サブエージェントは起動しません。Simmuse を再起動して完了してください。',
+    'Saju Rai が Advanced Delegation を読み込むまで、サブエージェントは起動しません。Saju Rai を再起動して完了してください。',
   blockedUnavailable: label =>
     `${label} がここで動作できるようになるまで、サブエージェントは起動しません。そのプラグインは動作できないと報告しています。`,
   blockedUnregistered: name =>

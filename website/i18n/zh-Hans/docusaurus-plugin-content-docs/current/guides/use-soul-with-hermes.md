@@ -1,14 +1,14 @@
 ---
 sidebar_position: 7
-title: "在 Simmuse 中使用 SOUL.md"
-description: "如何使用 SOUL.md 塑造 Simmuse Agent 的默认风格，哪些内容应放在其中，以及它与 AGENTS.md 和 /personality 的区别"
+title: "在 Saju Rai 中使用 SOUL.md"
+description: "如何使用 SOUL.md 塑造 Saju Rai 的默认风格，哪些内容应放在其中，以及它与 AGENTS.md 和 /personality 的区别"
 ---
 
-# 在 Simmuse 中使用 SOUL.md
+# 在 Saju Rai 中使用 SOUL.md
 
-`SOUL.md` 是你的 Simmuse 实例的**主要身份标识**。它是系统提示词（system prompt）中的第一项内容——定义了 Agent 是谁、如何表达，以及应避免什么。
+`SOUL.md` 是你的 Saju Rai 实例的**主要身份标识**。它是系统提示词（system prompt）中的第一项内容——定义了 Agent 是谁、如何表达，以及应避免什么。
 
-如果你希望每次与 Simmuse 交谈时都感受到一致的助手风格，或者想用自己的角色完全替换 Simmuse 的默认人设，这就是你需要编辑的文件。
+如果你希望每次与 Saju Rai 交谈时都感受到一致的助手风格，或者想用自己的角色完全替换 Saju Rai 的默认人设，这就是你需要编辑的文件。
 
 ## SOUL.md 的用途
 
@@ -16,12 +16,12 @@ description: "如何使用 SOUL.md 塑造 Simmuse Agent 的默认风格，哪些
 - 语气
 - 个性
 - 沟通风格
-- Simmuse 应有多直接或多温和
-- Simmuse 在风格上应避免什么
-- Simmuse 如何应对不确定性、分歧和模糊情况
+- Saju Rai 应有多直接或多温和
+- Saju Rai 在风格上应避免什么
+- Saju Rai 如何应对不确定性、分歧和模糊情况
 
 简而言之：
-- `SOUL.md` 关注的是 Simmuse 是谁，以及 Simmuse 如何表达
+- `SOUL.md` 关注的是 Saju Rai 是谁，以及 Saju Rai 如何表达
 
 ## SOUL.md 不适用的内容
 
@@ -41,13 +41,13 @@ description: "如何使用 SOUL.md 塑造 Simmuse Agent 的默认风格，哪些
 
 ## 文件位置
 
-Simmuse 目前仅使用当前实例的全局 SOUL 文件：
+Saju Rai 目前仅使用当前实例的全局 SOUL 文件：
 
 ```text
 ~/.hermes/SOUL.md
 ```
 
-如果你使用自定义主目录运行 Simmuse，路径变为：
+如果你使用自定义主目录运行 Saju Rai，路径变为：
 
 ```text
 $HERMES_HOME/SOUL.md
@@ -55,19 +55,19 @@ $HERMES_HOME/SOUL.md
 
 ## 首次运行行为
 
-如果 `SOUL.md` 尚不存在，Simmuse 会自动为你生成一个初始文件。
+如果 `SOUL.md` 尚不存在，Saju Rai 会自动为你生成一个初始文件。
 
 这意味着大多数用户一开始就有一个可以立即阅读和编辑的真实文件。
 
 注意：
-- 如果你已有 `SOUL.md`，Simmuse 不会覆盖它
-- 如果文件存在但为空，Simmuse 不会从中向提示词添加任何内容
+- 如果你已有 `SOUL.md`，Saju Rai 不会覆盖它
+- 如果文件存在但为空，Saju Rai 不会从中向提示词添加任何内容
 
-## Simmuse 如何使用它
+## Saju Rai 如何使用它
 
-Simmuse 启动会话时，会从 `HERMES_HOME` 读取 `SOUL.md`，扫描其中的提示词注入（prompt-injection）模式，必要时进行截断，并将其作为 **Agent 身份标识**——系统提示词中的第 1 个槽位。这意味着 `SOUL.md` 会完全替换内置的默认身份文本。
+Saju Rai 启动会话时，会从 `HERMES_HOME` 读取 `SOUL.md`，扫描其中的提示词注入（prompt-injection）模式，必要时进行截断，并将其作为 **Agent 身份标识**——系统提示词中的第 1 个槽位。这意味着 `SOUL.md` 会完全替换内置的默认身份文本。
 
-如果 `SOUL.md` 缺失、为空或无法加载，Simmuse 将回退到内置的默认身份。
+如果 `SOUL.md` 缺失、为空或无法加载，Saju Rai 将回退到内置的默认身份。
 
 文件内容不会被任何包装语言包裹。内容本身才是关键——按照你希望 Agent 思考和表达的方式来写。
 
@@ -84,7 +84,7 @@ Push back clearly when an idea is weak.
 Keep answers compact unless deeper detail is useful.
 ```
 
-仅此一项就能明显改变 Simmuse 的感觉。
+仅此一项就能明显改变 Saju Rai 的感觉。
 
 ## 示例风格
 
@@ -159,7 +159,7 @@ You are fair, but you do not soften important criticism.
 - 试图微观管理每一个回复的形式
 - 大量泛泛之词，如"要有帮助"和"要清晰"
 
-Simmuse 本身已经尽力做到有帮助且清晰。`SOUL.md` 应当赋予真实的个性和风格，而不是重申显而易见的默认行为。
+Saju Rai 本身已经尽力做到有帮助且清晰。`SOUL.md` 应当赋予真实的个性和风格，而不是重申显而易见的默认行为。
 
 ## 建议结构
 
@@ -169,16 +169,16 @@ Simmuse 本身已经尽力做到有帮助且清晰。`SOUL.md` 应当赋予真�
 
 ```markdown
 # Identity
-Who Simmuse is.
+Who Saju Rai is.
 
 # Style
-How Simmuse should sound.
+How Saju Rai should sound.
 
 # Avoid
-What Simmuse should not do.
+What Saju Rai should not do.
 
 # Defaults
-How Simmuse should behave when ambiguity appears.
+How Saju Rai should behave when ambiguity appears.
 ```
 
 ## SOUL.md 与 /personality 的区别
@@ -221,21 +221,21 @@ nano ~/.hermes/SOUL.md
 vim ~/.hermes/SOUL.md
 ```
 
-然后重启 Simmuse 或开启新会话。
+然后重启 Saju Rai 或开启新会话。
 
 ## 实用工作流
 
 1. 从自动生成的默认文件开始
 2. 删除不符合你期望风格的内容
 3. 添加 4–8 行清晰定义语气和默认行为的文字
-4. 与 Simmuse 交谈一段时间
+4. 与 Saju Rai 交谈一段时间
 5. 根据仍感觉不对的地方进行调整
 
 这种迭代方式比一次性设计完美人设更有效。
 
 ## 故障排查
 
-### 我编辑了 SOUL.md，但 Simmuse 听起来还是一样
+### 我编辑了 SOUL.md，但 Saju Rai 听起来还是一样
 
 检查：
 - 你编辑的是 `~/.hermes/SOUL.md` 或 `$HERMES_HOME/SOUL.md`
@@ -244,7 +244,7 @@ vim ~/.hermes/SOUL.md
 - 编辑后已重启会话
 - 没有 `/personality` 覆盖层主导了结果
 
-### Simmuse 忽略了我 SOUL.md 中的部分内容
+### Saju Rai 忽略了我 SOUL.md 中的部分内容
 
 可能原因：
 - 更高优先级的指令覆盖了它

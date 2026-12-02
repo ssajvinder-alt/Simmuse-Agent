@@ -9,41 +9,41 @@ function shownTitles(innerText) {
 
 describe('browser smoke startup screens', () => {
   it("knows the boot-failure and sign-in titles the renderer shows", () => {
-    expect(STARTUP_FAILURE_TITLES).toContain("Simmuse couldn't start")
-    expect(STARTUP_FAILURE_TITLES).toContain('Sign in to Simmuse')
+    expect(STARTUP_FAILURE_TITLES).toContain("Saju Rai couldn't start")
+    expect(STARTUP_FAILURE_TITLES).toContain('Sign in to Saju Rai')
   })
 
   it('finds the boot-failure screen on the page', () => {
-    const titles = shownTitles("Simmuse couldn't start\nHermes' background service didn't come up.\nRetry")
+    const titles = shownTitles("Saju Rai couldn't start\nHermes' background service didn't come up.\nRetry")
 
-    expect(titles).toEqual(["Simmuse couldn't start"])
+    expect(titles).toEqual(["Saju Rai couldn't start"])
     expect(startupScreenFailures(titles, { allowGatewayFailure: false })).toEqual([
-      'Webapp shows the boot-failure screen ("Simmuse couldn\'t start")'
+      'Webapp shows the boot-failure screen ("Saju Rai couldn\'t start")'
     ])
   })
 
   it('finds the Webapp sign-in screen on the page', () => {
-    const titles = shownTitles('Sign in to Simmuse\nRun hermes webapp on this computer to sign this browser in.')
+    const titles = shownTitles('Sign in to Saju Rai\nRun hermes webapp on this computer to sign this browser in.')
 
     expect(startupScreenFailures(titles, { allowGatewayFailure: false })).toEqual([
-      'Webapp shows the sign-in screen ("Sign in to Simmuse")'
+      'Webapp shows the sign-in screen ("Sign in to Saju Rai")'
     ])
   })
 
   it('tolerates the boot-failure screen only when a gateway failure is allowed', () => {
-    const titles = shownTitles("Simmuse couldn't start")
+    const titles = shownTitles("Saju Rai couldn't start")
 
     expect(startupScreenFailures(titles, { allowGatewayFailure: true })).toEqual([])
   })
 
   it('fails on the sign-in screen even when a gateway failure is allowed', () => {
-    const titles = shownTitles('Sign in to Simmuse')
+    const titles = shownTitles('Sign in to Saju Rai')
 
     expect(startupScreenFailures(titles, { allowGatewayFailure: true })).toHaveLength(1)
   })
 
   it('passes a ready Webapp', () => {
-    const titles = shownTitles('New session\nAsk Simmuse anything')
+    const titles = shownTitles('New session\nAsk Saju Rai anything')
 
     expect(titles).toEqual([])
     expect(startupScreenFailures(titles, { allowGatewayFailure: false })).toEqual([])

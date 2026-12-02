@@ -1,4 +1,4 @@
-"""The Simmuse logo, drawn from primitives (no font): a gradient "thread" S with glowing nodes, an
+"""The Saju Rai logo, drawn from primitives (no font): a gradient "thread" S with glowing nodes, an
 orbit ring and a spark on a charcoal tile. Sizes of 48 px and below use the flat mark, which stays
 crisp where the fine detail would blur.
 

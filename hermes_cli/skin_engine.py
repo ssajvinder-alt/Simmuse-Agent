@@ -1,4 +1,4 @@
-"""Simmuse skin/theme engine — the theme SDK for every surface."""
+"""Saju Rai skin/theme engine — the theme SDK for every surface."""
 
 import logging
 from dataclasses import dataclass, field
@@ -57,12 +57,14 @@ def _wings(*glyphs) -> list[list[str]]:
 
 
 # Branding shared by every Hermes-named built-in (mono/daylight override help_header).
-_HERMES_BRANDING: dict[str, str] = _branding(
-    "Simmuse", "☤", "Goodbye! ☤", prompt="❯", help_header="(^_^)? Available Commands")
+_HERMES_BRANDING: dict[str, str] = {
+    **_branding("Saju Rai", "☤", "Goodbye! ☤", prompt="❯", help_header="(^_^)? Available Commands"),
+    "agent_name": "Saju Rai",
+    "welcome": "Welcome to Saju Rai! Type your message or /help for commands."}
 
 _BUILTIN_SKINS: dict[str, dict[str, Any]] = {
     "default": {
-        "name": "default", "description": "Classic Simmuse — gold and kawaii",
+        "name": "default", "description": "Classic Saju Rai — gold and kawaii",
         # Dark-authored; values match the TUI's DARK_THEME so both render the same gold.
         "colors": {
             "banner_border": "#CD7F32", "banner_title": "#FFD700", "banner_accent": "#FFBF00",

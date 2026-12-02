@@ -30,7 +30,7 @@ afterEach(() => {
 })
 
 describe('persistAccent', () => {
-  it('saves an accent as the profile theme and returns to Simmuse on null', () => {
+  it('saves an accent as the profile theme and returns to Saju Rai on null', () => {
     render(
       <ThemeProvider>
         <ThemeProbe />

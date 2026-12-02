@@ -1,9 +1,9 @@
 // What a person should know before connecting an AI provider: who charges for the AI, and where
-// their words and files go. Kept short and in plain language. This states how Simmuse works today
-// (people bring their own provider account); revisit it if Simmuse ever sells managed AI access.
+// their words and files go. Kept short and in plain language. This states how Saju Rai works today
+// (people bring their own provider account); revisit it if Saju Rai ever sells managed AI access.
 
 export const AI_ACCESS_NOTE = [
-  'Simmuse does not sell AI access. The provider you choose charges you directly, at its own prices.',
+  'Saju Rai does not sell AI access. The provider you choose charges you directly, at its own prices.',
   'What you type, and any files you attach, are sent to that provider so it can answer. Your key is stored on this computer.',
   'A model that runs on this computer sends nothing to a provider.'
 ] as const

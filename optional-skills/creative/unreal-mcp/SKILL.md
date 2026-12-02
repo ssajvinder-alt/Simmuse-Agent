@@ -15,7 +15,7 @@ metadata:
 
 # Unreal Engine MCP Skill
 
-Companion skill for the `unreal-engine` entry in the Simmuse MCP catalog. The
+Companion skill for the `unreal-engine` entry in the Saju Rai MCP catalog. The
 MCP server (Epic's official, experimental "Unreal MCP" plugin, internal id
 `ModelContextProtocol`) runs INSIDE the Unreal Editor process and exposes
 editor functionality as typed tools. This skill teaches how to drive it well:
@@ -39,7 +39,7 @@ code work — use the terminal; this skill is about the live editor).
 
 ## Prerequisites
 
-Two halves, in this order: the editor side must be up before Simmuse connects.
+Two halves, in this order: the editor side must be up before Saju Rai connects.
 
 ### One-time, editor side
 
@@ -59,9 +59,9 @@ Two halves, in this order: the editor side must be up before Simmuse connects.
    To start manually instead, run `ModelContextProtocol.StartServer` in the
    editor console (backtick key).
 
-### One-time, Simmuse side
+### One-time, Saju Rai side
 
-    hermes mcp install unreal-engine
+    sajurai mcp install unreal-engine
 
 This writes the `mcp_servers.unreal-engine` HTTP entry pointing at
 `http://127.0.0.1:8000/mcp` and probes the live server for its tools. Run it
@@ -69,8 +69,8 @@ while the editor + server are up so the probe sees the real surface. If the
 user changed port/path in Editor Preferences, edit the `url` in
 `~/.hermes/config.yaml` under `mcp_servers.unreal-engine` to match.
 
-Do NOT use `ModelContextProtocol.GenerateClientConfig` for Simmuse — that
-writes `.mcp.json`-style files for Claude Code/Cursor/etc. Simmuse connects
+Do NOT use `ModelContextProtocol.GenerateClientConfig` for Saju Rai — that
+writes `.mcp.json`-style files for Claude Code/Cursor/etc. Saju Rai connects
 from `config.yaml` via the catalog entry.
 
 ### Every session
@@ -78,19 +78,19 @@ from `config.yaml` via the catalog entry.
 1. Launch Unreal Editor, wait for the project to finish loading; confirm the
    server started (Output Log shows the bind address, or run
    `ModelContextProtocol.StartServer` manually).
-2. Start the Simmuse session. Tools register as `mcp_unreal_engine_*`. If
+2. Start the Saju Rai session. Tools register as `mcp_unreal_engine_*`. If
    they're missing: editor wasn't up first — start it, then open a new
-   Simmuse session.
+   Saju Rai session.
 3. Sanity check: call `mcp_unreal_engine_list_toolsets` and confirm toolsets
    come back.
 
 ## The Tool Surface: Discovery, Not a Fixed List
 
 By default the plugin runs in **tool-search mode**: `tools/list` returns only
-three meta-tools, and every real tool is reached through them. Through Simmuse
+three meta-tools, and every real tool is reached through them. Through Saju Rai
 they appear as:
 
-| Simmuse tool | Purpose |
+| Saju Rai tool | Purpose |
 |---|---|
 | `mcp_unreal_engine_list_toolsets` | Names + descriptions of every registered toolset |
 | `mcp_unreal_engine_describe_toolset` | Full JSON schemas for one named toolset's tools |
@@ -113,7 +113,7 @@ changes (new plugin enabled, toolset authored, `RefreshTools` run).
 
 The alternative eager mode (`Enable Tool Search` off in Editor Preferences)
 advertises every tool as its own `mcp_unreal_engine_{tool}` entry. Discovery
-then happens at `hermes mcp install`/`configure` time instead. Tool-search
+then happens at `sajurai mcp install`/`configure` time instead. Tool-search
 mode is the default and what this skill assumes; it also keeps schema tokens
 out of every API call, so prefer it.
 
@@ -137,7 +137,7 @@ Every Unreal task follows the same loop:
    server-side without breaking the serial rule
    (`references/advanced-workflows.md`).
 3. **NEVER issue overlapping calls.** Do not batch multiple
-   `mcp_unreal_engine_*` calls in one turn — Simmuse runs batched calls
+   `mcp_unreal_engine_*` calls in one turn — Saju Rai runs batched calls
    concurrently, and parallel calls against the game thread deadlock or
    fail. Strictly one call, await result, next call. This overrides the
    general parallel-tool-calls guidance.
@@ -215,7 +215,7 @@ Load on demand; keep SKILL.md-level rules in mind throughout.
 
 ## Pitfalls (top of mind — full list in references/pitfalls.md)
 
-- **Start order matters.** Editor + server up first, then the Simmuse
+- **Start order matters.** Editor + server up first, then the Saju Rai
   session. Missing `mcp_unreal_engine_*` tools = wrong order.
 - **One call at a time.** Serial game thread; no batching, no overlap.
 - **The editor UI freezes during each call.** That's by design (game-thread
@@ -223,7 +223,7 @@ Load on demand; keep SKILL.md-level rules in mind throughout.
 - **Modal dialogs block everything.** A tool call that opens (or collides
   with) a modal editor dialog stalls until a human dismisses it. If a call
   hangs indefinitely, tell the user to check the editor for a dialog.
-- **Timeouts on long operations.** Simmuse's per-call default is 120 s; asset
+- **Timeouts on long operations.** Saju Rai's per-call default is 120 s; asset
   imports, big level saves, and renders can exceed it. Raise
   `mcp_servers.unreal-engine.timeout` in `~/.hermes/config.yaml` for
   render/import-heavy sessions.

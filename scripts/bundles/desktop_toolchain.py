@@ -1,4 +1,4 @@
-"""Child-scoped desktop build tools, independent of the invoking Simmuse install.
+"""Child-scoped desktop build tools, independent of the invoking Saju Rai install.
 
 This module is stdlib-only until preparation runs inside the isolated child.
 """

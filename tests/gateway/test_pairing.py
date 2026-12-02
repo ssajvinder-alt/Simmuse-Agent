@@ -510,7 +510,7 @@ class TestRevoke:
             assert store.is_approved("telegram", "user1") is False
 
     def test_revoke_from_other_store_is_not_undone_by_inflight_approval(self, tmp_path, monkeypatch):
-        """Dashboard requests and the ``hermes pairing`` CLI each build their own store, so
+        """Dashboard requests and the ``sajurai pairing`` CLI each build their own store, so
         an approval that read approved.json before a revoke landed must not write it back."""
         with patch("gateway.pairing.PAIRING_DIR", tmp_path), \
                 patch("gateway.pairing._sync_allowlist_add"), patch("gateway.pairing._sync_allowlist_remove"):
@@ -613,13 +613,13 @@ class TestUnreadablePairingFile:
 
 class TestProfileScopedStorage:
     """PairingStore(profile="<name>") should isolate per-profile whitelists
-    under each profile's own Simmuse home so a multiplexing gateway can keep
+    under each profile's own Saju Rai home so a multiplexing gateway can keep
     every profile's allowlist separate.
     """
 
     def test_default_store_uses_global_dir(self, tmp_path, monkeypatch):
         """PairingStore() (no profile) keeps the legacy global path so the
-        ``hermes pairing`` CLI continues to work without a profile context."""
+        ``sajurai pairing`` CLI continues to work without a profile context."""
         from hermes_constants import get_hermes_home
         monkeypatch.setattr("hermes_constants.get_hermes_home", lambda: tmp_path)
         # Re-import PAIRING_DIR (it's a module-level constant resolved at
@@ -657,7 +657,7 @@ class TestProfileScopedStorage:
         assert second_store._dir == second_home / "platforms" / "pairing"
 
     def test_profile_store_uses_profiles_subdir(self, tmp_path, monkeypatch):
-        """Explicit profile stores use that profile's normal Simmuse layout."""
+        """Explicit profile stores use that profile's normal Saju Rai layout."""
         monkeypatch.setenv("HERMES_HOME", str(tmp_path))
         store = PairingStore(profile="yangyang")
         assert store.profile == "yangyang"
@@ -668,7 +668,7 @@ class TestProfileScopedStorage:
         assert expected.is_dir()
 
     def test_profile_store_matches_profile_cli_home(self, tmp_path, monkeypatch):
-        """Gateway and ``hermes -p`` must resolve the same pairing store."""
+        """Gateway and ``sajurai -p`` must resolve the same pairing store."""
         from hermes_constants import get_hermes_dir
 
         monkeypatch.setenv("HERMES_HOME", str(tmp_path))

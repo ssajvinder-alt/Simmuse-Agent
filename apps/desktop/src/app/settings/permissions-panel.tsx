@@ -43,7 +43,7 @@ export function readDisabledToolsets(config: Record<string, unknown> | undefined
 }
 
 /**
- * Two plain-language controls over fields that already exist: how Simmuse asks before running a command
+ * Two plain-language controls over fields that already exist: how Saju Rai asks before running a command
  * (`approvals.mode`) and whether it may see and drive the whole screen (`agent.disabled_toolsets`). It sits
  * above the technical rows of Settings → Safety → Approvals, which stay the full list.
  */

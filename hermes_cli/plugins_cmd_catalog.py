@@ -1,4 +1,4 @@
-"""``hermes plugins`` catalog surface: resolution, provenance sidecar, search/browse/info/validate,
+"""``sajurai plugins`` catalog surface: resolution, provenance sidecar, search/browse/info/validate,
 catalog-aware update, plus the dashboard/TUI-facing catalog payload helpers.
 
 Sibling of :mod:`hermes_cli.plugins_cmd` (the installer core, enable/disable state and console helpers
@@ -48,7 +48,7 @@ def raise_if_removed(*candidates: str) -> None:
             if removed.date:
                 detail += f" (removed {removed.date})"
             raise PluginOperationError(
-                f"Plugin '{removed.name}' was removed from the Simmuse plugin catalog and is blocked from "
+                f"Plugin '{removed.name}' was removed from the Saju Rai plugin catalog and is blocked from "
                 f"installation: {detail}", failure_class="removed_from_catalog")
 
 
@@ -58,8 +58,8 @@ def resolve_catalog_name(identifier: str, console) -> PluginCatalogEntry:
     entry = get_live_catalog_entry(identifier)
     if entry is None:
         _fail(console, (
-            f"[red]Error:[/red] '{identifier}' is not in the Simmuse plugin catalog and is not a Git URL or "
-            "owner/repo shorthand. Browse entries with `hermes plugins search`."))
+            f"[red]Error:[/red] '{identifier}' is not in the Saju Rai plugin catalog and is not a Git URL or "
+            "owner/repo shorthand. Browse entries with `sajurai plugins search`."))
         raise SystemExit(1)  # _fail exits; keeps type-checkers honest
     return entry
 
@@ -204,14 +204,14 @@ def catalog_install_record(plugin_dir) -> Optional[dict]:
 
 
 LOGIN_BACKEND_TIERS = frozenset({"official", "verified"})
-LOGIN_BACKEND_RULE = ("password-manager login backends are accepted only from plugins bundled with Simmuse or "
-                      "installed from the Simmuse plugin catalog at tier verified or official (published by the "
+LOGIN_BACKEND_RULE = ("password-manager login backends are accepted only from plugins bundled with Saju Rai or "
+                      "installed from the Saju Rai plugin catalog at tier verified or official (published by the "
                       "password-manager vendor itself or by Nous)")
 _NON_CATALOG_SOURCES = {"project": "a project .hermes/plugins directory", "entrypoint": "a pip entry point"}
 
 
 BROWSER_PAGE_BACKEND_RULE = ("browser page backends (which carry browser_vault fill scripts) are accepted only from "
-                             "plugins bundled with Simmuse or installed from the Simmuse plugin catalog at tier "
+                             "plugins bundled with Saju Rai or installed from the Saju Rai plugin catalog at tier "
                              "verified or official")
 
 
@@ -226,7 +226,7 @@ def login_backend_provenance_error(manifest, rule: str = LOGIN_BACKEND_RULE) -> 
 
     Read from the installer-owned ``.install-metadata.json`` record of the CURRENT home's plugins dir, never
     from the tree (a repo can commit a ``.hermes-catalog.json``). No config key relaxes it. This decides
-    which plugins Simmuse offers the seam to; code already running in-process is not sandboxed by it."""
+    which plugins Saju Rai offers the seam to; code already running in-process is not sandboxed by it."""
     if manifest.source == "bundled":
         return ""
     if manifest.source in _NON_CATALOG_SOURCES:
@@ -234,7 +234,7 @@ def login_backend_provenance_error(manifest, rule: str = LOGIN_BACKEND_RULE) -> 
     record = _install_record(Path(manifest.path)) if manifest.source == "user" and manifest.path else None
     block = (record or {}).get("catalog")
     if not isinstance(block, dict) or not block.get("name"):
-        return (f"{rule}; this plugin was not installed from the Simmuse plugin catalog "
+        return (f"{rule}; this plugin was not installed from the Saju Rai plugin catalog "
                 "(a local directory or Git URL install)")
     if record.get("allow_removed"):
         return f"{rule}; this plugin was installed with --allow-removed"
@@ -294,14 +294,14 @@ def _refuse_unsupported_catalog_platform(entry: PluginCatalogEntry) -> None:
 
 
 def catalog_hermes_error(entry: PluginCatalogEntry) -> Optional[str]:
-    """``<name> needs Simmuse <spec>; this is <version>.`` when the entry's ``requires_hermes`` rejects the
-    running Simmuse, else ``None``. The verdict IS the plugin.yaml gate's
+    """``<name> needs Saju Rai <spec>; this is <version>.`` when the entry's ``requires_hermes`` rejects the
+    running Saju Rai, else ``None``. The verdict IS the plugin.yaml gate's
     (:func:`~hermes_cli.plugins_manifest.requires_hermes_error`): same version source, same comparison, so
     a dev checkout or canary build is judged the same by both, and an unknown version never blocks."""
     from hermes_cli.plugins_manifest import requires_hermes_error, running_hermes_version
     if not requires_hermes_error({"requires_hermes": entry.requires_hermes}):
         return None
-    return f"{entry.name} needs Simmuse {entry.requires_hermes}; this is {running_hermes_version()}."
+    return f"{entry.name} needs Saju Rai {entry.requires_hermes}; this is {running_hermes_version()}."
 
 
 def refuse_incompatible_catalog_entry(entry: PluginCatalogEntry) -> None:
@@ -312,7 +312,7 @@ def refuse_incompatible_catalog_entry(entry: PluginCatalogEntry) -> None:
     _refuse_unsupported_catalog_platform(entry)
     reason = catalog_hermes_error(entry)
     if reason:
-        raise PluginOperationError(f"{reason} Update Simmuse (`{recommended_update_command()}`) and install again.",
+        raise PluginOperationError(f"{reason} Update Saju Rai (`{recommended_update_command()}`) and install again.",
                                    failure_class="incompatible")
 
 
@@ -364,9 +364,9 @@ def refuse_if_installed_removed(name: str, plugin_dir) -> None:
     removed = installed_plugin_removal(name, plugin_dir)
     if removed is not None:
         raise PluginOperationError(
-            f"Plugin '{name}' was removed from the Simmuse plugin catalog: "
-            f"{removed.reason or 'no reason recorded'}. Remove it with `hermes plugins remove {name}`, "
-            "or reinstall with `hermes plugins install <source> --force --allow-removed` if you trust it.")
+            f"Plugin '{name}' was removed from the Saju Rai plugin catalog: "
+            f"{removed.reason or 'no reason recorded'}. Remove it with `sajurai plugins remove {name}`, "
+            "or reinstall with `sajurai plugins install <source> --force --allow-removed` if you trust it.")
 
 
 _PRESERVE_SKIP = ("__pycache__", ".git", CATALOG_SIDECAR)
@@ -664,18 +664,18 @@ def repin_catalog_plugin(
     if entry is None:
         raise PluginOperationError(
             f"Plugin '{catalog_name}' is no longer in the catalog — it may have been removed. "
-            "See `hermes plugins info` and the removed blocklist.")
+            "See `sajurai plugins info` and the removed blocklist.")
     refuse_if_installed_removed(catalog_name, target)
     if at_catalog_pin(sidecar, entry.sha):
         return RepinResult(entry.sha, False, target.name, [])
     held = catalog_hermes_error(entry)
     if held:
-        # The pin moved past what this Simmuse can run: keep the installed tree, name the way forward.
+        # The pin moved past what this Saju Rai can run: keep the installed tree, name the way forward.
         from hermes_cli.config import recommended_update_command
         raise PluginOperationError(
             f"Update of {catalog_name} to {entry.sha[:8]} not applied: {held} {catalog_name} stays at "
             f"{str(sidecar.get('sha') or '')[:8] or 'its installed version'}; the update is available after "
-            f"you update Simmuse (`{recommended_update_command()}`).", failure_class="incompatible")
+            f"you update Saju Rai (`{recommended_update_command()}`).", failure_class="incompatible")
 
     local, modified = _local_changes(target)
     old_sha8 = str(sidecar.get("sha") or "old")[:8]
@@ -760,7 +760,7 @@ def cmd_update_catalog(name: str, target: Path, sidecar: dict, console, *, inter
             console.print(f"    {line}")
         if not interactive or not _is_tty():
             console.print("  [yellow]Non-interactive session: update NOT applied (fail closed). "
-                          "Re-run `hermes plugins update` in a terminal to review and confirm.[/yellow]")
+                          "Re-run `sajurai plugins update` in a terminal to review and confirm.[/yellow]")
             return False
         return _ask_yes("  Apply this update? [y/N]: ")
 
@@ -782,7 +782,7 @@ def cmd_update_catalog(name: str, target: Path, sidecar: dict, console, *, inter
                 else:
                     console.print(
                         f"[yellow]Plugin {result.installed_name} has new capabilities; review them with "
-                        f"`hermes plugins capabilities {result.installed_name}`.[/yellow]")
+                        f"`sajurai plugins capabilities {result.installed_name}`.[/yellow]")
     return result.changed
 
 
@@ -807,18 +807,18 @@ def pin_label(entry: PluginCatalogEntry) -> str:
 def _render_entries(entries: list[PluginCatalogEntry], console) -> None:
     from hermes_cli.plugins_cmd import _table
     table = _table(((("Name", "bold")), ("Category", None), ("Tier", None), ("Description", None),
-                    ("Pinned", "dim"), ("Capabilities", "dim")), title="Simmuse Plugin Catalog (curated)")
+                    ("Pinned", "dim"), ("Capabilities", "dim")), title="Saju Rai Plugin Catalog (curated)")
     rank = {name: i for i, name in enumerate(CATALOG_TIERS)}
     style = {"official": "cyan", "verified": "green", "community": "magenta"}
     for e in sorted(entries, key=lambda e: (e.category, rank.get(e.tier, len(rank)), e.name)):
         tier = f"[{style.get(e.tier, 'magenta')}]{e.tier}[/{style.get(e.tier, 'magenta')}]"
         desc = e.description if len(e.description) <= 60 else e.description[:57] + "..."
-        name = e.name + (f"\n[yellow]needs Simmuse {e.requires_hermes}[/yellow]" if catalog_hermes_error(e) else "")
+        name = e.name + (f"\n[yellow]needs Saju Rai {e.requires_hermes}[/yellow]" if catalog_hermes_error(e) else "")
         table.add_row(name, e.category, tier, desc, pin_label(e), _capability_counts(e))
     console.print()
     console.print(table)
     console.print()
-    console.print("[dim]Details:[/dim] hermes plugins info <name>    [dim]Install:[/dim] hermes plugins install <name>")
+    console.print("[dim]Details:[/dim] sajurai plugins info <name>    [dim]Install:[/dim] sajurai plugins install <name>")
 
 
 def cmd_search(term: str = "", *, json_output: bool = False) -> None:
@@ -871,9 +871,9 @@ def cmd_info(name: str) -> None:
     held = catalog_hermes_error(entry)
     if held:
         from hermes_cli.config import recommended_update_command
-        console.print(f"[yellow]⚠ {held} Update Simmuse (`{recommended_update_command()}`) to install it.[/yellow]")
+        console.print(f"[yellow]⚠ {held} Update Saju Rai (`{recommended_update_command()}`) to install it.[/yellow]")
         console.print()
-    console.print(f"[dim]Install:[/dim]     hermes plugins install {entry.name}")
+    console.print(f"[dim]Install:[/dim]     sajurai plugins install {entry.name}")
     console.print()
 
 

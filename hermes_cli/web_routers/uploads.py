@@ -1,4 +1,4 @@
-"""Authenticated browser-to-host attachment staging for Simmuse Webapp."""
+"""Authenticated browser-to-host attachment staging for Saju Rai Webapp."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ async def upload_chat_file(
     file: UploadFile = File(...),
     profile: str | None = None,
 ):
-    """Stage one user-selected browser file under the active Simmuse profile.
+    """Stage one user-selected browser file under the active Saju Rai profile.
 
     The client never chooses a server path. A unique 0600 file under
     ``$HERMES_HOME/uploads`` is returned for the existing ``file.attach`` flow.

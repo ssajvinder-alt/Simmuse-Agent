@@ -50,13 +50,13 @@ logger = logging.getLogger(__name__)
 _DEFAULT_BASE_URL = "https://api.perplexity.ai"
 _KEY_URL = "https://www.perplexity.ai/account/api"
 
-# Identify Simmuse to Perplexity: the same static harness identity Simmuse sends Kimi and
+# Identify Saju Rai to Perplexity: the same static harness identity Saju Rai sends Kimi and
 # OpenCode, plus Perplexity's integration header. No per-user identifier and no separate
 # request; the call already carries the user's own API key.
 def _headers() -> dict[str, str]:
     return {
         "HTTP-Referer": "https://hermes-agent.nousresearch.com",
-        "X-Title": "Simmuse Agent",
+        "X-Title": "Saju Rai",
         "User-Agent": hermes_user_agent("HermesAgent"),
         "X-Pplx-Integration": "hermes-agent",
     }

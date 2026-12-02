@@ -239,7 +239,7 @@ class TestUpdateCommandPlatformGate:
 
         # The gate must NOT have rejected us — anything other than the
         # ``platform_not_messaging`` rejection string is acceptable here.
-        # Later steps may legitimately return success ("Starting Simmuse
+        # Later steps may legitimately return success ("Starting Saju Rai
         # update…") or fail for environment reasons.
         assert "only available from messaging platforms" not in result
 
@@ -538,7 +538,7 @@ class TestSendUpdateNotification:
         assert "ok before" in sent_text
         assert "invalid byte" in sent_text
         assert "continued after" in sent_text
-        assert "Simmuse update finished" in sent_text
+        assert "Saju Rai update finished" in sent_text
         assert not pending_path.exists()
         assert not output_path.exists()
         assert not exit_code_path.exists()
@@ -598,7 +598,7 @@ class TestWatchUpdateProgress:
         sent = "\n".join(call.args[1] for call in mock_adapter.send.call_args_list)
         assert "ok before" in sent
         assert "continued after" in sent
-        assert "Simmuse update finished" in sent
+        assert "Saju Rai update finished" in sent
         assert not (hermes_home / ".update_pending.json").exists()
 # ---------------------------------------------------------------------------
 # Install-method refusal gate
@@ -607,7 +607,7 @@ class TestWatchUpdateProgress:
 
 class TestUpdateCommandInstallMethodRefusal:
     """/update on a non-git install refuses with the steward's own update
-    command instead of attempting a git-based `hermes update`."""
+    command instead of attempting a git-based `sajurai update`."""
 
     @pytest.mark.asyncio
     @pytest.mark.parametrize("method", ["docker", "nix"])

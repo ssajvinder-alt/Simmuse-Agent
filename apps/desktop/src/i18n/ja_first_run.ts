@@ -38,7 +38,7 @@ export const jaFirstRun: FirstRunCopy = {
     notNow: '今はしない'
   },
   intro: {
-    greeting: 'こんにちは、Simmuse です。',
+    greeting: 'こんにちは、Saju Rai です。',
     plan: 'まずはあなたに合わせて設定しましょう。そのあと、何かすごいものを作りましょう。'
   },
   rerun: {

@@ -19,7 +19,7 @@ def test_named_profile_refusal_names_its_own_profile(repo, tmp_path, monkeypatch
     base._ledgered_store(acme)
     base._pre_cutover_snapshot(acme, "20261001-000000-pre-update")
     out = guard.downgrade_refusal(["git"], repo, _rev(repo, "old-release"), home=acme)
-    assert f"{acme}: run `hermes -p acme` and enter `/snapshot restore 20261001-000000-pre-update`" in out
+    assert f"{acme}: run `sajurai -p acme` and enter `/snapshot restore 20261001-000000-pre-update`" in out
     assert "run `hermes` and" not in out
     # The default root's own update still points at bare `hermes`.
     base._ledgered_store(root)

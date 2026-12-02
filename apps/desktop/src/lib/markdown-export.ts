@@ -8,7 +8,7 @@ import type { SessionMessage } from '@/types/hermes'
 export type SaveMarkdownResult = 'canceled' | 'saved' | 'unavailable'
 
 /** The words a message is shown under in an exported conversation. */
-const SPEAKER: Record<string, string> = { assistant: 'Simmuse', user: 'You' }
+const SPEAKER: Record<string, string> = { assistant: 'Saju Rai', user: 'You' }
 
 /** The text a person saw for a stored message, or '' when it was not part of the conversation. */
 export function exportableMessageText(message: SessionMessage): string {
@@ -43,7 +43,7 @@ export function conversationToMarkdown({
   })
 
   const date = exportedAt.toISOString().slice(0, 10)
-  const header = `# ${heading}\n\n_Exported from Simmuse on ${date}._`
+  const header = `# ${heading}\n\n_Exported from Saju Rai on ${date}._`
 
   return turns.length ? `${header}\n\n${turns.join('\n\n')}\n` : `${header}\n\n_This conversation has no messages yet._\n`
 }

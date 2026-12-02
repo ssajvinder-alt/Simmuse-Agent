@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: "Updating & Uninstalling"
-description: "How to update Simmuse Agent to the latest version or uninstall it"
+description: "How to update Saju Rai to the latest version or uninstall it"
 ---
 
 # Updating & Uninstalling
@@ -12,7 +12,7 @@ Choose the update method for the installation that is running:
 
 | Installation | Update method |
 |---|---|
-| Managed source checkout | `hermes update`, or the source-built desktop's update handoff. |
+| Managed source checkout | `sajurai update`, or the source-built desktop's update handoff. |
 | Windows sideload MSIX | The desktop Update control and Windows App Installer. |
 | Microsoft Store package | Microsoft Store updates. |
 | macOS bundled app | The desktop Update control, through `electron-updater`. |
@@ -20,27 +20,27 @@ Choose the update method for the installation that is running:
 | Nix | Update the flake/profile and rebuild. |
 | Termux APT | `pkg update`, then `pkg upgrade hermes-agent`. |
 
-`hermes update` does not rewrite package-owned application files. PM manages
-dependencies, not application distribution: `hermes pm update` is a maintainer
+`sajurai update` does not rewrite package-owned application files. PM manages
+dependencies, not application distribution: `sajurai pm update` is a maintainer
 pin-update command, not an alternative application updater.
 
 For a managed source installation:
 
 ```bash
-hermes update
+sajurai update
 ```
 
 A source checkout of the official repository tracks the **stable** channel: the
 latest published `vX.Y.Z` GitHub release (never a draft, prerelease or canary tag),
-checked out at its exact commit. `hermes update` and the Desktop update button move
+checked out at its exact commit. `sajurai update` and the Desktop update button move
 only from one release to the next, never commit by commit. Forks and mirrors keep
 tracking their `main` branch. The update prepares dependencies through PM and
 reports configuration changes and process-restart results.
 
 ```bash
-hermes update --set-channel main     # follow every commit on main instead
-hermes update --set-channel stable   # back to releases only
-hermes update --channel main         # one run against main; nothing is saved
+sajurai update --set-channel main     # follow every commit on main instead
+sajurai update --set-channel stable   # back to releases only
+sajurai update --channel main         # one run against main; nothing is saved
 ```
 
 The choice is stored per install under `update.installs` in `config.yaml`. An
@@ -48,21 +48,21 @@ install that never chose a channel only moves forward: a checkout already newer
 than the latest release (for example one that tracked `main` before this default)
 stays where it is until a newer release ships. Running `--set-channel stable`
 pins the checkout to the exact release commit, even when that is older; the
-Desktop names that move as a rollback to the release, and `hermes update --check`
+Desktop names that move as a rollback to the release, and `sajurai update --check`
 says the checkout is newer, instead of announcing a new update.
 
 The installers (`install.sh`, `install.ps1` and Hermes-Setup) put a new install
 on the latest stable release too. Re-running one over an install that never
 chose a channel moves it onto that release only when the release descends from
 its checkout. Any other checkout (one that followed `main`, or one already past
-the release) stays where it is, and `hermes update` decides that move: it refuses
+the release) stays where it is, and `sajurai update` decides that move: it refuses
 a release that predates the session stores the checkout already uses. Over an
 install that chose a channel other than `main`, a rerun keeps its checkout where
-it is: only `hermes update` moves it.
+it is: only `sajurai update` moves it.
 To install the tip of `main` instead, pass `--channel main` (`-Channel main`
 for `install.ps1`, or set `HERMES_INSTALL_CHANNEL=main` before an
 `irm | iex` one-liner); the installer saves that choice the way
-`hermes update --set-channel main` does. An explicit `--commit` pin still applies.
+`sajurai update --set-channel main` does. An explicit `--commit` pin still applies.
 Windows Store, MSIX and bundled desktop installs are unaffected; their channel
 is baked into the package (see below).
 
@@ -94,12 +94,12 @@ command is `hermes-canary`.
 One-off commit bundles are separate from both release channels and from other
 commit bundles. Their red icons show the short build SHA, also used in the
 `hermes-<short-sha>` CLI command. They do not check for or install updates,
-including through `hermes update` or `hermes update --check`. They explain:
+including through `sajurai update` or `sajurai update --check`. They explain:
 
 > This build doesn't get updates. Ask the developer who gave it to you for a new build.
 
-Separate applications still share Simmuse profiles, configuration, and sessions
-under the same Simmuse home. Running different builds against one profile is not
+Separate applications still share Saju Rai profiles, configuration, and sessions
+under the same Saju Rai home. Running different builds against one profile is not
 schema isolation: newer builds can change stored data that an older build cannot
 read. Back up shared data before testing. The desktop and standalone CLI warn
 when another live installation uses the same profile; this is advisory, not a
@@ -108,7 +108,7 @@ canary cannot consume stable's pending notice. The `hermes://` URL scheme remain
 shared; the application that most recently registered it handles links.
 
 :::tip
-`hermes update` automatically detects new configuration options and prompts you to add them. If you skipped that prompt, you can manually run `hermes config check` to see missing options, then `hermes config migrate` to interactively add them.
+`sajurai update` automatically detects new configuration options and prompts you to add them. If you skipped that prompt, you can manually run `sajurai config check` to see missing options, then `sajurai config migrate` to interactively add them.
 :::
 
 ### Passive update notices
@@ -116,32 +116,32 @@ shared; the application that most recently registered it handles links.
 Pinned or noninteractive installations can disable passive CLI version and banner update checks:
 
 ```bash
-hermes config set updates.check false
+sajurai config set updates.check false
 ```
 
-This suppresses both cached update notices and passive update-check network requests. The default is `true`. Explicit `hermes update --check` and `hermes update` still work; this setting does not control the Desktop application's updater.
+This suppresses both cached update notices and passive update-check network requests. The default is `true`. Explicit `sajurai update --check` and `sajurai update` still work; this setting does not control the Desktop application's updater.
 
 ### What happens during an update
 
-For an admitted source checkout, `hermes update` runs these phases:
+For an admitted source checkout, `sajurai update` runs these phases:
 
-1. **Pre-update snapshot** — Simmuse saves selected state files for every profile in that profile's `state-snapshots/` directory. These include pairing data, cron jobs, `config.yaml`, `.env`, and `auth.json`. Automatic quick snapshots skip individual files larger than 1 GiB. `updates.pre_update_backup` selects `quick`, `full`, or `off`. Full archives use the [backup exclusions](../reference/faq.md#hermes-backup-vs-hermes-profile-export). Recovery uses [Snapshots and rollback](../user-guide/checkpoints-and-rollback.md). Quick snapshots recover state files, not application code. The snapshot is best-effort: if it fails, the update prints a `⚠ Pre-update snapshot FAILED` warning and continues, and the receipt records `pre_update_backup` as a failed step (a deliberate `off`/`--no-backup` lands in the receipt's skips with its reason instead).
+1. **Pre-update snapshot** — Saju Rai saves selected state files for every profile in that profile's `state-snapshots/` directory. These include pairing data, cron jobs, `config.yaml`, `.env`, and `auth.json`. Automatic quick snapshots skip individual files larger than 1 GiB. `updates.pre_update_backup` selects `quick`, `full`, or `off`. Full archives use the [backup exclusions](../reference/faq.md#hermes-backup-vs-hermes-profile-export). Recovery uses [Snapshots and rollback](../user-guide/checkpoints-and-rollback.md). Quick snapshots recover state files, not application code. The snapshot is best-effort: if it fails, the update prints a `⚠ Pre-update snapshot FAILED` warning and continues, and the receipt records `pre_update_backup` as a failed step (a deliberate `off`/`--no-backup` lands in the receipt's skips with its reason instead).
 2. **Code update** — applies the configured source branch or stable release tag and updates submodules. On Linux and macOS every gateway running from this install is paused immediately before the first change to the checkout (see [Gateway downtime during an update](#gateway-downtime-during-an-update)); an update that has nothing to apply, or that fails before it changes the checkout, stops nothing.
-3. **Post-pull syntax validation + auto-rollback** — after the pull, Simmuse compiles the nine critical files every `hermes` invocation imports at startup. If any fails to parse (e.g. an orphan merge-conflict marker, an accidentally truncated file), Simmuse rolls the install back so your shell stays bootable: it resets the checkout to the commit it ran before the pull (`git reset --hard <pre-pull-sha>`), or, when the update switched away from a detached checkout or a parked feature branch, returns there with `git checkout --detach <sha>` / `git checkout <branch>` (a branch it cannot check out again is restored detached at the same commit). Re-run `hermes update` once the upstream fix lands.
-4. **Dependency preparation** — PM provisions required tools and prepares a complete Python environment from the new lock, existing extras, and enabled plugin requirements. It validates that environment before publishing its selection. A plugin never fails the update. A plugin that no longer fits the new core is moved from `plugins.enabled` to `plugins.disabled` in every profile that enables it. A memory provider keeps its `memory.provider` selection; while the plugin is disabled, Simmuse uses built-in memory and says so at startup, in `hermes memory status` and in `hermes doctor`. That covers a `requires-python` that excludes Simmuse's Python, a `manifest_version` newer than this Simmuse supports, and dependencies that the resolver proves can't resolve alongside core and earlier plugins in config order, or that fail their own build. A download or network failure gets one retry and is disabled if it fails again. The update prints `⚠ Disabled plugin '<name>' in <home>: <reason>`, records it in the receipt's warnings and under `plugins.disabled_by_update` in that profile's config, and continues. The next update retries a plugin disabled by a download failure; one the resolver or its own build rejected is retried by the first update where the plugin or Simmuse's dependencies have changed. Retries run after the enabled plugins have built, and turns it back on (memory provider included) once it fits, for example after the plugin ships a compatible release or Simmuse fixes what broke it. A retried plugin never displaces an enabled one. A provider-only record is retried only while `memory.provider` still names it. To turn it back on sooner, run `hermes plugins enable <name>`. To keep it off, run `hermes plugins disable <name>`, which stops the retries. Updates before this behaviour could leave a plugin listed in both `plugins.enabled` and `plugins.disabled`, where it loads nowhere; `hermes doctor` reports that state, and `hermes plugins enable <name>` or `hermes plugins disable <name>` settles it. A `requires_hermes` range the running version misses never disables a plugin, because a source checkout without release tags can read as an older release. That plugin sits out instead (`⚠ Left plugin '<name>' … out of this update`), stays enabled, and rejoins once Simmuse reports a version it accepts. A secondary profile whose config cannot be read sits out the same way until the config is fixed. Only a core that cannot build on its own fails this step.
+3. **Post-pull syntax validation + auto-rollback** — after the pull, Saju Rai compiles the nine critical files every `sajurai` invocation imports at startup. If any fails to parse (e.g. an orphan merge-conflict marker, an accidentally truncated file), Saju Rai rolls the install back so your shell stays bootable: it resets the checkout to the commit it ran before the pull (`git reset --hard <pre-pull-sha>`), or, when the update switched away from a detached checkout or a parked feature branch, returns there with `git checkout --detach <sha>` / `git checkout <branch>` (a branch it cannot check out again is restored detached at the same commit). Re-run `sajurai update` once the upstream fix lands.
+4. **Dependency preparation** — PM provisions required tools and prepares a complete Python environment from the new lock, existing extras, and enabled plugin requirements. It validates that environment before publishing its selection. A plugin never fails the update. A plugin that no longer fits the new core is moved from `plugins.enabled` to `plugins.disabled` in every profile that enables it. A memory provider keeps its `memory.provider` selection; while the plugin is disabled, Saju Rai uses built-in memory and says so at startup, in `sajurai memory status` and in `sajurai doctor`. That covers a `requires-python` that excludes Saju Rai's Python, a `manifest_version` newer than this Saju Rai supports, and dependencies that the resolver proves can't resolve alongside core and earlier plugins in config order, or that fail their own build. A download or network failure gets one retry and is disabled if it fails again. The update prints `⚠ Disabled plugin '<name>' in <home>: <reason>`, records it in the receipt's warnings and under `plugins.disabled_by_update` in that profile's config, and continues. The next update retries a plugin disabled by a download failure; one the resolver or its own build rejected is retried by the first update where the plugin or Saju Rai's dependencies have changed. Retries run after the enabled plugins have built, and turns it back on (memory provider included) once it fits, for example after the plugin ships a compatible release or Saju Rai fixes what broke it. A retried plugin never displaces an enabled one. A provider-only record is retried only while `memory.provider` still names it. To turn it back on sooner, run `sajurai plugins enable <name>`. To keep it off, run `sajurai plugins disable <name>`, which stops the retries. Updates before this behaviour could leave a plugin listed in both `plugins.enabled` and `plugins.disabled`, where it loads nowhere; `sajurai doctor` reports that state, and `sajurai plugins enable <name>` or `sajurai plugins disable <name>` settles it. A `requires_hermes` range the running version misses never disables a plugin, because a source checkout without release tags can read as an older release. That plugin sits out instead (`⚠ Left plugin '<name>' … out of this update`), stays enabled, and rejoins once Saju Rai reports a version it accepts. A secondary profile whose config cannot be read sits out the same way until the config is fixed. Only a core that cannot build on its own fails this step.
 5. **Config migration** — detects new config options added since your version and prompts you to set them
-6. **Desktop rebuild (stage-and-swap)** — if the Simmuse Desktop app was built from this checkout, it is rebuilt so the GUI matches the new code. The rebuild packs into a temporary staging directory next to `apps/desktop/release/`, verifies the staged app, and only then renames it over the previous build (on Windows a real-time scanner briefly holding `release/win-unpacked` is ridden out with a few short retries). A rebuild that fails at any point — corrupt Electron download, missing dependency, disk full — leaves the previous app untouched and launchable; the update prints a `⚠` line, still finishes the remaining steps (config migration, gateway restart) and exits 0 with a `build` follow-up in its receipt, and the next launch, `hermes update` or `hermes desktop --build-only --force-build` retries the rebuild. On macOS the rebuilt bundle is then copied (with `ditto`, signature intact) over a stale `/Applications/Hermes.app` or `~/Applications/Hermes.app`, so the copy Finder and the Dock launch matches the backend; an installed copy that is currently running is left alone and the update tells you to quit it and run `hermes update` again. If a copy an earlier update installed has since been removed (including dragged to the Trash), the update rebuilds it if needed, puts it back and says so, so Finder, the Dock and Spotlight find Simmuse again; `hermes uninstall` removes the app for good. On Windows, when the update finishes from inside the Desktop app it would rebuild (the app completing an interrupted update at launch), the rebuild is skipped with a notice instead: Windows locks a running app's files, and stopping the app would end the update with it. The rest of the update completes; quit Simmuse Desktop and run `hermes desktop` from a terminal, or use **Update now** in **Settings → About**, to rebuild and reopen it.
-7. **Gateway auto-restart**: on Linux and macOS, gateways paused for the update are started again as soon as the dependencies are prepared and the launchers refreshed, before the product builds; on Windows they restart after the builds. Any other running gateway is refreshed after the update completes. Service-managed gateways (systemd on Linux, launchd on macOS) restart through the service manager. Manual gateways are relaunched when Simmuse can map their PID to a profile. Manually launched `hermes serve` / `hermes dashboard` backends are different: the updater leaves them running and asks their owner to restart them. See [Manual backend restart reminders](#manual-backend-restart-reminders). Backends owned by a running Desktop app remain the app's responsibility.
-8. **Multiplex migration (multi-profile installs)** — once the fleet is verified on the new code, an install with two or more profiles that still run **one gateway per profile** is folded into a single multiplexed default gateway when nothing blocks it (same as `hermes gateway migrate --multiplex --yes`); if a blocker exists (a bot token shared by two profiles, a secondary profile binding a port with no `/p/<profile>/` ingress) the update prints the blockers with their fixes and changes nothing. Single-profile installs are never touched. See [Migrating from per-profile gateways](../user-guide/multi-profile-gateways.md#migrating-from-per-profile-gateways).
+6. **Desktop rebuild (stage-and-swap)** — if the Saju Rai Desktop app was built from this checkout, it is rebuilt so the GUI matches the new code. The rebuild packs into a temporary staging directory next to `apps/desktop/release/`, verifies the staged app, and only then renames it over the previous build (on Windows a real-time scanner briefly holding `release/win-unpacked` is ridden out with a few short retries). A rebuild that fails at any point — corrupt Electron download, missing dependency, disk full — leaves the previous app untouched and launchable; the update prints a `⚠` line, still finishes the remaining steps (config migration, gateway restart) and exits 0 with a `build` follow-up in its receipt, and the next launch, `sajurai update` or `sajurai desktop --build-only --force-build` retries the rebuild. On macOS the rebuilt bundle is then copied (with `ditto`, signature intact) over a stale `/Applications/Hermes.app` or `~/Applications/Hermes.app`, so the copy Finder and the Dock launch matches the backend; an installed copy that is currently running is left alone and the update tells you to quit it and run `sajurai update` again. If a copy an earlier update installed has since been removed (including dragged to the Trash), the update rebuilds it if needed, puts it back and says so, so Finder, the Dock and Spotlight find Saju Rai again; `sajurai uninstall` removes the app for good. On Windows, when the update finishes from inside the Desktop app it would rebuild (the app completing an interrupted update at launch), the rebuild is skipped with a notice instead: Windows locks a running app's files, and stopping the app would end the update with it. The rest of the update completes; quit Saju Rai Desktop and run `sajurai desktop` from a terminal, or use **Update now** in **Settings → About**, to rebuild and reopen it.
+7. **Gateway auto-restart**: on Linux and macOS, gateways paused for the update are started again as soon as the dependencies are prepared and the launchers refreshed, before the product builds; on Windows they restart after the builds. Any other running gateway is refreshed after the update completes. Service-managed gateways (systemd on Linux, launchd on macOS) restart through the service manager. Manual gateways are relaunched when Saju Rai can map their PID to a profile. Manually launched `sajurai serve` / `sajurai dashboard` backends are different: the updater leaves them running and asks their owner to restart them. See [Manual backend restart reminders](#manual-backend-restart-reminders). Backends owned by a running Desktop app remain the app's responsibility.
+8. **Multiplex migration (multi-profile installs)** — once the fleet is verified on the new code, an install with two or more profiles that still run **one gateway per profile** is folded into a single multiplexed default gateway when nothing blocks it (same as `sajurai gateway migrate --multiplex --yes`); if a blocker exists (a bot token shared by two profiles, a secondary profile binding a port with no `/p/<profile>/` ingress) the update prints the blockers with their fixes and changes nothing. Single-profile installs are never touched. See [Migrating from per-profile gateways](../user-guide/multi-profile-gateways.md#migrating-from-per-profile-gateways).
 
 ### Gateway downtime during an update
 
-On Linux and macOS, `hermes update` stops every gateway running from this install right before it first changes the checkout, and starts exactly that set again on the new code once the dependencies are prepared (before the web UI, TUI and Desktop builds, which can take minutes). Your bots are offline for that window: typically the git update plus the dependency sync. Before this, a gateway kept running old code while git rewrote the files under it, and any module it imported lazily in that window came from the new code.
+On Linux and macOS, `sajurai update` stops every gateway running from this install right before it first changes the checkout, and starts exactly that set again on the new code once the dependencies are prepared (before the web UI, TUI and Desktop builds, which can take minutes). Your bots are offline for that window: typically the git update plus the dependency sync. Before this, a gateway kept running old code while git rewrote the files under it, and any module it imported lazily in that window came from the new code.
 
 - The update prints one line naming what it paused (`⏸ Paused for the update: hermes-gateway.service`) and one when it is back (`▶ Restarted paused gateway(s): …`).
-- systemd units and launchd agents are stopped and started through systemd/launchd, so the service manager cannot restart them on old code mid-update. A gateway you started by hand (`hermes gateway run`) is drained and then started again in the background from the same command line and Simmuse home; its output goes to `logs/gateway-update-resume.log` in that home instead of your terminal.
+- systemd units and launchd agents are stopped and started through systemd/launchd, so the service manager cannot restart them on old code mid-update. A gateway you started by hand (`sajurai gateway run`) is drained and then started again in the background from the same command line and Saju Rai home; its output goes to `logs/gateway-update-resume.log` in that home instead of your terminal.
 - `/update` from chat survives the pause: when the update runs inside the gateway's own systemd unit, it first moves itself into a scope of its own. A prompt asked while the gateways are paused takes its default immediately, because no gateway can relay it.
-- The paused set is recorded in the Simmuse home before the first stop. If the update is killed, the next `hermes` command (or `hermes update`) starts exactly those gateways again. A failed update that never changed the checkout restarts them on the old code. If the dependency sync fails after the checkout moved, they restart once a launch has synced the dependencies.
+- The paused set is recorded in the Saju Rai home before the first stop. If the update is killed, the next `sajurai` command (or `sajurai update`) starts exactly those gateways again. A failed update that never changed the checkout restarts them on the old code. If the dependency sync fails after the checkout moved, they restart once a launch has synced the dependencies.
 - A gateway the updater cannot stop through its supervisor (an s6 or custom systemd unit, `--external-supervisor`, a launchd job that started this update) is left running and refreshed after the update, as before.
 - `--no-gateway-restart` stops nothing; you manage the gateways.
 - The pause never blocks an update. If it cannot list, record or stop the gateways, it restarts anything it stopped, says so, and the update continues the way it did before the pause existed: gateways run through the swap and are restarted afterwards.
@@ -159,14 +159,14 @@ API, ACP, cron, Bot Chat). What an existing install sees on its first update:
   note (also from an unversioned `config.yaml`). Without a running gateway the run is
   recorded `delivery_failed`; it is not redelivered automatically.
 - **Legacy Bot Chat pending records** (`cron/bot_chat_pending/*.json`, left by the
-  retired `hermes chat` delivery lane) are handed to the target's live owner on later
+  retired `sajurai chat` delivery lane) are handed to the target's live owner on later
   scheduler ticks under their own IDs. A `claimed` record was an uncertain CLI turn and
   is never resent. Records are kept with their final status as evidence.
 - **Work interrupted by the cutover restart is never replayed.** On the first gateway
   start, an input that was mid-turn (`started`) and any managed worker that was running
   become `unknown`; queued inputs behind it wait. Inspect the session, then acknowledge
-  with `/discard <admission_id>` in `hermes chat` (or the Desktop/TUI equivalent), or from a
-  script with `hermes sessions discard <session> --yes`, before later inputs run. A cron delivery a gateway had claimed but not finished is likewise
+  with `/discard <admission_id>` in `sajurai chat` (or the Desktop/TUI equivalent), or from a
+  script with `sajurai sessions discard <session> --yes`, before later inputs run. A cron delivery a gateway had claimed but not finished is likewise
   fenced `unknown` and recorded `delivery_failed`.
 - **Rolling back is unsupported once the new gateway has written `state.db`.** See
   [Rolling back to an older release](#rolling-back-to-an-older-release).
@@ -176,12 +176,12 @@ API, ACP, cron, Bot Chat). What an existing install sees on its first update:
 An older release cannot run on a `state.db` the gateway runtime has written. Each place
 that could do it refuses instead of corrupting history:
 
-- **`hermes update`** refuses a target (`--branch`, a channel switch, a pinned release)
+- **`sajurai update`** refuses a target (`--branch`, a channel switch, a pinned release)
   that predates the gateway runtime while any profile's `state.db` holds gateway runtime
   history. It stops before touching the checkout, lists the affected stores and the way
   back.
 - **An older release run on the upgraded store** (a hand `git checkout` of an old tag)
-  cannot delete or prune sessions with gateway runtime history. `hermes sessions delete`
+  cannot delete or prune sessions with gateway runtime history. `sajurai sessions delete`
   and `prune` stop with `Refused to delete a session that has gateway runtime history`.
   Older releases still print this inside a traceback, and `prune` rolls back its whole
   batch.
@@ -191,10 +191,10 @@ that could do it refuses instead of corrupting history:
 To go back anyway, restore the state from before the update instead of running the
 older release on the upgraded database:
 
-1. `hermes gateway stop`
+1. `sajurai gateway stop`
 2. Check out the older release.
 3. Restore the newest pre-update snapshot (`/snapshot restore <id>`), or a full backup
-   taken with `hermes update --backup` (`hermes import <backup.zip>`). Quick snapshots
+   taken with `sajurai update --backup` (`sajurai import <backup.zip>`). Quick snapshots
    skip a `state.db` larger than 1 GiB; large stores need the full backup.
 
 Sessions and messages created after the update are not in that snapshot.
@@ -211,7 +211,7 @@ The restart is drain-first: the running gateway refuses new turns, then waits fo
      finish or kill the work above to release the drain now; agent.restart_after_turn_timeout in config.yaml caps this wait
 ```
 
-Chat turns show their session key, model and current tool; cron jobs show the job id, name and the process running them (an external restart-safe worker on systemd installs, otherwise the gateway itself). `hermes gateway status` lists the same units while the gateway is draining. To stop waiting, finish or kill the listed work, or lower `agent.restart_after_turn_timeout` in `config.yaml` (`0` enters the forced drain immediately).
+Chat turns show their session key, model and current tool; cron jobs show the job id, name and the process running them (an external restart-safe worker on systemd installs, otherwise the gateway itself). `sajurai gateway status` lists the same units while the gateway is draining. To stop waiting, finish or kill the listed work, or lower `agent.restart_after_turn_timeout` in `config.yaml` (`0` enters the forced drain immediately).
 
 Wedged work does not hold the restart: a chat turn idle past `agent.gateway_timeout`, or a cron run older than the scheduler's in-flight allowance (`max(2 × the job's interval, cron.inflight_max_minutes)`, 30 minutes by default), is excluded from the wait and interrupted by the restart instead.
 
@@ -225,26 +225,26 @@ On Windows, a Desktop reopened during packaging is stopped again immediately bef
 
 ### Fetch fails with `not a git repository`
 
-`hermes update` stops with "This Simmuse checkout's git data is damaged" when the install's `.git` folder is still there but git no longer accepts it: a lost or empty `HEAD`, or a `.git` file pointing at a folder that is gone. A killed update, a crash mid-write, or a sync or antivirus tool touching `.git` can leave it that way. No update can fetch on such a checkout. Gateways the update paused are started again on the unchanged code, since nothing was written.
+`sajurai update` stops with "This Saju Rai checkout's git data is damaged" when the install's `.git` folder is still there but git no longer accepts it: a lost or empty `HEAD`, or a `.git` file pointing at a folder that is gone. A killed update, a crash mid-write, or a sync or antivirus tool touching `.git` can leave it that way. No update can fetch on such a checkout. Gateways the update paused are started again on the unchanged code, since nothing was written.
 
 Run the installer again to repair it. It moves the damaged checkout aside as `hermes-agent.broken-<timestamp>` (nothing is deleted) and clones fresh; your config, sessions and other data live outside the checkout and are kept. The error prints the exact command for your checkout. For the default location it is:
 
-- Linux / macOS / WSL2: `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`
-- Windows (PowerShell): `iex (irm https://hermes-agent.nousresearch.com/install.ps1)`
+- Linux / macOS / WSL2: `curl -fsSL https://raw.githubusercontent.com/ssajvinder-alt/Simmuse-Agent/main/scripts/install.sh | HERMES_REPO_URL=https://github.com/ssajvinder-alt/Simmuse-Agent.git bash`
+- Windows (PowerShell): `$env:HERMES_REPO_URL = "https://github.com/ssajvinder-alt/Simmuse-Agent.git"; iex (irm https://raw.githubusercontent.com/ssajvinder-alt/Simmuse-Agent/main/scripts/install.ps1)`
 
 A checkout installed somewhere else needs its directory passed again (`bash -s -- --dir <path>` on Linux/macOS, `-InstallDir <path>` on Windows), as in the printed command; without it the installer repairs the default location instead.
 
-Once Simmuse works again you can delete the `.broken-*` folder.
+Once Saju Rai works again you can delete the `.broken-*` folder.
 
 ### Fetch fails with `should_include_obj should only be called on existing objects`
 
 Git 2.53 and newer can crash while fetching into a partial clone when some of its pack files lack a
 `.promisor` marker. That happens when a filtered fetch turned a full or shallow clone into a partial
-one, or when markers were lost. `hermes update` marks those packs and retries the fetch once, and
+one, or when markers were lost. `sajurai update` marks those packs and retries the fetch once, and
 an installer rerun marks them before it fetches. An install whose own updater predates that fix
-can't fetch it: rerun the installer, or mark the packs by hand (with Simmuse closed) and update again.
+can't fetch it: rerun the installer, or mark the packs by hand (with Saju Rai closed) and update again.
 
-The checkout is `hermes-agent` under your Simmuse home (`~/.hermes`, or `HERMES_HOME` when set;
+The checkout is `hermes-agent` under your Saju Rai home (`~/.hermes`, or `HERMES_HOME` when set;
 on Windows `%LOCALAPPDATA%\hermes` unless `HERMES_HOME` is set).
 
 ```bash
@@ -283,38 +283,38 @@ The installer's checkout is a blobless partial clone: every commit and directory
 and git downloads file contents on demand, each on-demand download written as its own small pack.
 Installers from late September 2026 made treeless (`--filter=tree:0`) clones instead. git asks for
 a missing tree without saying which ones it already has, so a treeless checkout downloaded complete
-directory snapshots again on every checkout and path-filtered history walk. `hermes update`
+directory snapshots again on every checkout and path-filtered history walk. `sajurai update`
 converts such a checkout once, as its first step after pulling the new code and before the
 dependency work: one `git fetch --refetch --filter=blob:none` brings every commit and tree (about
 120 MB), and later updates stop re-downloading them. Re-running the installer over such a checkout
 converts it the same way. If that fetch fails, the update prints a warning, carries on, and retries
 the conversion next time.
 
-A Simmuse Desktop built before the conversion existed runs path-filtered history walks every few
+A Saju Rai Desktop built before the conversion existed runs path-filtered history walks every few
 minutes, so on a treeless checkout it could fill a disk with pack files (one report reached 434 GB)
 and keep going after a failed update. To recover when that already happened:
 
-1. Quit Simmuse Desktop, then end any leftover `git rev-list`, `git maintenance` or
+1. Quit Saju Rai Desktop, then end any leftover `git rev-list`, `git maintenance` or
    `git commit-graph` processes; quitting the app does not stop them.
 2. If the disk is completely full, delete the abandoned transfer files to get room back:
    `rm -f "$repo"/.git/objects/pack/tmp_pack_*` (Windows: delete `tmp_pack_*` in
    `.git\objects\pack`). Each update also removes them on its own once no git process is running.
-3. Run `hermes update`. It converts the checkout first, then cleans the pack pile down over this
+3. Run `sajurai update`. It converts the checkout first, then cleans the pack pile down over this
    and later updates as described below.
 
-If `hermes update` itself cannot start, the conversion by hand is:
+If `sajurai update` itself cannot start, the conversion by hand is:
 
 ```bash
 git -C "$repo" fetch --refetch --filter=blob:none origin
 git -C "$repo" config remote.origin.partialclonefilter blob:none
-``` `hermes update` and `hermes update --check`
+``` `sajurai update` and `sajurai update --check`
 set `maintenance.commit-graph.enabled`, `gc.writeCommitGraph` and `fetch.writeCommitGraph` to
 `false` in that checkout, because a commit-graph write over commits the graph has not seen yet
 downloads every one of their trees. Leave those settings alone, and leave `gc.auto` at its
 default so git's own automatic gc can still fold packs.
 
-Simmuse keeps the commit-graph current itself, because without one every version lookup walks the
-whole history: each `hermes update` (after the new code is in place) and each `hermes -w` launch
+Saju Rai keeps the commit-graph current itself, because without one every version lookup walks the
+whole history: each `sajurai update` (after the new code is in place) and each `sajurai -w` launch
 update a missing or day-old graph in the background, at most once every 6 hours, with
 `git commit-graph write --reachable --split --no-changed-paths`, which reads commits only and never
 downloads a tree. The update does not wait for it, and a write still running after 10 minutes is
@@ -324,16 +324,16 @@ repository it shares objects with. A repo with `core.commitGraph=false` in its o
 the system git config is left without a graph. A
 `commit-graph.lock` or `multi-pack-index.lock` that a killed git left behind is removed by the same
 stale-lock sweep as `index.lock` once it is 10 minutes old and no git process of any form (`git`,
-`git-commit-graph`, `git.exe`, ...) is running; when Simmuse cannot list running processes, no lock is
+`git-commit-graph`, `git.exe`, ...) is running; when Saju Rai cannot list running processes, no lock is
 removed. In a repo you
-launch `hermes -w` from, only those object-store locks are swept, never `index.lock` or `HEAD.lock`.
+launch `sajurai -w` from, only those object-store locks are swept, never `index.lock` or `HEAD.lock`.
 
-Each `hermes update` also spends at most 60 seconds cleaning those packs up, picking up where the
+Each `sajurai update` also spends at most 60 seconds cleaning those packs up, picking up where the
 previous update stopped. It deletes packs whose every object is also stored in another pack, then
 merges the smallest remaining packs while there are more than 50. Nothing stored locally is ever
 lost, and nothing depends on GitHub still serving it. Packs that a killed `git fetch` left pinned
 with a `.keep` file are included; git's own repack never touches those. To fold
-everything at once by hand instead (with Simmuse closed; on a large checkout this is a full repack
+everything at once by hand instead (with Saju Rai closed; on a large checkout this is a full repack
 that can run for many minutes):
 
 ```bash
@@ -346,30 +346,30 @@ git -C "$repo" -c gc.writeCommitGraph=false gc --auto
 instead of the selected channel:
 
 ```bash
-hermes update --branch release-candidate
-hermes update --check --branch experimental   # preview behindness only
+sajurai update --branch release-candidate
+sajurai update --check --branch experimental   # preview behindness only
 ```
 
-If your local checkout is on a different branch, Simmuse auto-stashes any uncommitted work, switches HEAD to the target branch, and then pulls. Branches that don't exist locally are auto-tracked from `origin/<name>` (`git checkout -B <name> origin/<name>`). Branches that don't exist anywhere fail cleanly — your stashed changes are restored before exit so you're never stranded in a weird state. The `main`-only fork-upstream sync logic is automatically skipped on non-`main` branches.
+If your local checkout is on a different branch, Saju Rai auto-stashes any uncommitted work, switches HEAD to the target branch, and then pulls. Branches that don't exist locally are auto-tracked from `origin/<name>` (`git checkout -B <name> origin/<name>`). Branches that don't exist anywhere fail cleanly — your stashed changes are restored before exit so you're never stranded in a weird state. The `main`-only fork-upstream sync logic is automatically skipped on non-`main` branches.
 
 ### Checkout parked on a feature branch
 
-If the source checkout was left sitting on a feature branch (by tooling, a worktree experiment, or a manual checkout), `hermes update` switches it back to the update target automatically whenever the working tree is clean:
+If the source checkout was left sitting on a feature branch (by tooling, a worktree experiment, or a manual checkout), `sajurai update` switches it back to the update target automatically whenever the working tree is clean:
 
 - **Branch fully merged** (every commit already contained in `origin/main` — `git cherry` reports nothing unmerged): the update says so — `Checkout was parked on '<branch>' (fully merged) — switched back to main` — and stays on `main` afterwards.
 - **Branch has unmerged commits** but the tree is clean: the update still switches to `main` so the update can proceed — this is what non-interactive callers (the desktop update button, gateway `/update`, cron) rely on, since they have no way to resolve a skip. Your commits are untouched: `git checkout` never discards committed work, and the update prints a loud notice naming the branch and commit count, plus the `git checkout <branch>` command to pick the work back up later.
 
-If you *deliberately* run a custom branch (local patches maintained on top of main), set `updates.parked_branch_strategy: update_in_place` in `config.yaml`. The update then merges `origin/main` **into** your branch instead of switching away from it — the checkout never moves, your commits survive, and the running code advances. Fast-forward when possible; on divergence a true merge behind a `pre-update-<stamp>` safety tag, stopping cleanly (nothing changed) on conflict. `hermes update --switch-branch` overrides back to the switch path for one run — useful on a deep feature branch that must not accumulate update-driven merge commits.
+If you *deliberately* run a custom branch (local patches maintained on top of main), set `updates.parked_branch_strategy: update_in_place` in `config.yaml`. The update then merges `origin/main` **into** your branch instead of switching away from it — the checkout never moves, your commits survive, and the running code advances. Fast-forward when possible; on divergence a true merge behind a `pre-update-<stamp>` safety tag, stopping cleanly (nothing changed) on conflict. `sajurai update --switch-branch` overrides back to the switch path for one run — useful on a deep feature branch that must not accumulate update-driven merge commits.
 
-When the parked branch has **uncommitted changes** (dirty tree), Simmuse does **not** touch it. The code update is marked **SKIPPED** with a loud warning naming the branch, how far behind `origin/main` it is, and the exact commands to resolve — instead of pretending the update succeeded. The completion line always shows the actual branch and HEAD (`✓ Update complete! [main @ 30fcf9580]`) so drift is visible at a glance. Set `updates.auto_switch_parked_branch: false` in `config.yaml` to disable the auto-switch entirely (the skip warning still fires).
+When the parked branch has **uncommitted changes** (dirty tree), Saju Rai does **not** touch it. The code update is marked **SKIPPED** with a loud warning naming the branch, how far behind `origin/main` it is, and the exact commands to resolve — instead of pretending the update succeeded. The completion line always shows the actual branch and HEAD (`✓ Update complete! [main @ 30fcf9580]`) so drift is visible at a glance. Set `updates.auto_switch_parked_branch: false` in `config.yaml` to disable the auto-switch entirely (the skip warning still fires).
 
 ### Local commits on the target branch
 
-Commits made directly on the update target (`main`) stop fast-forwards once upstream moves, and the checkout cannot tell them apart from an upstream force-push, so the update resets `main` to `origin/main`. Before the reset it saves the old HEAD as `refs/hermes-update-backups/diverged-main-<stamp>-<sha>` and prints that ref along with how many commits leave the branch. `git log origin/main..<ref>` lists them; `git branch <name> <ref>` or `git cherry-pick` brings them back. Re-running the installer over an existing checkout (`install.sh` / `install.ps1`, which desktop bootstrap does) writes the same refs. Whenever `hermes update` writes one, it keeps the ten newest per kind and drops any older than 30 days. To carry patches across updates, keep them on a custom branch with `updates.parked_branch_strategy: update_in_place` instead.
+Commits made directly on the update target (`main`) stop fast-forwards once upstream moves, and the checkout cannot tell them apart from an upstream force-push, so the update resets `main` to `origin/main`. Before the reset it saves the old HEAD as `refs/hermes-update-backups/diverged-main-<stamp>-<sha>` and prints that ref along with how many commits leave the branch. `git log origin/main..<ref>` lists them; `git branch <name> <ref>` or `git cherry-pick` brings them back. Re-running the installer over an existing checkout (`install.sh` / `install.ps1`, which desktop bootstrap does) writes the same refs. Whenever `sajurai update` writes one, it keeps the ten newest per kind and drops any older than 30 days. To carry patches across updates, keep them on a custom branch with `updates.parked_branch_strategy: update_in_place` instead.
 
 ### Local changes on non-interactive updates
 
-When you run `hermes update` in a terminal, Simmuse stashes any uncommitted source-tree changes, pulls, then **asks** whether to restore them — exactly as it always has. Nothing changes for interactive updates.
+When you run `sajurai update` in a terminal, Saju Rai stashes any uncommitted source-tree changes, pulls, then **asks** whether to restore them — exactly as it always has. Nothing changes for interactive updates.
 
 The autostash only ever covers *source-tree* changes. On a **flat install** — where the git checkout root is also `$HERMES_HOME` (for example an install made with `HERMES_INSTALL_DIR=$HERMES_HOME`, or one created by an older installer) — the profile's runtime state (`state.db` and its WAL/SHM sidecars, `state-snapshots/`, `backups/`, `sessions/`, `cron/jobs.json`, the `cron/*.db` stores, `config.yaml`, `auth.json`, `memories/`, lock/pid files, …) lives inside the checkout as untracked files. Those paths are git-ignored, so the autostash never touches them and the running gateway keeps its database through the update. If you keep other untracked files in a flat install's root, move them out of the checkout or add them to `.git/info/exclude`; anything untracked and not ignored is swept into the autostash like a source edit.
 
@@ -383,11 +383,11 @@ updates:
 ```
 
 - `stash` (default) — auto-stash, pull, then auto-restore your changes on top of the updated code. Nothing is lost; if a restore hits conflicts they're preserved in a git stash for manual recovery.
-- `discard` — auto-stash and drop the stash after the pull, so the update always lands on a clean tree. Use this only on machines where you never intend to keep local edits to the Simmuse source. It stash-drops (not `git reset --hard` + `git clean -fd`), so ignored paths like `node_modules`, `venv`, and build outputs are never touched.
+- `discard` — auto-stash and drop the stash after the pull, so the update always lands on a clean tree. Use this only on machines where you never intend to keep local edits to the Saju Rai source. It stash-drops (not `git reset --hard` + `git clean -fd`), so ignored paths like `node_modules`, `venv`, and build outputs are never touched.
 
 In the desktop app this is **Settings → Advanced → In-App Update Local Changes**.
 
-**Desktop updates never auto-restore.** The desktop updater invokes `hermes update --keep-stash`: local source edits are still stashed so the update can proceed, but they are **not** re-applied afterward — they stay parked in `git stash` and the update log prints the exact `git stash apply <ref>` command to bring them back. This prevents local edits from silently riding along across desktop updates and breaking the freshly updated install. (`non_interactive_local_changes: discard` still wins if you've opted into discarding.) To restore parked changes manually:
+**Desktop updates never auto-restore.** The desktop updater invokes `sajurai update --keep-stash`: local source edits are still stashed so the update can proceed, but they are **not** re-applied afterward — they stay parked in `git stash` and the update log prints the exact `git stash apply <ref>` command to bring them back. This prevents local edits from silently riding along across desktop updates and breaking the freshly updated install. (`non_interactive_local_changes: discard` still wins if you've opted into discarding.) To restore parked changes manually:
 
 ```bash
 cd ~/.hermes/hermes-agent   # or your install root
@@ -395,54 +395,54 @@ git stash list --format='%gd %H %s'   # find the hermes-update-autostash entry
 git stash apply stash@{0}
 ```
 
-You can pass `--keep-stash` to a terminal `hermes update` too if you want the same never-reapply behavior interactively.
+You can pass `--keep-stash` to a terminal `sajurai update` too if you want the same never-reapply behavior interactively.
 
-### Preview-only: `hermes update --check`
+### Preview-only: `sajurai update --check`
 
-`hermes update --check` compares the checkout with the selected channel's
+`sajurai update --check` compares the checkout with the selected channel's
 target (the latest stable release by default, `origin/main` on the main channel)
 without applying code, installing dependencies, or restarting gateways. The
 comparison can fetch Git metadata; it is not a promise of zero filesystem writes.
 Package-owned installs report their external update method.
 
-### Fleet preview: `hermes update --plan`
+### Fleet preview: `sajurai update --plan`
 
-Before updating a machine that runs several profiles or services, run `hermes update --plan`. It prints the install kind, running Simmuse services across profiles, their supervisors and running code versions, and the restart mechanism for each service. Manually launched `hermes serve` / `hermes dashboard` backends appear with their recorded bind endpoint, but restart is deferred to their owner; the updater does not stop or relaunch them. Image- or package-managed installs report the external update command instead. The plan is read-only and safe on a live fleet.
+Before updating a machine that runs several profiles or services, run `sajurai update --plan`. It prints the install kind, running Saju Rai services across profiles, their supervisors and running code versions, and the restart mechanism for each service. Manually launched `sajurai serve` / `sajurai dashboard` backends appear with their recorded bind endpoint, but restart is deferred to their owner; the updater does not stop or relaunch them. Image- or package-managed installs report the external update command instead. The plan is read-only and safe on a live fleet.
 
 The same inventory is embedded in every real update's receipt (`~/.hermes/logs/update_receipts/`), so after an update you can compare what the updater saw against what it did.
 
 ### Update receipts and the fleet version check
 
-Every `hermes update` run writes a machine-readable receipt to `~/.hermes/logs/update_receipts/` (last 20 kept, `latest.json` always points at the most recent): the pre-update fleet plan, each step taken, anything skipped and why, the gateway restart outcome, and the final fleet version matrix. The SQLite runtime repair is one of those steps (`sqlite_runtime_repair`): a failed repair records the actual reason (for example the `uv sync` error) and the SQLite version pair, a deferred or not-applicable repair lands in the skips with its reason. After the restart phase the updater compares each live gateway's running code against the freshly updated checkout and prints a per-profile matrix — a gateway still serving pre-update code is reported loudly with the exact restart command and recorded as a `gateway_restart` follow-up in the receipt; the code is already in place, so the update still exits 0, and every later command warns until the fleet serves the new code, so a mixed-version fleet is never silently healthy. Both `--plan` and the fleet check ask each running gateway directly over its local control socket (`gateway.sock` in the profile's data directory, a named pipe on Windows) when available, so version and supervisor information comes from the gateway itself; gateways from older versions are still discovered through their state files as before.
+Every `sajurai update` run writes a machine-readable receipt to `~/.hermes/logs/update_receipts/` (last 20 kept, `latest.json` always points at the most recent): the pre-update fleet plan, each step taken, anything skipped and why, the gateway restart outcome, and the final fleet version matrix. The SQLite runtime repair is one of those steps (`sqlite_runtime_repair`): a failed repair records the actual reason (for example the `uv sync` error) and the SQLite version pair, a deferred or not-applicable repair lands in the skips with its reason. After the restart phase the updater compares each live gateway's running code against the freshly updated checkout and prints a per-profile matrix — a gateway still serving pre-update code is reported loudly with the exact restart command and recorded as a `gateway_restart` follow-up in the receipt; the code is already in place, so the update still exits 0, and every later command warns until the fleet serves the new code, so a mixed-version fleet is never silently healthy. Both `--plan` and the fleet check ask each running gateway directly over its local control socket (`gateway.sock` in the profile's data directory, a named pipe on Windows) when available, so version and supervisor information comes from the gateway itself; gateways from older versions are still discovered through their state files as before.
 
-A multiplexed default gateway is one process serving several profiles, so it appears once in the matrix and vouches for every profile in its `served_profiles` record. The same coverage clears the "A previous `hermes update` pulled new code but did not restart running gateways" hint: once that gateway (or, after a manual `git pull`, every gateway an update restarted) runs the current code, `hermes gateway restart` is enough — the hint no longer waits for the next `hermes update` to write a fresh receipt. The same is true of the restart obligation left by an update that died before recording which gateways it owed (or by an older updater that never recorded them): once every live gateway runs the current checkout, the obligation is retired and the hint stops. On a host that runs no gateway at all (the Desktop app alone), it is retired once no profile has a gateway that went away without a clean stop and every running backend is restarted by its own supervisor or has its own reminder. That obligation is recorded once per HOST, in the cross-profile rendezvous directory (`$HERMES_GATEWAY_LOCK_DIR`, else `$XDG_STATE_HOME/hermes/gateway-locks`) as `host-update-restart-<install key>.json` (one per installation, so a second Simmuse checkout for the same user keeps its own; an older release's unkeyed `host-update-restart.json` is honoured and cleared only by an installation that has no record of its own, so another checkout still on that release keeps its debt), so every profile's CLI sees the same one: `hermes -p coder update` and `hermes -p writer update` restart the shared multiplexed gateway once between them, not once each. An obligation left behind by an older per-profile updater (`fleet_restart_pending` in one profile's Simmuse home) is still read and cleared. An update whose pre-update plan found no gateway at all owes nothing and leaves no breadcrumb. A backend supervised by Desktop, systemd or launchd is restarted by its supervisor and never blocks this settlement; only a manual backend whose reminder could not be saved keeps the obligation open.
+A multiplexed default gateway is one process serving several profiles, so it appears once in the matrix and vouches for every profile in its `served_profiles` record. The same coverage clears the "A previous `sajurai update` pulled new code but did not restart running gateways" hint: once that gateway (or, after a manual `git pull`, every gateway an update restarted) runs the current code, `sajurai gateway restart` is enough — the hint no longer waits for the next `sajurai update` to write a fresh receipt. The same is true of the restart obligation left by an update that died before recording which gateways it owed (or by an older updater that never recorded them): once every live gateway runs the current checkout, the obligation is retired and the hint stops. On a host that runs no gateway at all (the Desktop app alone), it is retired once no profile has a gateway that went away without a clean stop and every running backend is restarted by its own supervisor or has its own reminder. That obligation is recorded once per HOST, in the cross-profile rendezvous directory (`$HERMES_GATEWAY_LOCK_DIR`, else `$XDG_STATE_HOME/hermes/gateway-locks`) as `host-update-restart-<install key>.json` (one per installation, so a second Saju Rai checkout for the same user keeps its own; an older release's unkeyed `host-update-restart.json` is honoured and cleared only by an installation that has no record of its own, so another checkout still on that release keeps its debt), so every profile's CLI sees the same one: `sajurai -p coder update` and `sajurai -p writer update` restart the shared multiplexed gateway once between them, not once each. An obligation left behind by an older per-profile updater (`fleet_restart_pending` in one profile's Saju Rai home) is still read and cleared. An update whose pre-update plan found no gateway at all owes nothing and leaves no breadcrumb. A backend supervised by Desktop, systemd or launchd is restarted by its supervisor and never blocks this settlement; only a manual backend whose reminder could not be saved keeps the obligation open.
 
 ### Manual backend restart reminders
 
-After updating, ask the owner of each manually launched backend to relaunch `hermes serve` or `hermes dashboard`; reconnect Desktop for an SSH backend. Restarting gateways alone does not refresh these processes.
+After updating, ask the owner of each manually launched backend to relaunch `sajurai serve` or `sajurai dashboard`; reconnect Desktop for an SSH backend. Restarting gateways alone does not refresh these processes.
 
 For a verified live backend, the updater saves a reminder before recording its restart as `deferred`. This allows the update to complete if the remaining checks pass. An unknown process identity cannot qualify for fresh deferral.
 
-Reminders live in `serve_restart_pending/` under the active Simmuse home, separately from rotating update receipts. Each reminder identifies a process by PID and creation time. Startup warnings retain it while that process is alive or its liveness is unknown, and remove it only when that exact process is confirmed gone. A later update or a healthy gateway does not remove it.
+Reminders live in `serve_restart_pending/` under the active Saju Rai home, separately from rotating update receipts. Each reminder identifies a process by PID and creation time. Startup warnings retain it while that process is alive or its liveness is unknown, and remove it only when that exact process is confirmed gone. A later update or a healthy gateway does not remove it.
 
-If saving fails, Simmuse warns and carries the unsaved obligation into later receipts for retry. Check storage permissions and free space, and restart the backend as instructed. If both reminder and receipt storage fail, durable retention cannot be guaranteed.
+If saving fails, Saju Rai warns and carries the unsaved obligation into later receipts for retry. Check storage permissions and free space, and restart the backend as instructed. If both reminder and receipt storage fail, durable retention cannot be guaranteed.
 
 ### Automated updates from inside the gateway: `--no-gateway-restart`
 
 An update launched *by* the gateway (a cron job, the Desktop updater, any automation that is a
 child of the gateway process) cannot survive its own fleet restart: the gateway drains on
 `SIGUSR1` and systemd's `KillMode=mixed` then kills everything left in the cgroup, updater
-included. `hermes update --no-gateway-restart` runs the full pipeline (pull, dependencies,
+included. `sajurai update --no-gateway-restart` runs the full pipeline (pull, dependencies,
 Node workspaces, web UI, maintenance) and skips only the restart and fleet verification; on Linux
 and macOS it also skips the pause before the checkout changes, so nothing is stopped. The
-pending-restart marker is kept, so the next CLI start warns and the next normal `hermes update`
-(or `hermes gateway restart`) catches the fleet up. Pair it with a separate restart step, for
+pending-restart marker is kept, so the next CLI start warns and the next normal `sajurai update`
+(or `sajurai gateway restart`) catches the fleet up. Pair it with a separate restart step, for
 example a timer 10–15 minutes after the update job. The receipt records the deferral; a stale
 fleet caused only by the deferral does not make the update `partial`.
 
 ### Interrupted gateway restarts
 
-If an earlier update pulled code but did not finish restarting the fleet, the next `hermes update` retries even when the checkout is already current. An empty process scan does not prove recovery: failed systemd units and installed launchd jobs may have no live PID. If discovery or restart fails, or a requested service cannot be verified active, the marker stays pending: the update still exits 0 (the new code is in place), prints a `⚠` line and a `gateway_restart` follow-up in its receipt, every CLI start warns about the owed restart, and the next `hermes update` retries it. Recover the affected services with the printed commands, or rerun `hermes update`.
+If an earlier update pulled code but did not finish restarting the fleet, the next `sajurai update` retries even when the checkout is already current. An empty process scan does not prove recovery: failed systemd units and installed launchd jobs may have no live PID. If discovery or restart fails, or a requested service cannot be verified active, the marker stays pending: the update still exits 0 (the new code is in place), prints a `⚠` line and a `gateway_restart` follow-up in its receipt, every CLI start warns about the owed restart, and the next `sajurai update` retries it. Recover the affected services with the printed commands, or rerun `sajurai update`.
 
 A failed historical receipt alone does not prove that gateways are still stale. Startup and gateway-status warnings, as well as update catch-up, check for a live successor on the current checkout for every gateway profile recorded in that receipt. A manual gateway restart can settle receipt-only advice without rewriting the historical outcome. Manual backend obligations must first transfer to their separate reminders.
 
@@ -455,7 +455,7 @@ Legacy markers without an inventory, and malformed or unsupported inventories, c
 For high-value profiles (production gateways, shared team installs) you can opt into a full pre-pull backup of `HERMES_HOME` (config, auth, sessions, skills, pairing):
 
 ```bash
-hermes update --backup
+sajurai update --backup
 ```
 
 Or make it the default for every run:
@@ -475,7 +475,7 @@ updates:
 Legacy boolean values remain supported: `true` means `full`, and `false` means `off`.
 
 :::tip Moving to a new machine instead?
-Update backups protect an in-place update. If you're migrating your whole setup to different hardware, use `hermes backup` + `hermes import` instead — see [Exporting Simmuse to another machine](../reference/faq.md#exporting-hermes-to-another-machine) and [`hermes backup` vs `hermes profile export`](../reference/faq.md#hermes-backup-vs-hermes-profile-export).
+Update backups protect an in-place update. If you're migrating your whole setup to different hardware, use `sajurai backup` + `sajurai import` instead — see [Exporting Saju Rai to another machine](../reference/faq.md#exporting-hermes-to-another-machine) and [`sajurai backup` vs `sajurai profile export`](../reference/faq.md#hermes-backup-vs-hermes-profile-export).
 :::
 
 ### Windows process ownership and dependency changes
@@ -486,12 +486,12 @@ imported libraries in place. A running process keeps its current imports until
 it restarts.
 
 Follow any blocker diagnostic for the specific process and installation. Do
-not kill every process named Python or Simmuse. Source updates and MSIX package
+not kill every process named Python or Saju Rai. Source updates and MSIX package
 replacement have different owners and shutdown requirements.
 
 The parser retains `--force` and `--force-venv` for Windows compatibility. They
 are not normal update instructions or a guarantee that an OS file lock can be
-bypassed. Inspect `hermes update --plan`, the update log, and `hermes pm status`
+bypassed. Inspect `sajurai update --plan`, the update log, and `sajurai pm status`
 before retrying a failed update.
 
 ### Recommended Post-Update Validation
@@ -500,18 +500,18 @@ After a source update, run the following diagnostics. For a bundled app, use
 its About page and backend health instead of Git commands inside the package.
 
 1. `git status --short` — if the tree is unexpectedly dirty, inspect before continuing
-2. `hermes doctor` — checks config, dependencies, and service health
-3. `hermes --version` — confirm the version bumped as expected
-4. If you use the gateway: `hermes gateway status`
-5. `hermes pm status` — inspect dependency preparation and any failed steps.
+2. `sajurai doctor` — checks config, dependencies, and service health
+3. `sajurai --version` — confirm the version bumped as expected
+4. If you use the gateway: `sajurai gateway status`
+5. `sajurai pm status` — inspect dependency preparation and any failed steps.
 
 :::warning Dirty working tree after update
-If `git status --short` shows unexpected changes after `hermes update`, stop and inspect them before continuing. This usually means local modifications were reapplied on top of the updated code, or a dependency step refreshed lockfiles.
+If `git status --short` shows unexpected changes after `sajurai update`, stop and inspect them before continuing. This usually means local modifications were reapplied on top of the updated code, or a dependency step refreshed lockfiles.
 :::
 
 ### If your terminal disconnects mid-update
 
-`hermes update` protects itself against accidental terminal loss:
+`sajurai update` protects itself against accidental terminal loss:
 
 - The update ignores `SIGHUP`, so closing your SSH session or terminal window no longer kills it mid-install. `pip` and `git` child processes inherit this protection, so the Python environment cannot be left half-installed by a dropped connection.
 - All output is mirrored to `~/.hermes/logs/update.log` while the update runs. If your terminal disappears, reconnect and inspect the log to see whether the update finished and whether the gateway restart succeeded:
@@ -520,23 +520,23 @@ If `git status --short` shows unexpected changes after `hermes update`, stop and
 tail -f ~/.hermes/logs/update.log
 ```
 
-- `Ctrl-C` (SIGINT) and system shutdown (SIGTERM) are still honored — those are deliberate cancellations, not accidents. A `Ctrl-C` after the new code is in place exits 130 and says so: the remaining steps (dependencies, builds, gateway restart) are owed, and the next launch or `hermes update` finishes them.
+- `Ctrl-C` (SIGINT) and system shutdown (SIGTERM) are still honored — those are deliberate cancellations, not accidents. A `Ctrl-C` after the new code is in place exits 130 and says so: the remaining steps (dependencies, builds, gateway restart) are owed, and the next launch or `sajurai update` finishes them.
 
-You no longer need to wrap `hermes update` in `screen` or `tmux` to survive a terminal drop.
+You no longer need to wrap `sajurai update` in `screen` or `tmux` to survive a terminal drop.
 
 ### When an update or launch refuses instead of guessing
 
 A few situations stop with a message rather than carry on, because carrying on could leave a half-updated checkout or a gateway running old code:
 
-- **Another launch is repairing an interrupted update.** When an update was killed while git moved the checkout, the next `hermes` launch puts the checkout back first. Launches that start together (a restarting gateway or Desktop backend next to your CLI) take turns. A launch that waits more than 10 seconds for another one's repair exits with status 1: `hermes: another Simmuse launch is finishing an interrupted 'hermes update'; launch again in a moment.` Launch again once the other one finishes. A backend started by Simmuse Desktop at that moment shows up as a failed start; reopening it is enough.
-- **Windows git failure → ZIP fallback.** On Windows, a git error during `hermes update` falls back to downloading the release ZIP only when git has not touched the checkout yet: same commit and branch as when the update started, no stash taken, no tree move begun. Once git has stashed, switched branch or started moving files, the update reports the git error and exits 1 instead, because the ZIP overlay would bury that state. Re-run `hermes update` after fixing the git problem.
-- **Desktop builds need a writable `.git`.** Building Simmuse Desktop from a checkout with `hermes desktop` takes the same checkout lock as `hermes update` (which needs it too), kept in the checkout's git directory. If that directory is not writable for your user (for example a checkout owned by another account), the build refuses with `.../.git/hermes-update.lock is not writable` instead of building alongside a possible update. Fix the ownership or permissions of `.git`. On macOS/Linux, a lock file left read-only by a `sudo hermes update` is still usable.
-- **Restart record not writable.** `hermes update` records the owed gateway restart before it moves the checkout, in the host state directory (`$HERMES_GATEWAY_LOCK_DIR`, else `$XDG_STATE_HOME/hermes/gateway-locks`). If that directory cannot be written, the record goes into the current profile's Simmuse home instead. Only that profile reads it, so the update goes ahead only on an install with no other profile. If other profiles exist, or the profile list cannot be read, the update refuses before moving anything. Make the state directory writable and run it again.
+- **Another launch is repairing an interrupted update.** When an update was killed while git moved the checkout, the next `sajurai` launch puts the checkout back first. Launches that start together (a restarting gateway or Desktop backend next to your CLI) take turns. A launch that waits more than 10 seconds for another one's repair exits with status 1: `hermes: another Saju Rai launch is finishing an interrupted 'sajurai update'; launch again in a moment.` Launch again once the other one finishes. A backend started by Saju Rai Desktop at that moment shows up as a failed start; reopening it is enough.
+- **Windows git failure → ZIP fallback.** On Windows, a git error during `sajurai update` falls back to downloading the release ZIP only when git has not touched the checkout yet: same commit and branch as when the update started, no stash taken, no tree move begun. Once git has stashed, switched branch or started moving files, the update reports the git error and exits 1 instead, because the ZIP overlay would bury that state. Re-run `sajurai update` after fixing the git problem.
+- **Desktop builds need a writable `.git`.** Building Saju Rai Desktop from a checkout with `sajurai desktop` takes the same checkout lock as `sajurai update` (which needs it too), kept in the checkout's git directory. If that directory is not writable for your user (for example a checkout owned by another account), the build refuses with `.../.git/hermes-update.lock is not writable` instead of building alongside a possible update. Fix the ownership or permissions of `.git`. On macOS/Linux, a lock file left read-only by a `sudo sajurai update` is still usable.
+- **Restart record not writable.** `sajurai update` records the owed gateway restart before it moves the checkout, in the host state directory (`$HERMES_GATEWAY_LOCK_DIR`, else `$XDG_STATE_HOME/hermes/gateway-locks`). If that directory cannot be written, the record goes into the current profile's Saju Rai home instead. Only that profile reads it, so the update goes ahead only on an install with no other profile. If other profiles exist, or the profile list cannot be read, the update refuses before moving anything. Make the state directory writable and run it again.
 
 ### Checking your current version
 
 ```bash
-hermes --version
+sajurai --version
 ```
 
 Compare against the latest release at the [GitHub releases page](https://github.com/NousResearch/hermes-agent/releases).
@@ -573,16 +573,16 @@ procedure. Do not run Git or pip inside a signed app or an immutable image.
 
 ### Python 3.14 and older interpreters
 
-Simmuse runs only on **Python 3.14**. `pyproject.toml` still declares
+Saju Rai runs only on **Python 3.14**. `pyproject.toml` still declares
 `requires-python = ">=3.11,<3.15"`, but every runtime dependency carries a
 `python_version >= '3.14'` marker. The wider range exists for one reason: a
 source install whose venv predates the PM migration (Python 3.11–3.13) must be
-able to check out the new code and run `hermes update` once more. That update
+able to check out the new code and run `sajurai update` once more. That update
 hands off to a fresh completion process, PM provisions the pinned 3.14
 interpreter from `pm/lock.json`, builds the dependency environment on it, and
 repoints the launchers. After that the old interpreter is no longer used.
 
-What this means outside `hermes update`:
+What this means outside `sajurai update`:
 
 - `pip install .`, `uv pip install .`, `pip install -e .`, or a Homebrew/PyPI
   package built on Python 3.11–3.13 installs `hermes-agent` with **no
@@ -591,13 +591,13 @@ What this means outside `hermes update`:
   a packaged build.
 - A Nix build outside the repo flake sees the same marker-gated dependency set
   and needs a 3.14 interpreter.
-- A `hermes` launcher that still points at a pre-migration venv should be
-  repaired with `hermes update` (or `python -m pm.cli install` from the
+- A `sajurai` launcher that still points at a pre-migration venv should be
+  repaired with `sajurai update` (or `python -m pm.cli install` from the
   checkout), not by reinstalling into the old venv.
 
 ### Image-managed installs (Docker): the provenance marker
 
-Published Docker images bake a small read-only marker (`/etc/hermes/image-provenance.json`) that authoritatively identifies the filesystem as image-managed. `hermes update`, `hermes update --check`, and the dashboard's Update button all consult it before touching anything: on an image-managed install they refuse cleanly (exit code 2), print the actual update command (`docker pull nousresearch/hermes-agent:latest`), and write a `refused` receipt so fleet tooling can see the attempt happened. The marker wins even when a source checkout is bind-mounted into the container — the refusal is based on what the running filesystem *is*, not what it looks like. A damaged marker still refuses (fail-closed). Nix- and apt-managed installs refuse through the same gate using the existing detection.
+Published Docker images bake a small read-only marker (`/etc/hermes/image-provenance.json`) that authoritatively identifies the filesystem as image-managed. `sajurai update`, `sajurai update --check`, and the dashboard's Update button all consult it before touching anything: on an image-managed install they refuse cleanly (exit code 2), print the actual update command (`docker pull nousresearch/hermes-agent:latest`), and write a `refused` receipt so fleet tooling can see the attempt happened. The marker wins even when a source checkout is bind-mounted into the container — the refusal is based on what the running filesystem *is*, not what it looks like. A damaged marker still refuses (fail-closed). Nix- and apt-managed installs refuse through the same gate using the existing detection.
 
 ### Note for Nix users
 
@@ -624,25 +624,25 @@ See [Nix Setup](./nix-setup.md) for more details.
 ## Uninstalling
 
 ```bash
-hermes uninstall
+sajurai uninstall
 ```
 
-For source installs, review `hermes uninstall --dry-run` before removal.
+For source installs, review `sajurai uninstall --dry-run` before removal.
 The default removal can preserve configuration and user data. `--full` also
 removes data. `--data` removes user data without deleting package-owned code.
 These modes are destructive; make a backup first.
 
 For MSIX/Store, use Windows Settings → Apps → Installed apps. For macOS,
-quit Simmuse and move its app bundle to Trash. Docker, Nix, and Termux use the
+quit Saju Rai and move its app bundle to Trash. Docker, Nix, and Termux use the
 same manager that installed them. Their package files are not removed by the
 source uninstaller. Data deletion is separate from package removal.
 
 :::tip Moving to a new machine rather than leaving?
-Run `hermes backup` before you remove the installation. The full archive includes
+Run `sajurai backup` before you remove the installation. The full archive includes
 credentials but excludes downloaded runtimes, dependency environments, caches,
 and browser profiles. Review its skipped-file report before you delete source data.
-`hermes profile export` packs one profile without credentials.
-See [`hermes backup` vs `hermes profile export`](../reference/faq.md#hermes-backup-vs-hermes-profile-export).
+`sajurai profile export` packs one profile without credentials.
+See [`sajurai backup` vs `sajurai profile export`](../reference/faq.md#hermes-backup-vs-hermes-profile-export).
 :::
 
 ### Manual Uninstall
@@ -656,7 +656,7 @@ rm -rf ~/.hermes            # Optional — keep if you plan to reinstall
 :::info
 If you installed the gateway as a system service, stop and disable it first:
 ```bash
-hermes gateway stop
+sajurai gateway stop
 # Linux: systemctl --user disable hermes-gateway
 # macOS: launchctl remove ai.hermes.gateway
 ```

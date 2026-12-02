@@ -97,7 +97,7 @@ export async function confirmSendDiagnostics(): Promise<void> {
     const gateway = $gateway.get()
 
     if (!gateway) {
-      throw new Error('Simmuse gateway unavailable')
+      throw new Error('Saju Rai gateway unavailable')
     }
 
     const extraFiles = await collectLocalExtras()

@@ -1,6 +1,6 @@
 """Install on a musl libc host (Alpine) through the real ``scripts/install.sh``.
 
-Failure class: libc. Simmuse's PM store pins glibc (``-linux-gnu``) builds of uv, CPython and
+Failure class: libc. Saju Rai's PM store pins glibc (``-linux-gnu``) builds of uv, CPython and
 Node. On a musl host those binaries either fail to exec or, with the ``gcompat`` shim, load and
 segfault, so an install or update that publishes them leaves every later ``hermes`` command dead
 (#123682). The acceptable outcomes are: musl-compatible tools that run, or a refusal that tells
@@ -120,5 +120,5 @@ def test_musl_host_gets_runnable_tools_or_a_refusal_naming_musl(alpine_install):
                       + "\n" + I.describe(cp))
     if rc == 0:
         hermes = [p for code, p in probes if p.endswith("/.local/bin/hermes")]
-        assert hermes, "musl host: install exited 0 but published no hermes command:\n" + I.describe(cp)
+        assert hermes, "musl host: install exited 0 but published no sajurai command:\n" + I.describe(cp)
 

@@ -2,25 +2,25 @@
 sidebar_position: 3
 sidebar_label: "Git Worktrees"
 title: "Git Worktrees"
-description: "使用 git worktrees 和隔离检出在同一仓库中安全运行多个 Simmuse agent"
+description: "使用 git worktrees 和隔离检出在同一仓库中安全运行多个 Saju Rai agent"
 ---
 
 # Git Worktrees
 
-Simmuse Agent 常用于大型、长期维护的仓库。当你需要：
+Saju Rai 常用于大型、长期维护的仓库。当你需要：
 
 - 在同一项目中**并行运行多个 agent**，或
 - 将实验性重构与主分支隔离，
 
 Git **worktrees** 是为每个 agent 提供独立检出（checkout）而无需复制整个仓库的最安全方式。
 
-本页介绍如何将 worktrees 与 Simmuse 结合使用，使每个会话拥有干净、隔离的工作目录。
+本页介绍如何将 worktrees 与 Saju Rai 结合使用，使每个会话拥有干净、隔离的工作目录。
 
-## 为什么在 Simmuse 中使用 Worktrees？
+## 为什么在 Saju Rai 中使用 Worktrees？
 
-Simmuse 将**当前工作目录**视为项目根目录：
+Saju Rai 将**当前工作目录**视为项目根目录：
 
-- CLI：运行 `hermes` 或 `hermes chat` 时所在的目录
+- CLI：运行 `sajurai` 或 `sajurai chat` 时所在的目录
 - Messaging gateway：由 `MESSAGING_CWD` 设置的目录
 
 如果在**同一检出**中运行多个 agent，它们的变更可能相互干扰：
@@ -52,16 +52,16 @@ git worktree add ../repo-feature feature/hermes-experiment
 - 新目录：`../repo-feature`
 - 新分支：`feature/hermes-experiment`，已在该目录中检出
 
-现在可以 `cd` 进入新 worktree 并在其中运行 Simmuse：
+现在可以 `cd` 进入新 worktree 并在其中运行 Saju Rai：
 
 ```bash
 cd ../repo-feature
 
-# 在 worktree 中启动 Simmuse
-hermes
+# 在 worktree 中启动 Saju Rai
+sajurai
 ```
 
-Simmuse 将：
+Saju Rai 将：
 
 - 将 `../repo-feature` 视为项目根目录。
 - 使用该目录进行上下文文件读取、代码编辑和工具调用。
@@ -83,14 +83,14 @@ git worktree add ../repo-experiment-b feature/hermes-b
 ```bash
 # 终端 1
 cd ../repo-experiment-a
-hermes
+sajurai
 
 # 终端 2
 cd ../repo-experiment-b
-hermes
+sajurai
 ```
 
-每个 Simmuse 进程：
+每个 Saju Rai 进程：
 
 - 在各自的分支上工作（`feature/hermes-a` 与 `feature/hermes-b`）。
 - 在不同的 shadow repo 哈希下写入 checkpoint（由 worktree 路径派生）。
@@ -122,11 +122,11 @@ git worktree remove ../repo-feature
 
 - `git worktree remove` 在 worktree 存在未提交变更时会拒绝移除，除非强制执行。
 - 移除 worktree **不会**自动删除分支；可使用常规 `git branch` 命令决定是否删除分支。
-- `~/.hermes/checkpoints/` 下的 Simmuse checkpoint 数据在移除 worktree 时不会自动清理，但通常体积很小。
+- `~/.hermes/checkpoints/` 下的 Saju Rai checkpoint 数据在移除 worktree 时不会自动清理，但通常体积很小。
 
 ## 最佳实践
 
-- **每个 Simmuse 实验对应一个 worktree**
+- **每个 Saju Rai 实验对应一个 worktree**
   - 为每项重要变更创建专用的分支/worktree。
   - 这样可保持 diff 聚焦，PR 小而易于审查。
 - **以实验内容命名分支**
@@ -134,37 +134,37 @@ git worktree remove ../repo-feature
 - **频繁提交**
   - 使用 git commit 记录高层级里程碑。
   - 使用 [checkpoints 与 /rollback](./checkpoints-and-rollback.md) 作为工具驱动编辑之间的安全网。
-- **使用 worktrees 时避免从裸仓库根目录运行 Simmuse**
+- **使用 worktrees 时避免从裸仓库根目录运行 Saju Rai**
   - 优先使用 worktree 目录，使每个 agent 拥有明确的作用范围。
 
-## 使用 `hermes -w`（自动 Worktree 模式）
+## 使用 `sajurai -w`（自动 Worktree 模式）
 
-Simmuse 内置 `-w` 标志，可**自动创建一个一次性 git worktree** 及其独立分支。无需手动配置 worktree——只需 `cd` 进入仓库并运行：
+Saju Rai 内置 `-w` 标志，可**自动创建一个一次性 git worktree** 及其独立分支。无需手动配置 worktree——只需 `cd` 进入仓库并运行：
 
 ```bash
 cd /path/to/your/repo
-hermes -w
+sajurai -w
 ```
 
-Simmuse 将：
+Saju Rai 将：
 
 - 在仓库内的 `.worktrees/` 下创建临时 worktree。
 - 检出一个隔离分支（例如 `hermes/hermes-<hash>`）。
 - 在该 worktree 内运行完整的 CLI 会话。
 
-Simmuse 检出该 worktree 时不会执行仓库自身的 git 配置：其 hooks、`core.fsmonitor` 和 clean/smudge 过滤器在这次检出中均被关闭，Simmuse 为 kanban 任务和子代理创建的 worktree 也是如此。通过 Git LFS 存储文件的仓库在其中得到的是指针文件；如果会话需要这些文件的内容，请在该 worktree 内运行 `git lfs pull`。
+Saju Rai 检出该 worktree 时不会执行仓库自身的 git 配置：其 hooks、`core.fsmonitor` 和 clean/smudge 过滤器在这次检出中均被关闭，Saju Rai 为 kanban 任务和子代理创建的 worktree 也是如此。通过 Git LFS 存储文件的仓库在其中得到的是指针文件；如果会话需要这些文件的内容，请在该 worktree 内运行 `git lfs pull`。
 
 这是获得 worktree 隔离的最简便方式。也可与单次查询结合使用：
 
 ```bash
-hermes -w -z "Fix issue #123"
+sajurai -w -z "Fix issue #123"
 ```
 
-如需并行运行多个 agent，在多个终端中分别运行 `hermes -w`——每次调用都会自动获得独立的 worktree 和分支。
+如需并行运行多个 agent，在多个终端中分别运行 `sajurai -w`——每次调用都会自动获得独立的 worktree 和分支。
 
 ## 综合运用
 
-- 使用 **git worktrees** 为每个 Simmuse 会话提供独立的干净检出。
+- 使用 **git worktrees** 为每个 Saju Rai 会话提供独立的干净检出。
 - 使用**分支**记录实验的高层级历史。
 - 使用 **checkpoints + `/rollback`** 在每个 worktree 内从错误中恢复。
 

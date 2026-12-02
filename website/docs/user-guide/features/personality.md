@@ -1,27 +1,27 @@
 ---
 sidebar_position: 9
 title: "Personality & SOUL.md"
-description: "Customize Simmuse Agent's personality with a global SOUL.md, built-in personalities, and custom persona definitions"
+description: "Customize Saju Rai's personality with a global SOUL.md, built-in personalities, and custom persona definitions"
 ---
 
 # Personality & SOUL.md
 
-Simmuse Agent's personality is fully customizable. `SOUL.md` is the **primary identity** — it's the first thing in the system prompt and defines who the agent is.
+Saju Rai's personality is fully customizable. `SOUL.md` is the **primary identity** — it's the first thing in the system prompt and defines who the agent is.
 
 - `SOUL.md` — a durable persona file that lives in `HERMES_HOME` and serves as the agent's identity (slot #1 in the system prompt)
 - built-in or custom `/personality` presets — session-level system-prompt overlays
 
-If you want to change who Simmuse is — or replace it with an entirely different agent persona — edit `SOUL.md`.
+If you want to change who Saju Rai is — or replace it with an entirely different agent persona — edit `SOUL.md`.
 
 ## How SOUL.md works now
 
-Simmuse now seeds a default `SOUL.md` automatically in:
+Saju Rai now seeds a default `SOUL.md` automatically in:
 
 ```text
 ~/.hermes/SOUL.md
 ```
 
-More precisely, it uses the current instance's `HERMES_HOME`, so if you run Simmuse with a custom home directory, it will use:
+More precisely, it uses the current instance's `HERMES_HOME`, so if you run Saju Rai with a custom home directory, it will use:
 
 ```text
 $HERMES_HOME/SOUL.md
@@ -30,11 +30,11 @@ $HERMES_HOME/SOUL.md
 ### Important behavior
 
 - **SOUL.md is the agent's primary identity.** It occupies slot #1 in the system prompt, replacing the hardcoded default identity.
-- Simmuse creates a starter `SOUL.md` automatically if one does not exist yet
+- Saju Rai creates a starter `SOUL.md` automatically if one does not exist yet
 - Existing user `SOUL.md` files are never overwritten
-- Simmuse loads `SOUL.md` only from `HERMES_HOME`
-- Simmuse does not look in the current working directory for `SOUL.md`
-- If `SOUL.md` exists but is empty, or cannot be loaded, Simmuse falls back to a built-in default identity
+- Saju Rai loads `SOUL.md` only from `HERMES_HOME`
+- Saju Rai does not look in the current working directory for `SOUL.md`
+- If `SOUL.md` exists but is empty, or cannot be loaded, Saju Rai falls back to a built-in default identity
 - If `SOUL.md` has content, that content is injected verbatim after security scanning and truncation
 - SOUL.md is **not** duplicated in the context files section — it appears only once, as the identity
 
@@ -44,10 +44,10 @@ That makes `SOUL.md` a true per-user or per-instance identity, not just an addit
 
 This keeps personality predictable.
 
-If Simmuse loaded `SOUL.md` from whatever directory you happened to launch it in, your personality could change unexpectedly between projects. By loading only from `HERMES_HOME`, the personality belongs to the Simmuse instance itself.
+If Saju Rai loaded `SOUL.md` from whatever directory you happened to launch it in, your personality could change unexpectedly between projects. By loading only from `HERMES_HOME`, the personality belongs to the Saju Rai instance itself.
 
 That also makes it easier to teach users:
-- "Edit `~/.hermes/SOUL.md` to change Simmuse's default personality."
+- "Edit `~/.hermes/SOUL.md` to change Saju Rai's default personality."
 
 ## Where to edit it
 
@@ -71,7 +71,7 @@ Use it for durable voice and personality guidance, such as:
 - level of directness
 - default interaction style
 - what to avoid stylistically
-- how Simmuse should handle uncertainty, disagreement, or ambiguity
+- how Saju Rai should handle uncertainty, disagreement, or ambiguity
 
 Use it less for:
 - one-off project instructions
@@ -116,7 +116,7 @@ You optimize for truth, clarity, and usefulness over politeness theater.
 - Treat edge cases as part of the design, not cleanup
 ```
 
-## What Simmuse injects into the prompt
+## What Saju Rai injects into the prompt
 
 `SOUL.md` content goes directly into slot #1 of the system prompt — the agent identity position. No wrapper language is added around it.
 
@@ -124,7 +124,7 @@ The content goes through:
 - prompt-injection scanning
 - truncation if it is too large
 
-If the file is empty, whitespace-only, or cannot be read, Simmuse falls back to a built-in default identity ("You are Simmuse Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask..."). This fallback also applies when `skip_context_files` is set (e.g., in subagent/delegation contexts).
+If the file is empty, whitespace-only, or cannot be read, Saju Rai falls back to a built-in default identity ("You are Saju Rai, built by Nous Research. Be direct: match the length of your reply to the weight of the ask..."). This fallback also applies when `skip_context_files` is set (e.g., in subagent/delegation contexts).
 
 ## Security scanning
 
@@ -172,7 +172,7 @@ Examples:
 
 ## Built-in personalities
 
-Simmuse ships with built-in personalities you can switch to with `/personality`.
+Saju Rai ships with built-in personalities you can switch to with `/personality`.
 
 | Name | Description |
 |------|-------------|
@@ -183,7 +183,7 @@ Simmuse ships with built-in personalities you can switch to with `/personality`.
 | **teacher** | Patient educator with clear examples |
 | **kawaii** | Cute expressions, sparkles, and enthusiasm ★ |
 | **catgirl** | Neko-chan with cat-like expressions, nya~ |
-| **pirate** | Captain Simmuse, tech-savvy buccaneer |
+| **pirate** | Captain Saju Rai, tech-savvy buccaneer |
 | **shakespeare** | Bardic prose with dramatic flair |
 | **surfer** | Totally chill bro vibes |
 | **noir** | Hard-boiled detective narration |
@@ -207,7 +207,7 @@ Simmuse ships with built-in personalities you can switch to with `/personality`.
 /personality teacher
 ```
 
-These are convenient overlays, but your global `SOUL.md` still gives Simmuse its persistent default personality unless the overlay meaningfully changes it.
+These are convenient overlays, but your global `SOUL.md` still gives Saju Rai its persistent default personality unless the overlay meaningfully changes it.
 
 ## Custom personalities in config
 
@@ -242,7 +242,7 @@ To cancel the active personality overlay and return to base behavior (your `SOUL
 All three clear the selection (`display.personality`) and the change takes effect on your next message. Running `/personality` with no arguments also lists `none` alongside the available presets and marks the active one.
 
 :::note One-time reset on upgrade
-Older Simmuse versions saved personality state inconsistently across surfaces, which could re-enable a personality you had previously turned off. On your first run after upgrading, any saved personality selection is reset to `none` once (the migration prints which personality was cleared). Re-enable it with `/personality <name>` if you still want it. Manual `agent.system_prompt` text is never touched.
+Older Saju Rai versions saved personality state inconsistently across surfaces, which could re-enable a personality you had previously turned off. On your first run after upgrading, any saved personality selection is reset to `none` once (the migration prints which personality was cleared). Re-enable it with `/personality <name>` if you still want it. Manual `agent.system_prompt` text is never touched.
 :::
 
 ## Recommended workflow
@@ -283,7 +283,7 @@ At a high level, the prompt stack includes:
 
 Conversational personality and CLI appearance are separate:
 
-- `SOUL.md`, `agent.system_prompt`, and `/personality` affect how Simmuse speaks
-- `display.skin` and `/skin` affect how Simmuse looks in the terminal
+- `SOUL.md`, `agent.system_prompt`, and `/personality` affect how Saju Rai speaks
+- `display.skin` and `/skin` affect how Saju Rai looks in the terminal
 
 For terminal appearance, see [Skins & Themes](./skins.md).

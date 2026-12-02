@@ -1,4 +1,4 @@
-"""Shared ANSI color utilities for Simmuse CLI modules."""
+"""Shared ANSI color utilities for Saju Rai CLI modules."""
 
 import os
 import sys

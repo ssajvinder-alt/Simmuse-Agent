@@ -3,21 +3,21 @@ import type { TranslationOverrides } from './define-locale'
 // The boot screen's copy (including the update-hold screen), composed by de.ts.
 export const deBoot = {
   boot: {
-    ready: 'Simmuse Desktop ist bereit',
+    ready: 'Saju Rai Desktop ist bereit',
     desktopBootFailedWithMessage: message => `Desktop-Start fehlgeschlagen: ${message}`,
     steps: {
       connectingGateway: 'Live-Desktop-Gateway wird verbunden',
-      loadingSettings: 'Hermes-Einstellungen werden geladen',
+      loadingSettings: 'Saju Rai-Einstellungen werden geladen',
       loadingSessions: 'Letzte Sessions werden geladen',
-      retryingRemoteBackend: 'Wird mit dem Remote-Hermes-Backend neu verbunden…',
+      retryingRemoteBackend: 'Wird mit dem Remote-Saju Rai-Backend neu verbunden…',
       startingDesktopConnection: 'Desktop-Verbindung wird gestartet',
-      startingHermesDesktop: 'Simmuse Desktop wird gestartet…'
+      startingHermesDesktop: 'Saju Rai Desktop wird gestartet…'
     },
     errors: {
-      backgroundExited: 'Der Hermes-Hintergrundprozess wurde beendet.',
-      backgroundExitedDuringStartup: 'Der Hermes-Hintergrundprozess wurde während des Starts beendet.',
+      backgroundExited: 'Der Saju Rai-Hintergrundprozess wurde beendet.',
+      backgroundExitedDuringStartup: 'Der Saju Rai-Hintergrundprozess wurde während des Starts beendet.',
       backendStopped: 'Backend gestoppt',
-      restartHermes: 'Simmuse neu starten',
+      restartHermes: 'Saju Rai neu starten',
       openLogs: 'Logs öffnen',
       desktopBootFailed: 'Desktop-Start fehlgeschlagen',
       gatewayConnectionLost: 'Verbindung zum Gateway verloren',
@@ -32,16 +32,16 @@ export const deBoot = {
       ipcBridgeUnavailable: 'Der Desktop-IPC-Bridge ist nicht verfügbar.'
     },
     causes: {
-      exitedEarly: 'Der Hintergrunddienst von Simmuse hat direkt nach dem Start aufgehört.',
-      timedOut: 'Der Hintergrunddienst von Simmuse hat nicht rechtzeitig geantwortet.',
-      permission: 'Simmuse konnte nicht in seinen Datenordner schreiben (Berechtigungsproblem).',
-      diskFull: 'Die Festplatte ist voll, deshalb konnte Simmuse nicht starten.',
-      portInUse: 'Ein anderes Programm verwendet den Netzwerkport, den Simmuse braucht.',
+      exitedEarly: 'Der Hintergrunddienst von Saju Rai hat direkt nach dem Start aufgehört.',
+      timedOut: 'Der Hintergrunddienst von Saju Rai hat nicht rechtzeitig geantwortet.',
+      permission: 'Saju Rai konnte nicht in seinen Datenordner schreiben (Berechtigungsproblem).',
+      diskFull: 'Die Festplatte ist voll, deshalb konnte Saju Rai nicht starten.',
+      portInUse: 'Ein anderes Programm verwendet den Netzwerkport, den Saju Rai braucht.',
       installMissing:
-        'Ein Teil der Hermes-Installation fehlt. Wählen Sie „Installation reparieren“, um sie wiederherzustellen.'
+        'Ein Teil der Saju Rai-Installation fehlt. Wählen Sie „Installation reparieren“, um sie wiederherzustellen.'
     },
     failure: {
-      title: 'Simmuse konnte nicht gestartet werden',
+      title: 'Saju Rai konnte nicht gestartet werden',
       description:
         'Das Hintergrund-Gateway ist nicht gestartet. Probieren Sie einen der Wiederherstellungsschritte unten. Keiner davon löscht Ihre Chats oder Einstellungen.',
       details: 'Details',
@@ -80,31 +80,31 @@ export const deBoot = {
       identityProvider: 'Ihr Identity-Provider'
     },
     updateHold: {
-      title: 'Ein früheres Update hält Simmuse noch fest',
-      titleUnverified: 'Simmuse kann nicht bestätigen, dass das letzte Update fertig ist',
+      title: 'Ein früheres Update hält Saju Rai noch fest',
+      titleUnverified: 'Saju Rai kann nicht bestätigen, dass das letzte Update fertig ist',
       description:
-        'Simmuse startet noch nicht, damit es keine Dateien lädt, die ein Update womöglich noch ändert. Sobald die Sperre endet, startet Simmuse von selbst.',
+        'Saju Rai startet noch nicht, damit es keine Dateien lädt, die ein Update womöglich noch ändert. Sobald die Sperre endet, startet Saju Rai von selbst.',
       heldByProcess: pid =>
-        `Das Update (Prozess ${pid}) wurde beendet, aber ein von ihm gestarteter Prozess hält die Hermes-Installation noch fest.`,
+        `Das Update (Prozess ${pid}) wurde beendet, aber ein von ihm gestarteter Prozess hält die Saju Rai-Installation noch fest.`,
       heldUnknown:
-        'Ein Update wurde beendet, aber ein von ihm gestarteter Prozess hält die Hermes-Installation noch fest.',
+        'Ein Update wurde beendet, aber ein von ihm gestarteter Prozess hält die Saju Rai-Installation noch fest.',
       unverified:
-        'Der Update-Helfer konnte gerade nicht prüfen, wem die Hermes-Installation gehört. Simmuse prüft weiter.',
+        'Der Update-Helfer konnte gerade nicht prüfen, wem die Saju Rai-Installation gehört. Saju Rai prüft weiter.',
       since: time => `Wartet seit ${time}`,
       lastChecked: time => `Zuletzt geprüft ${time}`,
       recoveryHint:
-        'Das löst sich meist in wenigen Minuten. Falls nicht: Simmuse beenden, übrig gebliebene git- oder hermes-Prozesse beenden (oder den Computer neu starten) und Simmuse erneut öffnen.',
+        'Das löst sich meist in wenigen Minuten. Falls nicht: Saju Rai beenden, übrig gebliebene git- oder hermes-Prozesse beenden (oder den Computer neu starten) und Saju Rai erneut öffnen.',
       checkAgain: 'Erneut prüfen',
-      quit: 'Simmuse beenden',
+      quit: 'Saju Rai beenden',
       openLogs: 'Logs öffnen',
       startAnyway: 'Trotzdem starten…',
-      confirmTitle: 'Simmuse starten, obwohl das Update es noch festhält?',
+      confirmTitle: 'Saju Rai starten, obwohl das Update es noch festhält?',
       confirmBody:
-        'Der übrig gebliebene Update-Prozess ändert womöglich noch Dateien von Simmuse. Ein Start jetzt kann eine halb aktualisierte Installation laden, die erst nach einem erneuten Update wieder funktioniert. Simmuse protokolliert diese Entscheidung und lässt die Update-Markierung bestehen.',
+        'Der übrig gebliebene Update-Prozess ändert womöglich noch Dateien von Saju Rai. Ein Start jetzt kann eine halb aktualisierte Installation laden, die erst nach einem erneuten Update wieder funktioniert. Saju Rai protokolliert diese Entscheidung und lässt die Update-Markierung bestehen.',
       confirmKeepWaiting: 'Weiter warten',
       confirmStart: 'Trotzdem starten',
       startAnywayRefused:
-        'Was die Installation festhält, hat sich geändert, bevor Simmuse starten konnte. Bitte erneut prüfen.'
+        'Was die Installation festhält, hat sich geändert, bevor Saju Rai starten konnte. Bitte erneut prüfen.'
     }
   }
 } satisfies Pick<TranslationOverrides, 'boot'>

@@ -10,7 +10,7 @@ export const jaErrorCodes: Partial<ThreadCopy['errorCodes']> = {
   },
   session_read_only: {
     title: 'このチャットは読み取り専用です',
-    body: 'Simmuse が表示はできても続行できない保存済みの履歴のため、メッセージは実行されませんでした。送信するには新しいチャットを開始してください。'
+    body: 'Saju Rai が表示はできても続行できない保存済みの履歴のため、メッセージは実行されませんでした。送信するには新しいチャットを開始してください。'
   },
   workspace_unavailable: {
     title: 'このチャットのフォルダーが見つかりません',
@@ -30,7 +30,7 @@ export const jaErrorCodes: Partial<ThreadCopy['errorCodes']> = {
   },
   no_reply: {
     title: '返信が届きませんでした',
-    body: 'Simmuse はこのターンを完了しましたが、返信がこのウィンドウに届きませんでした。再試行してもう一度送信してください。'
+    body: 'Saju Rai はこのターンを完了しましたが、返信がこのウィンドウに届きませんでした。再試行してもう一度送信してください。'
   },
   upstream_blocked: {
     title: provider => `${provider} がこのリクエストをブロックしました`,
@@ -58,21 +58,21 @@ export const jaErrorCodes: Partial<ThreadCopy['errorCodes']> = {
       `${model || 'モデル'} の返答が完了前に止まりました。「続行」で中断したところから再開できます。`
   },
   loop_error: {
-    title: 'Simmuse はこのステップを完了できませんでした',
+    title: 'Saju Rai はこのステップを完了できませんでした',
     body: '返信の処理中に問題が発生しました。再試行してください。再び発生する場合は、詳細から診断情報を送信してください。'
   },
   agent_init_failed: {
     title: 'このチャットを開始できませんでした',
     body: provider =>
-      `Simmuse はこのチャットで ${provider} に接続できませんでした。再試行してください。失敗が続く場合は、設定でプロバイダーを確認してください。`
+      `Saju Rai はこのチャットで ${provider} に接続できませんでした。再試行してください。失敗が続く場合は、設定でプロバイダーを確認してください。`
   },
   SESSION_NOT_OWNED: {
     title: 'チャットが別の場所で開かれています',
-    body: 'このチャットは別の Simmuse ウィンドウまたはターミナルで開かれています。ここで新しいチャットを開始するか、先にそちらで閉じてください。'
+    body: 'このチャットは別の Saju Rai ウィンドウまたはターミナルで開かれています。ここで新しいチャットを開始するか、先にそちらで閉じてください。'
   },
   disk_full: {
     title: 'ディスクがいっぱいです',
-    body: 'Simmuse はこの会話を保存できませんでした。空き容量を確保してから再試行してください。'
+    body: 'Saju Rai はこの会話を保存できませんでした。空き容量を確保してから再試行してください。'
   },
   free_tier_disabled: {
     title: 'サインインしてチャットを続ける',
@@ -110,6 +110,6 @@ export const jaErrorCodes: Partial<ThreadCopy['errorCodes']> = {
     title: 'ローカルモデルサーバーに接続できません',
     body: 'ローカルモデルサーバーはまだ動作していません。起動中の可能性があります。少し待ってから再試行するか、別のモデルに切り替えてください。',
     bodyNoRetry:
-      'ローカルモデルサーバーはオフになっています。Simmuse デスクトップアプリか、ターミナルの `hermes model` から起動するか、別のモデルに切り替えてください。'
+      'ローカルモデルサーバーはオフになっています。Saju Rai デスクトップアプリか、ターミナルの `sajurai model` から起動するか、別のモデルに切り替えてください。'
   }
 }

@@ -10,7 +10,7 @@ it('tells people who charges for the AI and where their words and files go', () 
 
   const note = screen.getByRole('list', { name: 'About AI costs and your data' })
 
-  expect(note.textContent).toContain('Simmuse does not sell AI access')
+  expect(note.textContent).toContain('Saju Rai does not sell AI access')
   expect(note.textContent).toContain('charges you directly')
   expect(note.textContent).toContain('What you type, and any files you attach, are sent to that provider')
   expect(note.textContent).toContain('A model that runs on this computer sends nothing to a provider.')

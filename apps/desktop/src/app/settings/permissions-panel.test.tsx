@@ -20,7 +20,7 @@ vi.mock('@/i18n', () => ({
   useI18n: () => ({
     t: {
       permissions: {
-        title: 'What Simmuse can do on this PC',
+        title: 'What Saju Rai can do on this PC',
         description: 'You decide.',
         commandsTitle: 'Running commands',
         commandsDescription: 'Commands can change files.',

@@ -13,7 +13,7 @@ import { $voiceLiveStatus, selectedVoiceChatMode, setVoiceChatMode } from '@/sto
 
 /**
  * Which engine the next voice conversation mounts: the chained
- * speech-to-text → Simmuse → speech loop, or GPT-Live delegating to Simmuse.
+ * speech-to-text → Saju Rai → speech loop, or GPT-Live delegating to Saju Rai.
  *
  * Radio rows, not a toggle: the user is choosing between two named things and
  * the checked row tells them which one the next press starts. Rendered inside

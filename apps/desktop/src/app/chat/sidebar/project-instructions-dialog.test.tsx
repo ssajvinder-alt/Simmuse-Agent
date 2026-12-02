@@ -116,7 +116,7 @@ it('explains why it will not edit a file it cannot read completely, and offers n
   mount()
   open()
 
-  expect(await screen.findByRole('alert')).toHaveProperty('textContent', 'AGENTS.md is too large to edit here, so Simmuse will not change it.')
+  expect(await screen.findByRole('alert')).toHaveProperty('textContent', 'AGENTS.md is too large to edit here, so Saju Rai will not change it.')
   expect(screen.queryByRole('textbox')).toBeNull()
   expect((screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement).disabled).toBe(true)
 })

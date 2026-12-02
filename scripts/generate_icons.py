@@ -50,7 +50,7 @@ Containers: Pillow for multi-size .ico and .icns.
 
 Dependencies:
     Pillow and resvg-py are core runtime dependencies; run this file with a
-    Simmuse runtime interpreter (scripts/generate-icons.mjs uses HERMES_PYTHON).
+    Saju Rai runtime interpreter (scripts/generate-icons.mjs uses HERMES_PYTHON).
 
 Outputs (99 files):
   assets/icon-master.svg                              generated light master
@@ -108,7 +108,7 @@ try:
     import resvg_py
 except ImportError:
     sys.exit(
-        "resvg-py is missing: run the generator with a Simmuse runtime interpreter\n"
+        "resvg-py is missing: run the generator with a Saju Rai runtime interpreter\n"
         "  (HERMES_PYTHON=<hermes venv python> node scripts/generate-icons.mjs)"
     )
 
@@ -789,7 +789,7 @@ def build_logo_image(art: IconArt, dark: bool = False) -> Image.Image:
     return render_svg(svg, (W, H))
 
 
-# Simmuse's own mark (scripts/simmuse_mark.py) replaces the inherited girl artwork in every raster
+# Saju Rai's own mark (scripts/simmuse_mark.py) replaces the inherited girl artwork in every raster
 # icon. Two committed masters feed all of them: the full 1024px mark, and a flat 256px mark used at
 # 48px and below, where the fine detail would blur. Commit/canary badges are not drawn on it.
 MARK_KINDS = frozenset(

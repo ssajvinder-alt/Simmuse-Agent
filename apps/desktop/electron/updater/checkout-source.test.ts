@@ -117,11 +117,11 @@ function channelRecord(channel: 'stable' | 'canary', sequence: number): FixtureR
     nextSequence: sequence + 1,
     identity: {
       token: 'b'.repeat(16),
-      displayName: channel === 'stable' ? 'Simmuse Stable' : 'Simmuse Canary',
-      appNamePascal: 'Simmuse',
-      artifactNamePascal: 'Simmuse',
+      displayName: channel === 'stable' ? 'Saju Rai Stable' : 'Saju Rai Canary',
+      appNamePascal: 'SajuRai',
+      artifactNamePascal: 'SajuRai',
       appId: 'chat.nous.hermes',
-      msixAppIdWithOrg: 'Simmuse.Simmuse',
+      msixAppIdWithOrg: 'SajuRai.SajuRai',
       cliName: 'hermes',
       windowsExecutableName: 'hermes'
     },
@@ -143,11 +143,11 @@ function buildManifest(
 ): FixtureManifest {
   const identity: FixtureIdentity = {
     token: 'b'.repeat(16),
-    displayName: channel === 'stable' ? 'Simmuse Stable' : 'Simmuse Canary',
-    appNamePascal: 'Simmuse',
-    artifactNamePascal: 'Simmuse',
+    displayName: channel === 'stable' ? 'Saju Rai Stable' : 'Saju Rai Canary',
+    appNamePascal: 'SajuRai',
+    artifactNamePascal: 'SajuRai',
     appId: 'chat.nous.hermes',
-    msixAppIdWithOrg: 'Simmuse.Simmuse',
+    msixAppIdWithOrg: 'SajuRai.SajuRai',
     cliName: 'hermes',
     windowsExecutableName: 'hermes'
   }

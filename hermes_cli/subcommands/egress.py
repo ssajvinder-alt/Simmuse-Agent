@@ -1,4 +1,4 @@
-"""``hermes egress`` subcommand parser."""
+"""``sajurai egress`` subcommand parser."""
 
 from __future__ import annotations
 

@@ -55,7 +55,7 @@ def run_tool_round(
 ) -> ToolRoundVerdict:
     """Execute one tool round in the exact original order. Persist-before-execute is a
     durability invariant: resume must see the executed block if a destructive tool restarts
-    Simmuse; a failed canonical append ends the turn rather than running tools from
+    Saju Rai; a failed canonical append ends the turn rather than running tools from
     process-only state."""
     from agent.conversation_loop import _invalid_tool_name_error_content
 
@@ -128,7 +128,7 @@ def run_tool_round(
         ]
 
     # Persist the tool-call turn before any tool side effects so resume sees the executed
-    # block if a destructive tool restarts Simmuse.
+    # block if a destructive tool restarts Saju Rai.
     try:
         _tool_turn_persisted = agent._flush_messages_to_session_db(messages, conversation_history)
     except Exception as exc:

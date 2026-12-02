@@ -1,17 +1,17 @@
 ---
 sidebar_position: 11
 title: "ACP Host Integration"
-description: "Use Simmuse Agent inside ACP-compatible editors and collaboration platforms"
+description: "Use Saju Rai inside ACP-compatible editors and collaboration platforms"
 ---
 
 # ACP Host Integration
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](../../reference/package-management.md#developer-workflow).
-After a dependency change, reactivate the checkout and restart Simmuse.
+After a dependency change, reactivate the checkout and restart Saju Rai.
 
-Simmuse Agent can run as an ACP server, letting ACP-compatible hosts talk to
-Simmuse over stdio. Editors can render:
+Saju Rai can run as an ACP server, letting ACP-compatible hosts talk to
+Saju Rai over stdio. Editors can render:
 
 - chat messages
 - tool activity
@@ -21,13 +21,13 @@ Simmuse over stdio. Editors can render:
 - streamed thinking / response chunks
 
 Other hosts can use the same protocol to route collaboration events into
-Simmuse. ACP is a good fit when you want Simmuse to keep its existing identity,
+Saju Rai. ACP is a good fit when you want Saju Rai to keep its existing identity,
 provider setup, memory, skills, and tools while another application owns the
 conversation transport.
 
-## What Simmuse exposes in ACP mode
+## What Saju Rai exposes in ACP mode
 
-Simmuse runs with a curated `hermes-acp` toolset designed for editor workflows. It includes:
+Saju Rai runs with a curated `hermes-acp` toolset designed for editor workflows. It includes:
 
 - file tools: `read_file`, `write_file`, `patch`, `search_files`
 - terminal tools: `terminal`, `process`
@@ -46,7 +46,7 @@ list, such as enabled plugin toolsets, so ACP sessions get those too.
 `agent.disabled_toolsets` removes toolsets from every ACP session. MCP
 servers from `mcp_servers` follow the same rules too. By default ACP gets
 every enabled server. If you list server names in `platform_toolsets.acp`,
-only those servers are included, and `no_mcp` drops them all. `hermes tools`
+only those servers are included, and `no_mcp` drops them all. `sajurai tools`
 has no ACP entry, so edit `config.yaml` directly:
 
 ```yaml
@@ -81,7 +81,7 @@ changing the server configuration. Commands and paths run on the gateway host.
 
 ## Installation
 
-Install Simmuse normally, then add the ACP extra from the install checkout:
+Install Saju Rai normally, then add the ACP extra from the install checkout:
 
 ```bash
 cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['acp'], explicit=True)"
@@ -89,16 +89,16 @@ cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['acp'], explici
 
 This installs the `agent-client-protocol` dependency and enables:
 
-- `hermes acp`
+- `sajurai acp`
 - `hermes-acp`
 - `python -m acp_adapter`
 
 ## Launching the ACP server
 
-Any of the following starts Simmuse in ACP mode:
+Any of the following starts Saju Rai in ACP mode:
 
 ```bash
-hermes acp
+sajurai acp
 ```
 
 ```bash
@@ -109,13 +109,13 @@ hermes-acp
 python -m acp_adapter
 ```
 
-Simmuse logs to stderr so stdout remains reserved for ACP JSON-RPC traffic.
+Saju Rai logs to stderr so stdout remains reserved for ACP JSON-RPC traffic.
 
 For non-interactive checks:
 
 ```bash
-hermes acp --version
-hermes acp --check
+sajurai acp --version
+sajurai acp --check
 ```
 
 ### Browser tools (optional)
@@ -125,16 +125,16 @@ Browser tools (`browser_exec` and the CDP tools `browser_cdp`,
 the Python wheel. Install it with:
 
 ```bash
-hermes acp --setup-browser           # interactive (prompts before ~400 MB download)
-hermes acp --setup-browser --yes     # accept the download non-interactively
+sajurai acp --setup-browser           # interactive (prompts before ~400 MB download)
+sajurai acp --setup-browser --yes     # accept the download non-interactively
 ```
 
-This is the standalone command. The terminal-auth flow (`hermes acp --setup`) also offers the browser bootstrap as a follow-up question after model selection, so most users never need to run `--setup-browser` directly.
+This is the standalone command. The terminal-auth flow (`sajurai acp --setup`) also offers the browser bootstrap as a follow-up question after model selection, so most users never need to run `--setup-browser` directly.
 
 What it does:
 
-- Installs Simmuse's pinned Chromium (the `chromium` package) through the package manager; no Node.js or npm involved
-- Simmuse launches that Chromium itself when `browser_exec` first needs a browser
+- Installs Saju Rai's pinned Chromium (the `chromium` package) through the package manager; no Node.js or npm involved
+- Saju Rai launches that Chromium itself when `browser_exec` first needs a browser
 
 The bootstrap is idempotent — re-running it is fast and skips work that's already done.
 
@@ -147,24 +147,24 @@ for people and agents. Its `buzz-acp` harness connects Buzz channels to any ACP
 agent over stdio:
 
 ```text
-Buzz relay <-- WebSocket --> buzz-acp <-- ACP over stdio --> Simmuse Agent
+Buzz relay <-- WebSocket --> buzz-acp <-- ACP over stdio --> Saju Rai
 ```
 
-This is a transport integration, not a second Simmuse installation. The
-subprocess launched by `buzz-acp` uses the same Simmuse configuration,
+This is a transport integration, not a second Saju Rai installation. The
+subprocess launched by `buzz-acp` uses the same Saju Rai configuration,
 credentials, memory, skills, and state as `hermes` on that host.
 
 (This is distinct from [Buzz Desktop's managed runtime](#buzz-desktop), which
-spawns Simmuse locally as a preset harness. The relay bridge is for joining Buzz
+spawns Saju Rai locally as a preset harness. The relay bridge is for joining Buzz
 *channels* as an agent identity, typically on a server.)
 
 Prerequisites:
 
-- Complete the ACP installation and `hermes acp --check` above.
+- Complete the ACP installation and `sajurai acp --check` above.
 - Build `buzz-acp` and the `buzz` CLI from the
   [Buzz repository](https://github.com/block/buzz)
   (`cargo build --release -p buzz-acp`).
-- Mint a dedicated Nostr keypair for Simmuse (`buzz-admin generate-key`) and
+- Mint a dedicated Nostr keypair for Saju Rai (`buzz-admin generate-key`) and
   register it as a relay member (`buzz-admin add-member`). Every agent needs
   its own identity — do not reuse a human keypair.
 - Add that identity to the intended Buzz channels.
@@ -185,16 +185,16 @@ buzz-acp
 Do not commit or paste the private key or API token.
 
 For a persistent server deployment, run `buzz-acp` under a service manager as
-the same operating-system user that owns the intended Simmuse home. Setup,
+the same operating-system user that owns the intended Saju Rai home. Setup,
 key generation, channel discovery, and per-agent options are documented in the
 [buzz-acp README](https://github.com/block/buzz/tree/main/crates/buzz-acp).
 
-The bridge discovers every Buzz channel where the Simmuse identity is a member
+The bridge discovers every Buzz channel where the Saju Rai identity is a member
 and automatically subscribes when it is added to another channel. Buzz channel
-membership therefore remains the access boundary; Simmuse does not need a
+membership therefore remains the access boundary; Saju Rai does not need a
 separate channel list in its own configuration.
 
-To expose Simmuse ACP activity in the owner's Buzz Desktop, add:
+To expose Saju Rai ACP activity in the owner's Buzz Desktop, add:
 
 ```bash
 export BUZZ_ACP_RELAY_OBSERVER="true"
@@ -212,7 +212,7 @@ is present to show approval dialogs — see
 as privileged automation: use a dedicated operating-system account, restrict
 which Buzz users can prompt the agent (`buzz-acp` supports an owner-only
 respond gate via `BUZZ_ACP_AGENT_OWNER`), and grant membership only in channels
-where Simmuse is expected to work.
+where Saju Rai is expected to work.
 
 ### VS Code
 
@@ -221,15 +221,15 @@ Install the [ACP Client](https://marketplace.visualstudio.com/items?itemName=for
 To connect:
 
 1. Open the ACP Client panel from the Activity Bar.
-2. Select **Simmuse Agent** from the built-in agent list.
+2. Select **Saju Rai** from the built-in agent list.
 3. Connect and start chatting.
 
-If you want to define Simmuse manually, add it through VS Code settings under `acp.agents`:
+If you want to define Saju Rai manually, add it through VS Code settings under `acp.agents`:
 
 ```json
 {
   "acp.agents": {
-    "Simmuse Agent": {
+    "Saju Rai": {
       "command": "hermes",
       "args": ["acp"]
     }
@@ -239,7 +239,7 @@ If you want to define Simmuse manually, add it through VS Code settings under `a
 
 ### Zed
 
-Configure Simmuse as a custom agent server in Zed settings:
+Configure Saju Rai as a custom agent server in Zed settings:
 
 1. Open the Agent Panel.
 2. Add a custom agent server with the following configuration:
@@ -256,21 +256,21 @@ Configure Simmuse as a custom agent server in Zed settings:
 }
 ```
 
-3. Start a new Simmuse external-agent thread.
+3. Start a new Saju Rai external-agent thread.
 
 Prerequisites:
 
-- Configure Simmuse provider credentials first with `hermes model`, or set them in `~/.hermes/.env` / `~/.hermes/config.yaml`.
+- Configure Saju Rai provider credentials first with `sajurai model`, or set them in `~/.hermes/.env` / `~/.hermes/config.yaml`.
 
 ### JetBrains
 
-Use an ACP-compatible plugin and point it at `hermes acp` or `hermes-acp`.
+Use an ACP-compatible plugin and point it at `sajurai acp` or `hermes-acp`.
 
 ### Buzz Desktop
 
-[Buzz](https://github.com/block/buzz) ships Simmuse Agent as a preset runtime.
-With Simmuse installed the normal way, Buzz discovers it automatically —
-open **Settings → Runtimes** and Simmuse appears under your runtimes.
+[Buzz](https://github.com/block/buzz) ships Saju Rai as a preset runtime.
+With Saju Rai installed the normal way, Buzz discovers it automatically —
+open **Settings → Runtimes** and Saju Rai appears under your runtimes.
 
 If discovery fails (older installs), make sure the ACP launcher resolves on a
 login-shell PATH:
@@ -280,38 +280,38 @@ command -v hermes-acp || command -v hermes
 ```
 
 Recent installs write both `hermes` and `hermes-acp` launchers into
-`~/.local/bin`; running `hermes update` adds the `hermes-acp` launcher to
+`~/.local/bin`; running `sajurai update` adds the `hermes-acp` launcher to
 older installs. As a manual fallback, configure Buzz's agent command as
 `hermes` with args `["acp"]`.
 
 #### Model picker
 
-Buzz Desktop (v0.5.1+) renders Simmuse's full model menu in the agent's runtime
-settings. The list comes from Simmuse itself over ACP: it shows every model
-from providers you have authenticated in Simmuse (the same inventory behind
-`hermes model` and the `/model` command), so a model missing from the menu
-means its provider has no credentials configured on the Simmuse side.
+Buzz Desktop (v0.5.1+) renders Saju Rai's full model menu in the agent's runtime
+settings. The list comes from Saju Rai itself over ACP: it shows every model
+from providers you have authenticated in Saju Rai (the same inventory behind
+`sajurai model` and the `/model` command), so a model missing from the menu
+means its provider has no credentials configured on the Saju Rai side.
 
 Entry IDs take the form `provider:model` (e.g. `openrouter:z-ai/glm-5.1`), or
 `custom:<name>:<model>` for custom OpenAI-compatible endpoints defined in
 `config.yaml`. Picking a model applies to that agent's session; it does not
-change your Hermes-wide default — use `hermes model` for that.
+change your Hermes-wide default — use `sajurai model` for that.
 
 #### Keep Buzz agents owner-only
 
 Buzz creates every agent with **Who can talk to this agent** set to `Owner only`.
-Leave it there when the runtime is Simmuse.
+Leave it there when the runtime is Saju Rai.
 
 Two behaviors combine on this path. The `hermes-acp` toolset includes `terminal`
-and `execute_code`, and Buzz's ACP bridge answers Simmuse's permission requests
-itself with `allow_once` rather than surfacing them. A Simmuse agent in Buzz
+and `execute_code`, and Buzz's ACP bridge answers Saju Rai's permission requests
+itself with `allow_once` rather than surfacing them. A Saju Rai agent in Buzz
 therefore runs shell commands on the host without prompting. I asked one to run
 `rm -rf` against a scratch directory and it deleted it, no prompt anywhere.
 
 Selecting `Anyone` hands that same shell access to every author who can reach
 the channel. Buzz does not warn when you pick it.
 
-`approvals.mode: manual` does not help: Simmuse raises the permission request,
+`approvals.mode: manual` does not help: Saju Rai raises the permission request,
 but Buzz auto-approves it and the command still runs. To take the shell away,
 narrow the toolset instead: set `platform_toolsets.acp` to a list without
 `terminal` and `code_execution`, or add them to `agent.disabled_toolsets`.
@@ -324,24 +324,24 @@ command from everyone else.
 
 ## Configuration and credentials
 
-ACP mode uses the same Simmuse configuration as the CLI:
+ACP mode uses the same Saju Rai configuration as the CLI:
 
 - `~/.hermes/.env`
 - `~/.hermes/config.yaml`
 - `~/.hermes/skills/`
 - `~/.hermes/state.db`
 
-Provider resolution uses Simmuse's normal runtime resolver, so ACP inherits the currently configured provider and credentials. Simmuse also advertises a terminal auth method (`--setup`) for first-run ACP clients; this opens Simmuse's interactive model/provider setup.
+Provider resolution uses Saju Rai's normal runtime resolver, so ACP inherits the currently configured provider and credentials. Saju Rai also advertises a terminal auth method (`--setup`) for first-run ACP clients; this opens Saju Rai's interactive model/provider setup.
 
 ## Host integration
 
-Older ACP hosts may still set this variable on the Simmuse subprocess they
+Older ACP hosts may still set this variable on the Saju Rai subprocess they
 spawn. It is not user configuration — do not set it by hand in `.env` or
 `config.yaml`.
 
 | Variable | Value | Effect |
 |----------|-------|--------|
-| `HERMES_ACP_SKIP_CONFIGURED_MCP` | `1` | **No effect.** Simmuse no longer reads it. `hermes acp` / `hermes-acp` runs as a viewer of the gateway daemon and never starts the `config.yaml` MCP servers itself, so there is no ACP-side startup to skip. |
+| `HERMES_ACP_SKIP_CONFIGURED_MCP` | `1` | **No effect.** Saju Rai no longer reads it. `sajurai acp` / `hermes-acp` runs as a viewer of the gateway daemon and never starts the `config.yaml` MCP servers itself, so there is no ACP-side startup to skip. |
 
 The ACP process does no MCP discovery. The gateway daemon starts the
 `mcp_servers` from its own profile's `config.yaml` once at gateway boot, and ACP
@@ -367,7 +367,7 @@ Each session stores:
 - current conversation history
 - cancel event
 
-Conversations are persisted to Simmuse's session database and can be listed, loaded,
+Conversations are persisted to Saju Rai's session database and can be listed, loaded,
 resumed, or forked after the ACP server restarts. Opening a new session without a
 prompt keeps it in memory only: model-discovery probes do not create empty history
 rows. A nonempty fork is persisted immediately, and existing session metadata can
@@ -375,12 +375,12 @@ still be updated even when its current history is empty.
 
 Existing empty rows from older versions are not automatically deleted. An open ACP
 row does not prove its client has disconnected. After closing the relevant editor
-sessions, inspect unwanted rows with `hermes sessions show <id>` and remove only
-confirmed unwanted sessions with `hermes sessions delete <id>`.
+sessions, inspect unwanted rows with `sajurai sessions show <id>` and remove only
+confirmed unwanted sessions with `sajurai sessions delete <id>`.
 
 ## Working directory behavior
 
-ACP sessions bind the editor's cwd to the Simmuse task ID so file and terminal tools run relative to the editor workspace, not the server process cwd.
+ACP sessions bind the editor's cwd to the Saju Rai task ID so file and terminal tools run relative to the editor workspace, not the server process cwd.
 
 ## Approvals
 
@@ -407,12 +407,12 @@ ACP exposes a third tier between *allow once* and *allow always*: **Allow for se
 |---|---|---|---|
 | `allow_once` | Allow once | This one tool call | No |
 | `allow_session` | Allow for session | All matching calls in this ACP session | No — cleared when the session ends |
-| `allow_always` | Allow always | All future sessions | Yes (written to the Simmuse permanent allowlist) |
+| `allow_always` | Allow always | All future sessions | Yes (written to the Saju Rai permanent allowlist) |
 | `deny` | Deny | This one tool call | No |
 
 `allow_session` is the right default for an editor workflow where you trust an agent for the duration of a task but don't want to grant a long-lived allowlist entry. The safety trade-off is straightforward: the broader the scope, the less the editor will interrupt you, and the more damage a misbehaving agent (or prompt injection) can do before you notice. Start with `allow_once` for unfamiliar commands; promote to `allow_session` once you've seen the agent run the same pattern correctly a few times; reserve `allow_always` for truly idempotent commands you trust forever (e.g. `git status`).
 
-The ACP bridge maps these options onto Simmuse's internal approval semantics — `allow_always` writes a permanent allowlist entry the same way the CLI does, while `allow_session` only affects the in-process approval cache for the current ACP session.
+The ACP bridge maps these options onto Saju Rai's internal approval semantics — `allow_always` writes a permanent allowlist entry the same way the CLI does, while `allow_session` only affects the in-process approval cache for the current ACP session.
 
 ## Troubleshooting
 
@@ -420,8 +420,8 @@ The ACP bridge maps these options onto Simmuse's internal approval semantics —
 
 Check:
 
-- For manual/local development, verify the host command points to `hermes acp`.
-- Simmuse is installed and on your PATH.
+- For manual/local development, verify the host command points to `sajurai acp`.
+- Saju Rai is installed and on your PATH.
 - The ACP extra is installed (`cd ~/.hermes/hermes-agent && python -c "import pm; pm.sync_venv(['acp'], explicit=True)"`).
 
 ### ACP starts but immediately errors
@@ -429,21 +429,21 @@ Check:
 Try these checks:
 
 ```bash
-hermes acp --version
-hermes acp --check
-hermes doctor
-hermes status
+sajurai acp --version
+sajurai acp --check
+sajurai doctor
+sajurai status
 ```
 
 ### Missing credentials
 
-ACP mode uses Simmuse's existing provider setup. Configure credentials with:
+ACP mode uses Saju Rai's existing provider setup. Configure credentials with:
 
 ```bash
-hermes model
+sajurai model
 ```
 
-or by editing `~/.hermes/.env`. The terminal auth flow (`hermes acp --setup`) can also trigger the interactive provider/model setup.
+or by editing `~/.hermes/.env`. The terminal auth flow (`sajurai acp --setup`) can also trigger the interactive provider/model setup.
 
 ## See also
 

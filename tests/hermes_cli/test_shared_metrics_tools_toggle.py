@@ -1,7 +1,7 @@
-"""Tests for the `hermes tools` shared-metrics consent toggle.
+"""Tests for the `sajurai tools` shared-metrics consent toggle.
 
 AGENTS.md requires outbound telemetry to be reachable from a config gate, the
-setup prompt, AND `hermes tools`. These cover the third surface.
+setup prompt, AND `sajurai tools`. These cover the third surface.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from hermes_cli.tools_config import (
 
 @pytest.fixture(autouse=True)
 def _sharing_offered(monkeypatch):
-    """These tests cover how the toggle works. Simmuse ships with sharing switched off
+    """These tests cover how the toggle works. Saju Rai ships with sharing switched off
     (see test_sharing_not_offered.py), so each test switches it on here."""
     for module in (
         "hermes_cli.setup",

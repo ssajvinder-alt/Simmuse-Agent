@@ -12,6 +12,8 @@ import path from 'node:path'
 
 import type devIdentity from '../product-identity.cjs'
 
+import { migrateLegacyUserData } from './userdata-migration'
+
 /** Mirrors product-identity.cjs (see product-identity.d.cts). */
 export type ProductIdentity = typeof devIdentity
 
@@ -29,13 +31,20 @@ export const PRODUCT_IDENTITY: Readonly<ProductIdentity> =
  */
 export function applyDesktopIdentity(
   app: {
-    getPath(name: 'appData'): string
+    getPath(name: 'appData' | 'userData'): string
     setPath(name: 'userData', value: string): void
     setName(name: string): void
   },
   identity: Readonly<ProductIdentity> = PRODUCT_IDENTITY
 ): string | null {
   if (!identity.token && identity.appNamePascal === identity.artifactNamePascal) {
+    // Stable builds keep Electron's default <appData>/<productName> folder, which the rebrand
+    // moved from "Simmuse" to "Saju Rai". Carry the old state over once, before anything reads
+    // userData. Isolated runs own their folder and must not absorb the installed app's state.
+    if (!process.env.HERMES_DESKTOP_USER_DATA_DIR && !process.env.HERMES_DATA_DIR_SUFFIX) {
+      migrateLegacyUserData(app.getPath('userData'))
+    }
+
     return null
   }
 

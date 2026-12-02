@@ -14,9 +14,9 @@ metadata:
 # Antigravity CLI (`agy`)
 
 Operator guide for the Antigravity CLI, invoked as `agy`. Run all `agy`
-commands through the Simmuse `terminal` tool; inspect its config and logs with
+commands through the Saju Rai `terminal` tool; inspect its config and logs with
 `read_file`. This skill is reference + procedure — it does not wrap a network
-API, so there is nothing to authenticate from Simmuse itself.
+API, so there is nothing to authenticate from Saju Rai itself.
 
 ## When to Use
 

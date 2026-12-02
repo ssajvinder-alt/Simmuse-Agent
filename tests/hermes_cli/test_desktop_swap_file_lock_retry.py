@@ -16,7 +16,7 @@ from hermes_cli import main_desktop
 
 def _packaged_exe_rel() -> Path:
     if sys.platform == "darwin":
-        return Path("mac-arm64") / "Hermes.app" / "Contents" / "MacOS" / "Simmuse"
+        return Path("mac-arm64") / "Hermes.app" / "Contents" / "MacOS" / "Saju Rai"
     if sys.platform == "win32":
         return Path("win-unpacked") / "Hermes.exe"
     return Path("linux-unpacked") / "hermes"

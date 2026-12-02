@@ -161,7 +161,7 @@ export const coreCommands: SlashCommand[] = [
   },
 
   {
-    help: 'update Simmuse Agent to the latest version (exits TUI)',
+    help: 'update Saju Rai to the latest version (exits TUI)',
     name: 'update',
     run: (_arg, ctx) => {
       if (DASHBOARD_TUI_MODE) {

@@ -1,4 +1,4 @@
-"""Regression tests for Simmuse' Spectrum mixed text+attachment workaround."""
+"""Regression tests for Saju Rai' Spectrum mixed text+attachment workaround."""
 
 from __future__ import annotations
 

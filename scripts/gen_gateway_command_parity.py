@@ -63,7 +63,7 @@ def gateway_cell(name):
 
 
 # Reads a TUI session gets as main's TUI sidecar rendered them (gateway/session_tui_reads.py).
-TUI_READS = {"status": "TUI session: main's `Simmuse TUI Status`",
+TUI_READS = {"status": "TUI session: main's `Saju Rai TUI Status`",
              "context": "TUI session: main's live /context with the category table"}
 
 
@@ -86,7 +86,7 @@ def _base_note(cmd):
 
 
 def classic_cell(cmd):
-    """``hermes chat`` is main's ``HermesCLI`` with a gateway-backed agent and session store
+    """``sajurai chat`` is main's ``HermesCLI`` with a gateway-backed agent and session store
     (``hermes_cli/gateway_agent.py``, ``gateway_session_store.py``): every command runs main's own
     handler in the CLI process. The cell names that handler; a gateway-only command has none."""
     from cli import HermesCLI
@@ -219,7 +219,7 @@ Every local client (classic CLI, Ink TUI, Desktop, ACP) attaches to the one gate
 the session. A slash command either runs in the client against a canonical verb
 (`session.mutate`, `session.create`, `prompt.receipt`, ...), or goes to the owner as
 `slash.exec`, where `gateway/session_commands.py` runs only the reviewed reads below and refuses
-the rest (`unsupported_command`). The classic CLI (`hermes chat`) is main's `HermesCLI` with a
+the rest (`unsupported_command`). The classic CLI (`sajurai chat`) is main's `HermesCLI` with a
 gateway-backed agent and session store: its column names the main handler it runs in-process
 (turns, tools and session writes go to the gateway through `hermes_cli/gateway_agent.py` /
 `gateway_session_store.py`). The `--stream-json` / safe-mode transport client keeps its own

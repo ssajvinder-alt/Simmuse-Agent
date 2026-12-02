@@ -1,3 +1,8 @@
+// YOUTUBE-STUDIO: registers the /studio/youtube route + palette command (self-contained; see register.tsx).
+import '../studio/youtube/register'
+// >>> WhatsApp Studio route entry (self-registering; remove this line to drop the page) <<<
+import '@/app/studio/whatsapp/route-entry'
+
 import { useStore } from '@nanostores/react'
 import { atom, computed } from 'nanostores'
 import type { CSSProperties, ReactElement, PointerEvent as ReactPointerEvent } from 'react'
@@ -118,6 +123,8 @@ import { terminalPaletteToggle } from '../right-sidebar/terminal/reveal-focus'
 import { $workspaceIsPage, WORKSPACE_PAGE_HEADER_AREA } from '../routes'
 import { Butterbar } from '../shell/butterbar'
 import { TermsButterbar } from '../shell/terms-butterbar'
+import { voiceStudioRoute } from '../studio/voice/route'
+import { registerStudio } from '../studio/register'
 
 import { BASIC_TREE, DEFAULT_TREE, registerLayoutPresets } from './layout-presets'
 import { bindLayoutSides } from './layout-sides'
@@ -444,6 +451,7 @@ registry.registerMany([
 ])
 
 registerLayoutPresets()
+registerStudio()
 
 declareDefaultTree(DEFAULT_TREE, BASIC_TREE)
 
@@ -672,6 +680,10 @@ registerPaneCloser('logs', () => $logsOpen.set(false))
 registerPaneOpener('logs', () => $logsOpen.set(true))
 syncLogsPane($logsOpen.get())
 $logsOpen.listen(syncLogsPane)
+
+// ── STUDIO / VOICE: the Voice Agent Builder page's only core entry (/voice-studio). ──
+// Everything else lives in app/studio/voice/. The Studio sidebar section links to VOICE_STUDIO_ROUTE.
+registry.register(voiceStudioRoute)
 
 registry.register(
   paletteToggle({

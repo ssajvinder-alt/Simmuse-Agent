@@ -47,8 +47,8 @@ one-off at the call site.
 
 - **Chat is the home surface.** The transcript and composer stay primary; tools,
   previews, files, review, and terminal complement the conversation.
-- **Pages are durable destinations.** Chat, Skills, Messaging, and Artifacts
-  remain in shell chrome. Do not hide a distinct product noun inside an
+- **Pages are durable destinations.** Chat, Skills, Messaging, Artifacts and the
+  Studio pages (see *Studio*) remain in shell chrome. Do not hide a distinct product noun inside an
   unrelated page.
 - **Route overlays are short tasks.** Settings, Command Center, Cron, Profiles,
   Agents, and Starmap render as `OverlayView` cards and return to the previous
@@ -91,6 +91,10 @@ Both are CSS vars in `src/styles.css` — tune in one place, everything inherits
 Don't add per-overlay `shadow-[…]` or `border-(--ui-stroke-secondary)`
 one-offs; if elevation needs to change, change the token.
 
+The command palette, session switcher and onboarding card sit at `--elev-4`
+(`HUD_SURFACE`, `src/app/floating-hud.ts`) on a `rounded-2xl` surface with a
+`--ui-stroke-secondary` hairline.
+
 Menus and popovers use their own shared `shadow-md` +
 `--ui-stroke-secondary` primitive treatment. Every floating list —
 `DropdownMenu`, `Select`, and Popover + cmdk pickers
@@ -125,13 +129,58 @@ rows must not insert their full height before the outgoing stack can settle.
 No completion callback may clear the measurement of a newly arrived card.
 Reduced motion settles immediately without retaining empty clearance.
 
+## Design tokens (premium layer)
+
+One set of CSS vars in `src/styles.css` (`:root`, with dark overrides in
+`:root.dark`) owns the finish of the app. Reference these; never restate their
+values at a call site.
+
+| Concern | Tokens | Notes |
+| --- | --- | --- |
+| Elevation | `--elev-1` resting card, `--elev-2` raised/hover, `--elev-3` popover, `--elev-4` modal / palette / onboarding | A 1px key-light ring + layered contact→ambient shadow. Dark overrides swap black halos for a lighter ring and a top-edge sheen (black shadows vanish on dark surfaces). Use as `shadow-(--elev-N)`. `shadow-nous` stays the borderless-overlay token. |
+| Type scale | `type-eyebrow`, `type-caption`, `type-body`, `type-heading`, `type-title`, `type-display` | Utilities backed by `--type-*-{size,leading,tracking}`. Tracking tightens only as size grows; eyebrow is the one uppercase, tracked label. |
+| Motion | `--dur-instant/fast/base/slow` (90/140/220/360ms), `--ease-out-expo`, `--ease-in-out-quart`, `--ease-spring` | `motion-rise` (opacity + 8px rise, `--i` staggers siblings 45ms), `motion-pop` (opacity + scale .97→1). |
+| Focus | `--focus-ring-color/width/offset` | Keyboard focus is **visible**: any button, link, tab, switch, checkbox or `tabindex` control paints a 2px offset ring on `:focus-visible` (never on pointer focus). Text fields and the composer keep their own glow; menu/listbox items keep their highlight band; packed sidebar rows ring inside. The accent is mixed toward the foreground so the ring clears 3:1 on light and dark chrome. |
+| Radius / spacing | `--radius-scalar` → `rounded-lg/xl/2xl`; Tailwind spacing | Rows and controls `rounded-lg`, floating surfaces and cards `rounded-2xl`. |
+| Accent aura | `.aura-accent` | A static radial gradient behind hero content (Studio empty state, onboarding). No filter, no animated blur. |
+
+**Motion rules.** Animate only `transform` and `opacity` (compositor-only);
+never `top/left/width/height/margin` and never animated `filter`/`blur`. A
+decorative infinite animation must be added to the paused-while-hidden list at
+the top of `styles.css`. `prefers-reduced-motion` collapses every duration via
+the blanket rule there; entrance utilities also set `animation: none` so nothing
+holds a start state.
+
+**Light and dark.** Tokens are defined for both appearances. The default
+**Simmuse** skin is deliberately black in both modes (`simmuse-theme.test.ts`);
+skins with a real light palette (GitHub, Catppuccin, …) exercise the light
+values. Contrast is checked against both: body text uses `--ui-text-secondary`
+or stronger, `--ui-text-tertiary` is for supporting copy only.
+
+## Studio
+
+The sidebar's **Studio** section (YouTube, Meta, WhatsApp, Voice Agents) is
+rendered from one table, `STUDIO_PAGES` in `src/app/studio/pages.ts`. Each entry
+is `{ id, path, codicon, load? }`. `registerStudio()` (called once from the
+contrib controller) registers every entry into the shared `routes` area (page)
+and the `palette` area (⌘K row), so the sidebar, router, titlebar state and
+palette all follow the table.
+
+A feature agent plugs a page in by adding **one `load` to its entry**:
+`load: () => import('./youtube')` (default export = the page component). The
+page is code-split and fetched on first open. Entries without `load` render
+`StudioPlaceholder`, the shared empty state. A *new* Studio entry also needs its
+`t.studio.pages.<id>` copy in `en_studio.ts` + `types_studio.ts` and a widened
+`StudioPageId`. Studio is not a plugin ABI; third-party plugins keep using the
+`routes` / `sidebar.nav` areas directly.
+
 ## Window background behavior
 
 Settings → Appearance → Window layout offers **Minimize to tray**, off by default and
 local to this desktop installation. When enabled, minimizing ordinary windows
 hides them without stopping their work. Close, Alt+F4, and Cmd+Q keep their
-normal behavior. The tray's **Show Simmuse** restores hidden windows;
-**Quit Simmuse** keeps the ordinary active-work confirmation and teardown.
+normal behavior. The tray's **Show Saju Rai** restores hidden windows;
+**Quit Saju Rai** keeps the ordinary active-work confirmation and teardown.
 On macOS the tray lives in the menu bar; the Dock icon hides only when no normal
 window remains visible and returns on restore. If the tray is unavailable,
 ordinary minimize/close behavior is retained rather than hiding an unreachable app.
@@ -346,7 +395,7 @@ so glass and message-bubble transparency do not reveal scrolling text.
   through for a11y.
 - **Logs:** `LogView` — no bg, hairline border, tight padding, small mono.
   Every place we surface raw logs uses it.
-- **Empty:** `EmptyState` for plain page bodies; `PanelEmpty` for overlay
+- **Empty:** `EmptyState` (optional `icon` tile + one `action`) for plain page bodies; `PanelEmpty` for overlay
   master/detail empties with an icon and action. Don't hand-roll a third
   centered empty.
 - **Confirmation:** `ConfirmDialog` is the only way we ask "are you sure". It
@@ -464,7 +513,7 @@ from their root base tokens; do not multiply the global tokens or nest CSS zoom.
 - Pick the vocabulary by semantic context and reuse the existing icon for an
   action. Do not introduce a third icon set or mix styles within one control
   group.
-- **`BrandMark`** (`src/components/brand-mark.tsx`) is the brand glyph — the Simmuse
+- **`BrandMark`** (`src/components/brand-mark.tsx`) is the brand glyph — the Saju Rai
   mark (an orange geometric S on a black rounded square, `public/simmuse-icon.png`),
   identical in light and dark. The PNG carries the rounded shape and transparent
   corners. It replaced scattered Sparkles glyphs in updates / onboarding / about. Use

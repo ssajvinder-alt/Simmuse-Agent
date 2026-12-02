@@ -1,4 +1,4 @@
-/** The Home card that offers to pick the folder Simmuse keeps new conversations and saved files in. */
+/** The Home card that offers to pick the folder Saju Rai keeps new conversations and saved files in. */
 export interface WorkspaceFolderTranslations {
   title: string
   text: string

@@ -1,7 +1,7 @@
 # Design System: IBM
 
 
-> **Simmuse Agent — Implementation Notes**
+> **Saju Rai — Implementation Notes**
 >
 > The original site uses proprietary fonts. For self-contained HTML output, use these CDN substitutes:
 > - **Primary:** `IBM Plex Sans` | **Mono:** `IBM Plex Mono`

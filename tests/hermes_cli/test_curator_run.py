@@ -1,4 +1,4 @@
-"""Tests for `hermes curator run` CLI behavior."""
+"""Tests for `sajurai curator run` CLI behavior."""
 
 from __future__ import annotations
 

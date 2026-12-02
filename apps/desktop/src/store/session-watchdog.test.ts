@@ -230,7 +230,7 @@ describe('live turn event silence', () => {
     publishSessionState('rt-down', partial('partial', { storedSessionId: 's-down' }))
 
     const request = backend(async () => {
-      throw new Error('Simmuse gateway unavailable')
+      throw new Error('Saju Rai gateway unavailable')
     })
 
     noteSessionEvent('rt-down')

@@ -111,8 +111,8 @@ def _check_frontmatter(frontmatter: dict[str, Any], skill_dir: Optional[Path]) -
         yield _warn("missing-metadata", "metadata.hermes.tags is missing.")
     author = str(frontmatter.get("author", ""))
     if author and author.strip().lower() in ("hermes", "agent", "hermes agent") and (
-        author != "Simmuse Agent"):
-        yield _warn("author-caps", f"author '{author}' should be 'Simmuse Agent' (proper caps) "
+        author != "Saju Rai"):
+        yield _warn("author-caps", f"author '{author}' should be 'Saju Rai' (proper caps) "
                     f"or a real contributor name.")
     platforms = frontmatter.get("platforms")
     if platforms:

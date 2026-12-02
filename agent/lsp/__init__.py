@@ -1,4 +1,4 @@
-"""Language Server Protocol (LSP) integration for Simmuse Agent.
+"""Language Server Protocol (LSP) integration for Saju Rai.
 
 Real language servers (pyright, gopls, ...) run as subprocesses and their
 ``publishDiagnostics`` feed the post-write lint delta filter of ``write_file`` /
@@ -42,7 +42,7 @@ def get_service() -> Optional[LSPService]:
     profile override is bound), or None when disabled.
 
     Also registers an :mod:`atexit` hook so a clean exit tears down spawned servers through
-    the LSP ``shutdown``/``exit`` handshake: without it every ``hermes chat`` exit leaks
+    the LSP ``shutdown``/``exit`` handshake: without it every ``sajurai chat`` exit leaks
     pyright processes for a few seconds while their stdout buffers drain.  SIGKILL/os._exit
     skip atexit; the owner-death supervisor (``LSPClient._spawn`` hands it each server's
     process group) kills whatever is left then.

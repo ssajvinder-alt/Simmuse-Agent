@@ -1,4 +1,4 @@
-"""Tests for ``hermes plugins validate`` (hermes_cli/plugin_validate.py).
+"""Tests for ``sajurai plugins validate`` (hermes_cli/plugin_validate.py).
 
 Static manifest checks + subprocess-isolated capability probing against a
 recording stub context.
@@ -453,7 +453,7 @@ class TestDesktopSurface:
 
 
 def test_runtime_rebind_of_hermes_core_fails_admission(tmp_path):
-    """A plugin that replaces Simmuse core in place fails ``no core override``: through a module
+    """A plugin that replaces Saju Rai core in place fails ``no core override``: through a module
     import, a helper that ``setattr``s its parameter, a local helper returning
     ``import_module(...)`` under an alias, and a write into a core module's dict. Ordinary use of
     core (calling it, mutating its return values, its own ``tools`` package, tests) passes."""
@@ -580,9 +580,9 @@ def test_oauth_block_passes_and_a_token_url_in_code_is_only_a_warning(tmp_path):
     ({"authorize_url": "http://accounts.example.com/o/oauth2/auth"}, "authorize_url"),
     ({"authorize_url": "http://127.0.0.1:8080/auth"}, "must use https"),  # no loopback exception
     ({"token_url": "http://[::1]:8080/token"}, "must use https"),
-    ({"client_secret_env": "OPENROUTER_API_KEY"}, "Simmuse uses itself"),  # would be POSTed to token_url
-    ({"client_id_env": "TELEGRAM_BOT_TOKEN"}, "Simmuse uses itself"),
-    ({"client_secret_env": "MATRIX_PASSWORD"}, "Simmuse uses itself"),  # platform secrets too
+    ({"client_secret_env": "OPENROUTER_API_KEY"}, "Saju Rai uses itself"),  # would be POSTed to token_url
+    ({"client_id_env": "TELEGRAM_BOT_TOKEN"}, "Saju Rai uses itself"),
+    ({"client_secret_env": "MATRIX_PASSWORD"}, "Saju Rai uses itself"),  # platform secrets too
     ({"id": 123}, "id"),
     ({"authorize_url": "https://accounts.example.com/o/oauth2/auth#consent"}, "authorize_url"),
     ({"token_url": "https://[oauth2.example.com/token"}, "token_url"),

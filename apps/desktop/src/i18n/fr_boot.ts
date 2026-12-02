@@ -3,21 +3,21 @@ import type { TranslationOverrides } from './define-locale'
 // The boot screen's copy (including the update-hold screen), composed by fr.ts.
 export const frBoot = {
   boot: {
-    ready: 'Simmuse Desktop est prêt',
+    ready: 'Saju Rai Desktop est prêt',
     desktopBootFailedWithMessage: message => `Échec du démarrage : ${message}`,
     steps: {
       connectingGateway: 'Connexion au gateway desktop',
-      loadingSettings: 'Chargement des paramètres Simmuse',
+      loadingSettings: 'Chargement des paramètres Saju Rai',
       loadingSessions: 'Chargement des sessions récentes',
-      retryingRemoteBackend: 'Reconnexion au backend Simmuse distant…',
+      retryingRemoteBackend: 'Reconnexion au backend Saju Rai distant…',
       startingDesktopConnection: 'Démarrage de la connexion desktop',
-      startingHermesDesktop: 'Démarrage de Simmuse Desktop…'
+      startingHermesDesktop: 'Démarrage de Saju Rai Desktop…'
     },
     errors: {
-      backgroundExited: "Le processus en arrière-plan de Simmuse s'est arrêté.",
-      backgroundExitedDuringStartup: "Le processus en arrière-plan de Simmuse s'est arrêté pendant le démarrage.",
+      backgroundExited: "Le processus en arrière-plan de Saju Rai s'est arrêté.",
+      backgroundExitedDuringStartup: "Le processus en arrière-plan de Saju Rai s'est arrêté pendant le démarrage.",
       backendStopped: 'Backend arrêté',
-      restartHermes: 'Redémarrer Simmuse',
+      restartHermes: 'Redémarrer Saju Rai',
       openLogs: 'Ouvrir les journaux',
       desktopBootFailed: 'Échec du démarrage',
       gatewayConnectionLost: 'Connexion au gateway perdue',
@@ -32,16 +32,16 @@ export const frBoot = {
       ipcBridgeUnavailable: 'Le pont IPC du desktop est indisponible.'
     },
     causes: {
-      exitedEarly: "Le service en arrière-plan de Simmuse s'est arrêté juste après son démarrage.",
-      timedOut: "Le service en arrière-plan de Simmuse n'a pas répondu à temps.",
-      permission: "Simmuse n'a pas pu écrire dans son dossier de données (problème d'autorisation).",
-      diskFull: "Le disque est plein ; Simmuse n'a donc pas pu démarrer.",
-      portInUse: 'Un autre programme utilise le port réseau nécessaire à Simmuse.',
+      exitedEarly: "Le service en arrière-plan de Saju Rai s'est arrêté juste après son démarrage.",
+      timedOut: "Le service en arrière-plan de Saju Rai n'a pas répondu à temps.",
+      permission: "Saju Rai n'a pas pu écrire dans son dossier de données (problème d'autorisation).",
+      diskFull: "Le disque est plein ; Saju Rai n'a donc pas pu démarrer.",
+      portInUse: 'Un autre programme utilise le port réseau nécessaire à Saju Rai.',
       installMissing:
-        "Une partie de l'installation de Simmuse est manquante. Choisissez Réparer l'installation pour la restaurer."
+        "Une partie de l'installation de Saju Rai est manquante. Choisissez Réparer l'installation pour la restaurer."
     },
     failure: {
-      title: "Simmuse n'a pas pu démarrer",
+      title: "Saju Rai n'a pas pu démarrer",
       description:
         "Le gateway en arrière-plan n'a pas pu se lancer. Essayez l'une des étapes de récupération ci-dessous. Rien ici ne supprime vos conversations ou paramètres.",
       details: 'Détails',
@@ -79,31 +79,31 @@ export const frBoot = {
       identityProvider: "votre fournisseur d'identité"
     },
     updateHold: {
-      title: 'Une mise à jour précédente bloque encore Simmuse',
-      titleUnverified: 'Simmuse ne peut pas confirmer la fin de la dernière mise à jour',
+      title: 'Une mise à jour précédente bloque encore Saju Rai',
+      titleUnverified: 'Saju Rai ne peut pas confirmer la fin de la dernière mise à jour',
       description:
-        "Simmuse attend avant de démarrer pour ne pas charger des fichiers qu'une mise à jour modifie peut-être encore. Il démarre tout seul dès que le blocage cesse.",
+        "Saju Rai attend avant de démarrer pour ne pas charger des fichiers qu'une mise à jour modifie peut-être encore. Il démarre tout seul dès que le blocage cesse.",
       heldByProcess: pid =>
-        `La mise à jour (processus ${pid}) s'est terminée, mais un processus qu'elle a lancé bloque encore l'installation de Simmuse.`,
+        `La mise à jour (processus ${pid}) s'est terminée, mais un processus qu'elle a lancé bloque encore l'installation de Saju Rai.`,
       heldUnknown:
-        "Une mise à jour s'est terminée, mais un processus qu'elle a lancé bloque encore l'installation de Simmuse.",
+        "Une mise à jour s'est terminée, mais un processus qu'elle a lancé bloque encore l'installation de Saju Rai.",
       unverified:
-        "L'assistant de mise à jour n'a pas pu vérifier qui détient l'installation de Simmuse. Simmuse continue de vérifier.",
+        "L'assistant de mise à jour n'a pas pu vérifier qui détient l'installation de Saju Rai. Saju Rai continue de vérifier.",
       since: time => `En attente depuis ${time}`,
       lastChecked: time => `Dernière vérification ${time}`,
       recoveryHint:
-        "Cela se règle généralement en quelques minutes. Sinon : quittez Simmuse, arrêtez les processus git ou hermes restants (ou redémarrez l'ordinateur), puis rouvrez Simmuse.",
+        "Cela se règle généralement en quelques minutes. Sinon : quittez Saju Rai, arrêtez les processus git ou hermes restants (ou redémarrez l'ordinateur), puis rouvrez Saju Rai.",
       checkAgain: 'Vérifier à nouveau',
-      quit: 'Quitter Simmuse',
+      quit: 'Quitter Saju Rai',
       openLogs: 'Ouvrir les journaux',
       startAnyway: 'Démarrer quand même…',
-      confirmTitle: 'Démarrer Simmuse alors que la mise à jour le bloque encore ?',
+      confirmTitle: 'Démarrer Saju Rai alors que la mise à jour le bloque encore ?',
       confirmBody:
-        'Le processus de mise à jour restant modifie peut-être encore les fichiers de Simmuse. Démarrer maintenant peut charger une installation à moitié mise à jour, qui risque de ne pas fonctionner avant une nouvelle mise à jour. Simmuse consigne ce choix dans son journal et laisse le marqueur de mise à jour en place.',
+        'Le processus de mise à jour restant modifie peut-être encore les fichiers de Saju Rai. Démarrer maintenant peut charger une installation à moitié mise à jour, qui risque de ne pas fonctionner avant une nouvelle mise à jour. Saju Rai consigne ce choix dans son journal et laisse le marqueur de mise à jour en place.',
       confirmKeepWaiting: 'Continuer à attendre',
       confirmStart: 'Démarrer quand même',
       startAnywayRefused:
-        "Ce qui bloque l'installation a changé avant que Simmuse puisse démarrer. Vérifiez et réessayez."
+        "Ce qui bloque l'installation a changé avant que Saju Rai puisse démarrer. Vérifiez et réessayez."
     }
   }
 } satisfies Pick<TranslationOverrides, 'boot'>

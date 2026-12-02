@@ -1,4 +1,4 @@
-"""The Windows hand-off relays the stages `hermes update` publishes, instead of one static line.
+"""The Windows hand-off relays the stages `sajurai update` publishes, instead of one static line.
 
 The real ``windows.ps1`` runs a fixture ``hermes`` whose update publishes a stage through the real
 ``hermes_cli.update_stage.publish_stage`` and then waits to be released. On main the hand-off never

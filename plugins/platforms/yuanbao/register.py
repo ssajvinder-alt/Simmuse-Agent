@@ -22,7 +22,7 @@ _SETUP_PLATFORM = {
         "1. Download the Yuanbao app from https://yuanbao.tencent.com/",
         "2. In the app, go to PAI → My Bot and create a new bot",
         "3. After the bot is created, copy the App ID and App Secret",
-        "4. Enter them below and Simmuse will connect automatically over WebSocket",
+        "4. Enter them below and Saju Rai will connect automatically over WebSocket",
     ],
     "vars": [
         {"name": "YUANBAO_APP_ID", "prompt": "App ID", "password": False,
@@ -39,7 +39,7 @@ def check_yuanbao_requirements() -> bool:
 
 
 def interactive_setup() -> None:
-    """``hermes gateway setup`` flow: the standard App ID / App Secret prompts."""
+    """``sajurai gateway setup`` flow: the standard App ID / App Secret prompts."""
     from hermes_cli import gateway as gateway_mod
     gateway_mod._setup_standard_platform(dict(_SETUP_PLATFORM))
 
@@ -91,14 +91,14 @@ def _parse_send_target(ref):
 
 
 def register(ctx) -> None:
-    """Plugin entry point — called by the Simmuse plugin system."""
+    """Plugin entry point — called by the Saju Rai plugin system."""
     from . import gateway_env  # env -> GatewayConfig bridge (gateway.config_env)
     ctx.register_platform(
         target_ref_syntax_fn=_parse_send_target,
         standalone_send=StandaloneSendPolicy(label="Yuanbao", media=True, text_direct=True),
         name="yuanbao", label="Yuanbao", adapter_factory=YuanbaoAdapter,
         dashboard_label="Yuanbao (元宝)",
-        dashboard_description="Connect Simmuse to Tencent Yuanbao.",
+        dashboard_description="Connect Saju Rai to Tencent Yuanbao.",
         dashboard_required_env=(),
         check_fn=check_yuanbao_requirements, is_connected=_is_connected,
         config_connected_fn=config_connected_extra("app_id", "app_secret"),

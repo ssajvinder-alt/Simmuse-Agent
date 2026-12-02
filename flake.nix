@@ -1,5 +1,5 @@
 {
-  description = "Simmuse Agent - AI agent framework by Nous Research";
+  description = "Saju Rai - AI agent framework by Nous Research";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

@@ -1,4 +1,4 @@
-# tests/ — how Simmuse tests are written and run
+# tests/ — how Saju Rai tests are written and run
 
 Applies on top of the root `AGENTS.md`. Read it before adding or changing any test.
 

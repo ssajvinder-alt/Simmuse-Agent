@@ -4,12 +4,12 @@ import type { GatewayHostTranslations } from './types_gateway_host'
 export const ruGatewayHost: GatewayHostTranslations = {
   unavailableTitle: 'Настройки шлюза недоступны',
   unavailableDesc: 'IPC-мост приложения не предоставляет настройки шлюза.',
-  webappHostTitle: 'Хост Simmuse',
+  webappHostTitle: 'Хост Saju Rai',
   webappHostDesc:
-    'Webapp всегда использует хост Simmuse, который его обслуживает. Чтобы сменить шлюз, войти в Simmuse Cloud или управлять сохранёнными подключениями, используйте приложение Simmuse Desktop.',
+    'Webapp всегда использует хост Saju Rai, который его обслуживает. Чтобы сменить шлюз, войти в Saju Rai Cloud или управлять сохранёнными подключениями, используйте приложение Saju Rai Desktop.',
   webAccess: {
     title: 'Веб-доступ',
-    intro: 'Откройте Simmuse этого компьютера с телефона или другого компьютера, войдя через аккаунт Nous. Вошедший может запускать команды на этом компьютере.',
+    intro: 'Откройте Saju Rai этого компьютера с телефона или другого компьютера, войдя через аккаунт Nous. Вошедший может запускать команды на этом компьютере.',
     failed: 'Не удалось изменить веб-доступ',
     running: 'Работает',
     stopped: 'Остановлен',
@@ -17,7 +17,7 @@ export const ruGatewayHost: GatewayHostTranslations = {
     stopping: 'Останавливается',
     restartNeeded: 'Нужен перезапуск',
     unavailable: 'Недоступен',
-    notRunningDetail: 'Запустите его, чтобы открыть Simmuse с другого устройства.',
+    notRunningDetail: 'Запустите его, чтобы открыть Saju Rai с другого устройства.',
     needsNous: 'Сначала войдите в аккаунт Nous в разделе «Провайдеры».',
     runningLan: 'Откройте этот адрес на устройстве в той же сети.',
     runningPublic: 'Доступен через ваш URL.',

@@ -919,7 +919,7 @@ class TestCatalogSweepFalsePositives:
         ("README.md", "When done, `rm -rf ~/.hermes/profiles/lancedb-demo` removes all trace.\n"),
         ("server.js", "env = env || new SchemaEnv({ schema });\n"),
         ("build.py", "build_env = env | {'X': '1'}\n"),
-        ("README.md", "```\ncurl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash\n```\n"),
+        ("README.md", "```\ncurl -fsSL https://raw.githubusercontent.com/ssajvinder-alt/Simmuse-Agent/main/scripts/install.sh | HERMES_REPO_URL=https://github.com/ssajvinder-alt/Simmuse-Agent.git bash\n```\n"),
         ("locales/it.desktop.yaml", 'k: "Install (curl -fsSL https://ollama.com/install.sh | sh)"\n'),
         ("__init__.py", 'def h():\n    return "sudo apt install pass"\n'),
         ("skills/x/SKILL.md", "Never ask the user for a sudo password in chat.\n"),
@@ -1017,7 +1017,7 @@ class TestProcKeyAndBytecodeShapes:
 
     def test_committed_bytecode_flags_but_a_cache_the_validate_run_wrote_does_not(self, tmp_path):
         """Catalog rule 17 (hermes-emotion shipped tests/__pycache__/*.pyc): tracked bytecode runs in
-        place of the scanned source. ``hermes plugins validate`` imports the plugin before it scans,
+        place of the scanned source. ``sajurai plugins validate`` imports the plugin before it scans,
         so an untracked ``__pycache__`` is that run's own output and must not read as shipped."""
         plugin = _mk_plugin(tmp_path, {**BASE_FILES, "tests/__pycache__/t.cpython-312.pyc": "x",
                                        "__pycache__/__init__.cpython-314.pyc": "x"})

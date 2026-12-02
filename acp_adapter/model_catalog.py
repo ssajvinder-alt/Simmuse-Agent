@@ -1,4 +1,4 @@
-"""ACP model picker: deduplicated ``provider:model`` rows from the Simmuse inventory + named endpoints."""
+"""ACP model picker: deduplicated ``provider:model`` rows from the Saju Rai inventory + named endpoints."""
 
 from __future__ import annotations
 

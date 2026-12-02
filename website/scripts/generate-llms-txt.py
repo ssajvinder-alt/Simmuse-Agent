@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate llms.txt and llms-full.txt for the Simmuse docs site.
+"""Generate llms.txt and llms-full.txt for the Saju Rai docs site.
 
 Outputs:
   website/static/llms.txt        — index of the docs, one link per page, grouped by
@@ -14,7 +14,7 @@ gets indexed, under the section its path belongs to. That distinction is the
 reason this file was rewritten — when the section list also decided membership,
 it silently drifted to 53% coverage, and Bot Mode, the desktop app, computer
 use, web search, and 22 messaging platforms were absent from the index every
-LLM reads to learn what Simmuse does.
+LLM reads to learn what Saju Rai does.
 
 Both publish at:
   https://hermes-agent.nousresearch.com/docs/llms.txt
@@ -54,7 +54,7 @@ SECTIONS: list[tuple[str, list[tuple[str, str, str | None]]]] = [
         ("getting-started/updating", "Updating", None),
         ("getting-started/nix-setup", "Nix Setup", None),
     ]),
-    ("Using Simmuse", [
+    ("Using Saju Rai", [
         ("user-guide/cli", "CLI", None),
         ("user-guide/tui", "TUI (Ink terminal UI)", None),
         ("user-guide/configuration", "Configuration", None),
@@ -126,10 +126,10 @@ SECTIONS: list[tuple[str, list[tuple[str, str, str | None]]]] = [
         ("guides/local-llm-on-mac", "Local LLMs on Mac", None),
         ("guides/daily-briefing-bot", "Daily Briefing Bot", None),
         ("guides/team-telegram-assistant", "Team Telegram Assistant", None),
-        ("guides/python-library", "Use Simmuse as a Python Library", None),
-        ("guides/use-mcp-with-hermes", "Use MCP with Simmuse", None),
-        ("guides/use-voice-mode-with-hermes", "Use Voice Mode with Simmuse", None),
-        ("guides/use-soul-with-hermes", "Use SOUL.md with Simmuse", None),
+        ("guides/python-library", "Use Saju Rai as a Python Library", None),
+        ("guides/use-mcp-with-hermes", "Use MCP with Saju Rai", None),
+        ("guides/use-voice-mode-with-hermes", "Use Voice Mode with Saju Rai", None),
+        ("guides/use-soul-with-hermes", "Use SOUL.md with Saju Rai", None),
         ("guides/automate-with-cron", "Automate with Cron", None),
         ("guides/work-with-skills", "Work with Skills", None),
         ("guides/delegation-patterns", "Delegation Patterns", None),
@@ -159,7 +159,7 @@ SECTIONS: list[tuple[str, list[tuple[str, str, str | None]]]] = [
         ("reference/toolsets-reference", "Toolsets Reference", None),
         ("reference/mcp-config-reference", "MCP Config Reference", None),
         ("reference/model-catalog", "Model Catalog", None),
-        ("reference/skills-catalog", "Bundled Skills Catalog", "Table of all ~90 skills bundled with Simmuse"),
+        ("reference/skills-catalog", "Bundled Skills Catalog", "Table of all ~90 skills bundled with Saju Rai"),
         ("reference/optional-skills-catalog", "Optional Skills Catalog", "Table of ~60 additional installable skills"),
         ("reference/faq", "FAQ & Troubleshooting", None),
     ]),
@@ -180,7 +180,7 @@ ABSORB: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("Getting Started", ("getting-started",)),
     ("Messaging Platforms", ("user-guide/messaging",)),
     ("Core Features", ("user-guide/features",)),
-    ("Using Simmuse", ("user-guide",)),
+    ("Using Saju Rai", ("user-guide",)),
     ("Integrations", ("integrations",)),
     ("Guides & Tutorials", ("guides",)),
     ("Developer Guide", ("developer-guide",)),
@@ -292,7 +292,7 @@ def emit_llms_index() -> str:
             absorbed.setdefault(section_for(slug), []).append(slug)
 
     lines: list[str] = []
-    lines.append("# Simmuse Agent")
+    lines.append("# Saju Rai")
     lines.append("")
     lines.append(
         "> The self-improving AI agent built by Nous Research. A terminal-native "
@@ -337,11 +337,11 @@ def emit_llms_full() -> str:
     """Concatenate every doc under website/docs/ into a single markdown file."""
     seen: set[Path] = set()
     chunks: list[str] = [
-        "# Simmuse Agent — Full Documentation\n",
+        "# Saju Rai — Full Documentation\n",
         (
-            "This file is the entire Simmuse Agent documentation concatenated for LLM "
+            "This file is the entire Saju Rai documentation concatenated for LLM "
             "context ingestion. Section order reflects docs-site navigation: Getting "
-            "Started, Using Simmuse, Features, Messaging, Integrations, Guides, "
+            "Started, Using Saju Rai, Features, Messaging, Integrations, Guides, "
             "Developer Guide, Reference, then everything else.\n"
         ),
         "Canonical site: https://hermes-agent.nousresearch.com/docs\n",

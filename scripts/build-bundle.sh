@@ -1,21 +1,24 @@
 #!/usr/bin/env bash
 # Build the desktop bundle for the commit checked out here, on this machine.
 #
-#   scripts/build-bundle.sh [--variant bundled|light] [-- <electron-builder args>]
+#   scripts/build-bundle.sh [--variant bundled|light] [--sign] [-- <electron-builder args>]
 #
 # macOS gets a DMG and ZIP, Linux an AppImage, in apps/desktop/release/.
 # The commit does not need to be pushed. The build is not notarized, and the
-# release signing variables in your shell are ignored. macOS can still sign
-# nested binaries with a Developer ID that it finds in your keychain.
+# release signing variables in your shell are ignored unless you pass --sign
+# (CI uses it when the Apple secrets exist). macOS can still sign nested
+# binaries with a Developer ID that it finds in your keychain.
 # Windows has its own script: scripts/build-bundle.ps1.
 set -euo pipefail
 
 variant=bundled
+sign=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --variant) variant="${2:?--variant needs bundled or light}"; shift 2 ;;
+    --sign) sign=1; shift ;;
     --) shift; break ;;
-    -h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "build-bundle: unknown argument $1 (see --help)" >&2; exit 2 ;;
   esac
 done
@@ -44,9 +47,12 @@ commit="$(git rev-parse HEAD)"
 
 # A local build never signs or notarizes with credentials from the caller's shell.
 # CSC_IDENTITY_AUTO_DISCOVERY=false is the same switch the desktop rebuild command uses.
-unset APPLE_API_KEY APPLE_API_KEY_ID APPLE_API_ISSUER APPLE_NOTARY_PROFILE APPLE_SIGNING_IDENTITY \
-      CSC_LINK CSC_KEY_PASSWORD CSC_NAME CSC_KEYCHAIN
-export CSC_IDENTITY_AUTO_DISCOVERY=false
+# --sign keeps CSC_LINK/CSC_KEY_PASSWORD and APPLE_API_* so macOS signs and notarizes.
+if [ "$sign" = 0 ]; then
+  unset APPLE_API_KEY APPLE_API_KEY_ID APPLE_API_ISSUER APPLE_NOTARY_PROFILE APPLE_SIGNING_IDENTITY \
+        CSC_LINK CSC_KEY_PASSWORD CSC_NAME CSC_KEYCHAIN
+  export CSC_IDENTITY_AUTO_DISCOVERY=false
+fi
 
 # --clean removes the previous outputs after the driver holds the checkout lock, so a
 # second invocation cannot delete the files of a build that is still running.

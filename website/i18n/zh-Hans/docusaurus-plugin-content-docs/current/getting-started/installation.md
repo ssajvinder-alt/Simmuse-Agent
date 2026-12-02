@@ -1,12 +1,12 @@
 ---
 sidebar_position: 2
 title: "安装"
-description: "在 Linux、macOS、WSL2 或原生 Windows 上安装 Simmuse Agent"
+description: "在 Linux、macOS、WSL2 或原生 Windows 上安装 Saju Rai"
 ---
 
 # 安装
 
-使用一行安装命令，两分钟内即可启动并运行 Simmuse Agent。
+使用一行安装命令，两分钟内即可启动并运行 Saju Rai。
 
 ## 快速安装
 
@@ -15,17 +15,17 @@ description: "在 Linux、macOS、WSL2 或原生 Windows 上安装 Simmuse Agent
 基于 git 的安装方式，跟踪 `main` 分支，可立即获取最新变更：
 
 ```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ssajvinder-alt/Simmuse-Agent/main/scripts/install.sh | HERMES_REPO_URL=https://github.com/ssajvinder-alt/Simmuse-Agent.git bash
 ```
 
 ### Windows（原生，PowerShell）
 
-原生 Windows 无需 WSL 即可运行 Simmuse——CLI、gateway、TUI 和工具均可原生运行。（原生安装与 WSL2 安装可干净共存；唯一仅限 WSL2 的功能见下方功能说明。）遇到 bug 请[提交 issue](https://github.com/NousResearch/hermes-agent/issues)。
+原生 Windows 无需 WSL 即可运行 Saju Rai——CLI、gateway、TUI 和工具均可原生运行。（原生安装与 WSL2 安装可干净共存；唯一仅限 WSL2 的功能见下方功能说明。）遇到 bug 请[提交 issue](https://github.com/NousResearch/hermes-agent/issues)。
 
 打开 PowerShell 并运行：
 
 ```powershell
-iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+$env:HERMES_REPO_URL = "https://github.com/ssajvinder-alt/Simmuse-Agent.git"; iex (irm https://raw.githubusercontent.com/ssajvinder-alt/Simmuse-Agent/main/scripts/install.ps1)
 ```
 
 源码安装脚本克隆仓库，再由 PM 准备 Python 3.14、Node.js、npm、ripgrep、FFmpeg 和 Python 依赖。
@@ -70,24 +70,24 @@ PM 的工具和 Python 环境代际位于独立目录，详见 [包管理](../re
 
 ```bash
 source ~/.bashrc   # 或：source ~/.zshrc
-hermes             # 开始聊天！
+sajurai             # 开始聊天！
 ```
 
 如需稍后重新配置单项设置，使用以下专用命令：
 
 ```bash
-hermes model          # 选择 LLM 提供商和模型
-hermes tools          # 配置启用的工具
-hermes gateway setup  # 配置消息平台
-hermes config set     # 设置单个配置项
-hermes setup          # 或运行完整的设置向导一次性配置所有内容
+sajurai model          # 选择 LLM 提供商和模型
+sajurai tools          # 配置启用的工具
+sajurai gateway setup  # 配置消息平台
+sajurai config set     # 设置单个配置项
+sajurai setup          # 或运行完整的设置向导一次性配置所有内容
 ```
 
 :::tip 最快路径：Nous Portal
 一个订阅涵盖 300+ 个模型以及 [Tool Gateway](../user-guide/features/tool-gateway.md)（网络搜索、图像生成、TTS、云端浏览器）。无需逐一管理各工具的密钥：
 
 ```bash
-hermes setup --portal
+sajurai setup --portal
 ```
 
 该命令一次性完成登录、设置 Nous 为提供商并开启 Tool Gateway。
@@ -98,7 +98,7 @@ hermes setup --portal
 ## 前置条件
 
 POSIX 源码脚本需要 Git、curl、tar 和 SHA-256 工具。源码构建还可能需要编译器和系统库。
-Simmuse 要求 Python 3.14（`>=3.14,<3.15`），工具版本由 `pm/lock.json` 决定。
+Saju Rai 要求 Python 3.14（`>=3.14,<3.15`），工具版本由 `pm/lock.json` 决定。
 自包含桌面软件包不要求用户自行编译基础依赖。
 
 :::tip Nix 用户
@@ -118,7 +118,7 @@ Simmuse 要求 Python 3.14（`>=3.14,<3.15`），工具版本由 `pm/lock.json` 
 以目标服务用户运行源码安装脚本。由管理员预先安装构建所需工具和 Chromium 的系统库。
 当前脚本不运行 Playwright 的 `--with-deps`，也不提供按发行版选择的 sudo 回退。
 
-安装后，将 `$HOME/.local/bin` 加入服务用户的 PATH，并运行 `hermes doctor`。
+安装后，将 `$HOME/.local/bin` 加入服务用户的 PATH，并运行 `sajurai doctor`。
 请使用脚本生成的包装器，不要硬编码 `venv/bin/hermes`。
 Linux 用户服务需要在注销后继续运行时，由管理员为该用户启用 lingering。
 详见 [消息 Gateway](../user-guide/messaging/index.md)。
@@ -130,11 +130,11 @@ Linux 用户服务需要在注销后继续运行时，由管理员为该用户�
 | 问题                        | 解决方案                                                                           |
 | --------------------------- | ---------------------------------------------------------------------------------- |
 | `hermes: command not found` | 重新加载 shell（`source ~/.bashrc`）或检查 PATH                                    |
-| `API key not set`           | 运行 `hermes model` 配置提供商，或 `hermes config set OPENROUTER_API_KEY your_key` |
-| 更新后配置丢失              | 运行 `hermes config check`，然后运行 `hermes config migrate`                       |
+| `API key not set`           | 运行 `sajurai model` 配置提供商，或 `sajurai config set OPENROUTER_API_KEY your_key` |
+| 更新后配置丢失              | 运行 `sajurai config check`，然后运行 `sajurai config migrate`                       |
 
-如需更多诊断信息，运行 `hermes doctor`——它会告诉你确切缺少什么以及如何修复。
+如需更多诊断信息，运行 `sajurai doctor`——它会告诉你确切缺少什么以及如何修复。
 
 ## 安装方式自动检测
 
-Simmuse 会自动检测安装方式（git 安装程序、Docker 或 NixOS），`hermes update` 会打印对应路径的更新命令。无需设置任何环境变量——检测基于安装目录结构（`~/.hermes/hermes-agent/` 检出、Docker 镜像标记或 Nix store 路径）。`hermes doctor` 也会在其环境摘要中显示检测到的安装方式。
+Saju Rai 会自动检测安装方式（git 安装程序、Docker 或 NixOS），`sajurai update` 会打印对应路径的更新命令。无需设置任何环境变量——检测基于安装目录结构（`~/.hermes/hermes-agent/` 检出、Docker 镜像标记或 Nix store 路径）。`sajurai doctor` 也会在其环境摘要中显示检测到的安装方式。

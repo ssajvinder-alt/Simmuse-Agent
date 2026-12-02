@@ -1,4 +1,4 @@
-"""Regression tests for migration from the removed Simmuse Relay plugin."""
+"""Regression tests for migration from the removed Saju Rai Relay plugin."""
 
 from __future__ import annotations
 

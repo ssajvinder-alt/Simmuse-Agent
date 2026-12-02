@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { luminance } from './color'
 import { BUILTIN_THEMES, DEFAULT_SKIN_NAME } from './presets'
 
-describe('the Simmuse default theme', () => {
+describe('the Saju Rai default theme', () => {
   it('is the default skin', () => {
     expect(DEFAULT_SKIN_NAME).toBe('simmuse')
     expect(BUILTIN_THEMES[DEFAULT_SKIN_NAME]).toBeDefined()

@@ -14,7 +14,7 @@ Author/validate/export Google's DESIGN.md token spec files.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/creative/design-md` |
+| Source | Optional — install with `sajurai skills install official/creative/design-md` |
 | Path | `optional-skills/creative/design-md` |
 | Version | `1.1.0` |
 | Author | Hermes Agent |
@@ -26,7 +26,7 @@ Author/validate/export Google's DESIGN.md token spec files.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Simmuse loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Saju Rai loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # DESIGN.md Skill

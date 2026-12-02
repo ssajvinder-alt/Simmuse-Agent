@@ -1,7 +1,7 @@
-# Simmuse CLI Reference
+# Saju Rai CLI Reference
 
-Live sources when anything looks stale: `hermes --help`, `hermes <command> --help`,
-https://hermes-agent.nousresearch.com/docs/reference/cli-commands
+Live sources when anything looks stale: `sajurai --help`, `hermes <command> --help`,
+https://ssajvinder-alt.github.io/Simmuse-Agent/docs/reference/cli-commands
 
 ### Global Flags
 
@@ -27,7 +27,7 @@ hermes [flags] [command]        (no subcommand = interactive chat)
 ### Chat
 
 ```
-hermes chat [flags]
+sajurai chat [flags]
   -q, --query TEXT          Single query, non-interactive
   --image PATH              Attach a local image to a single query
   -Q, --quiet               Suppress banner, spinner, tool previews
@@ -40,112 +40,112 @@ hermes chat [flags]
 ### Configuration
 
 ```
-hermes setup [section]      Wizard (model|tts|terminal|gateway|tools|agent)
-hermes model                Interactive model/provider picker
-hermes fallback [add|remove|list]  Fallback provider chain
-hermes config [show|edit|get|set|unset|path|env-path|check|migrate]
-hermes login / logout       OAuth sign-in / clear stored auth
-hermes doctor [--fix]       Check dependencies and config
-hermes status [--full]      Component summary (--full: every section)
+sajurai setup [section]      Wizard (model|tts|terminal|gateway|tools|agent)
+sajurai model                Interactive model/provider picker
+sajurai fallback [add|remove|list]  Fallback provider chain
+sajurai config [show|edit|get|set|unset|path|env-path|check|migrate]
+sajurai login / logout       OAuth sign-in / clear stored auth
+sajurai doctor [--fix]       Check dependencies and config
+sajurai status [--full]      Component summary (--full: every section)
 ```
 
 ### Tools & Skills
 
 ```
-hermes tools [list|enable NAME|disable NAME]   Per-platform toolsets (curses UI with no args)
+sajurai tools [list|enable NAME|disable NAME]   Per-platform toolsets (curses UI with no args)
 
-hermes skills list|browse|search QUERY|inspect ID
-hermes skills install ID    Hub identifier OR a direct https://…/SKILL.md URL
-hermes skills config        Enable/disable skills per platform
-hermes skills check|update|uninstall|publish PATH
-hermes skills tap add REPO  Add a GitHub repo as a skill source
-hermes bundles              Skill bundles (one /<name> alias loads several skills)
+sajurai skills list|browse|search QUERY|inspect ID
+sajurai skills install ID    Hub identifier OR a direct https://…/SKILL.md URL
+sajurai skills config        Enable/disable skills per platform
+sajurai skills check|update|uninstall|publish PATH
+sajurai skills tap add REPO  Add a GitHub repo as a skill source
+sajurai bundles              Skill bundles (one /<name> alias loads several skills)
 ```
 
 ### MCP Servers
 
 ```
-hermes mcp add NAME (--url or --command) | remove | list | test NAME
-hermes mcp catalog | install NAME     Curated catalog install
-hermes mcp configure NAME             Toggle tool selection
-hermes mcp-serve                      Run Simmuse as an MCP server (mcp-serve plugin)
+sajurai mcp add NAME (--url or --command) | remove | list | test NAME
+sajurai mcp catalog | install NAME     Curated catalog install
+sajurai mcp configure NAME             Toggle tool selection
+sajurai mcp-serve                      Run Saju Rai as an MCP server (mcp-serve plugin)
 ```
 Details (transport, tool discovery, catalog): `references/native-mcp.md`.
 
 ### Gateway (Messaging Platforms)
 
 ```
-hermes gateway run|install|start|stop|restart|status|setup
+sajurai gateway run|install|start|stop|restart|status|setup
 ```
 
-20+ platforms: Telegram, Discord, Slack, WhatsApp (Baileys + Business Cloud API), iMessage (Photon — `hermes photon setup`), Signal, Email, SMS, Matrix, Mattermost, Teams, LINE, SimpleX, ntfy, Google Chat, Home Assistant, DingTalk, Feishu, WeCom, Weixin, API Server, Webhooks. Open WebUI connects via the API Server adapter. Most adapters ship under `plugins/platforms/`.
-Docs: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/
+20+ platforms: Telegram, Discord, Slack, WhatsApp (Baileys + Business Cloud API), iMessage (Photon — `sajurai photon setup`), Signal, Email, SMS, Matrix, Mattermost, Teams, LINE, SimpleX, ntfy, Google Chat, Home Assistant, DingTalk, Feishu, WeCom, Weixin, API Server, Webhooks. Open WebUI connects via the API Server adapter. Most adapters ship under `plugins/platforms/`.
+Docs: https://ssajvinder-alt.github.io/Simmuse-Agent/docs/user-guide/messaging/
 
 ### Sessions
 
 ```
-hermes sessions list|browse|rename ID TITLE|delete ID|export OUT|prune|stats
+sajurai sessions list|browse|rename ID TITLE|delete ID|export OUT|prune|stats
 ```
 
 ### Cron / Webhooks
 
 ```
-hermes cron list|create SCHED|edit ID|pause|resume|run ID|remove|status
+sajurai cron list|create SCHED|edit ID|pause|resume|run ID|remove|status
     Schedules: '30m', 'every 2h', '0 9 * * *', ISO timestamp
-hermes webhook subscribe NAME|list|remove NAME|test NAME
+sajurai webhook subscribe NAME|list|remove NAME|test NAME
 ```
 Webhook payloads/routes: `references/webhooks.md`.
 
 ### Profiles
 
 ```
-hermes profile list|create NAME (--clone|--clone-all|--clone-from)|use|show|delete
-hermes profile rename A B | alias NAME | export NAME | import FILE
-hermes profile migrate-identity A B   Retry a completed rename's session/routing identity migration
+sajurai profile list|create NAME (--clone|--clone-all|--clone-from)|use|show|delete
+sajurai profile rename A B | alias NAME | export NAME | import FILE
+sajurai profile migrate-identity A B   Retry a completed rename's session/routing identity migration
 ```
 
 ### Credentials & Pools
 
 ```
-hermes auth                 Interactive credential manager
-hermes auth add [PROVIDER]  Add OAuth or API-key credential (nous, openai-codex, qwen-oauth, …)
-hermes auth list|remove P IDX|reset PROVIDER|status
+sajurai auth                 Interactive credential manager
+sajurai auth add [PROVIDER]  Add OAuth or API-key credential (nous, openai-codex, qwen-oauth, …)
+sajurai auth list|remove P IDX|reset PROVIDER|status
 ```
 Multiple credentials per provider form a pool that rotates automatically and skips exhausted keys.
 
 ### Other
 
 ```
-hermes desktop / gui        Native desktop app
-hermes dashboard            Web admin panel + embedded chat (--stop / --status)
-hermes proxy                OpenAI-compatible local proxy backed by an OAuth provider
-hermes portal               Quick setup / sign in via Nous Portal
-hermes kanban <verb>        Multi-agent work-queue board
-hermes project              Named multi-folder workspaces
-hermes skin list|use|set    Switch/tweak skins (see references/themes.md)
-hermes pets <verb>          Pet mascots (see references/petdex.md)
-hermes memory setup|status|off|reset   Memory provider
-hermes secrets bitwarden|onepassword   External secret stores
-hermes moa                  Mixture-of-Agents slots
-hermes hooks / security / backup / import / checkpoints / console
-hermes logs [-f] [errors]   View agent/error logs
-hermes send                 One-off message through a gateway platform
-hermes pairing / plugins / insights / journey / computer-use
-hermes acp                  ACP server (IDE integration)
-hermes completion bash|zsh|fish
-hermes update / uninstall
+sajurai desktop / gui        Native desktop app
+sajurai dashboard            Web admin panel + embedded chat (--stop / --status)
+sajurai proxy                OpenAI-compatible local proxy backed by an OAuth provider
+sajurai portal               Quick setup / sign in via Nous Portal
+sajurai kanban <verb>        Multi-agent work-queue board
+sajurai project              Named multi-folder workspaces
+sajurai skin list|use|set    Switch/tweak skins (see references/themes.md)
+sajurai pets <verb>          Pet mascots (see references/petdex.md)
+sajurai memory setup|status|off|reset   Memory provider
+sajurai secrets bitwarden|onepassword   External secret stores
+sajurai moa                  Mixture-of-Agents slots
+sajurai hooks / security / backup / import / checkpoints / console
+sajurai logs [-f] [errors]   View agent/error logs
+sajurai send                 One-off message through a gateway platform
+sajurai pairing / plugins / insights / journey / computer-use
+sajurai acp                  ACP server (IDE integration)
+sajurai completion bash|zsh|fish
+sajurai update / uninstall
 ```
 
-Plugin- and provider-supplied subcommands (e.g. `hermes photon setup`) only appear once their plugin is installed/active. Importing from OpenClaw, Claude Code, Codex CLI or Cursor (`hermes import-agent <agent>`, plus the older `hermes claw migrate|cleanup`) comes from the `agent-importers` plugin; a fresh `hermes setup` that finds one of those agents offers to install it.
+Plugin- and provider-supplied subcommands (e.g. `sajurai photon setup`) only appear once their plugin is installed/active. Importing from OpenClaw, Claude Code, Codex CLI or Cursor (`sajurai import-agent <agent>`, plus the older `sajurai claw migrate|cleanup`) comes from the `agent-importers` plugin; a fresh `sajurai setup` that finds one of those agents offers to install it.
 
 ### Where to Find Things
 
 | Looking for... | Location |
 |---|---|
-| Config options | `hermes config edit` · [Configuration docs](https://hermes-agent.nousresearch.com/docs/user-guide/configuration) |
-| Tools / toolsets | `hermes tools list` · [Tools reference](https://hermes-agent.nousresearch.com/docs/reference/tools-reference) |
-| Skills catalog | `hermes skills browse` · [Skills catalog](https://hermes-agent.nousresearch.com/docs/reference/skills-catalog) |
-| Provider setup | `hermes model` · [Providers guide](https://hermes-agent.nousresearch.com/docs/integrations/providers) |
-| Env variables | `hermes config env-path` · [Env vars reference](https://hermes-agent.nousresearch.com/docs/reference/environment-variables) |
-| Gateway logs | `~/.hermes/logs/gateway.log` (or `hermes logs`) |
-| Sessions | `hermes sessions browse` (reads state.db) |
+| Config options | `sajurai config edit` · [Configuration docs](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/user-guide/configuration) |
+| Tools / toolsets | `sajurai tools list` · [Tools reference](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/reference/tools-reference) |
+| Skills catalog | `sajurai skills browse` · [Skills catalog](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/reference/skills-catalog) |
+| Provider setup | `sajurai model` · [Providers guide](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/integrations/providers) |
+| Env variables | `sajurai config env-path` · [Env vars reference](https://ssajvinder-alt.github.io/Simmuse-Agent/docs/reference/environment-variables) |
+| Gateway logs | `~/.hermes/logs/gateway.log` (or `sajurai logs`) |
+| Sessions | `sajurai sessions browse` (reads state.db) |

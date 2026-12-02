@@ -1,6 +1,6 @@
-"""`llms.txt` is how an LLM learns what Simmuse can do.
+"""`llms.txt` is how an LLM learns what Saju Rai can do.
 
-It is the index every model reads when pointed at our docs — including Simmuse
+It is the index every model reads when pointed at our docs — including Saju Rai
 itself, whose `hermes-agent` skill routes unknown-feature questions there.
 `website/` is never packaged, so there is no shipped copy to fall back on.
 

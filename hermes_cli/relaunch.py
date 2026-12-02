@@ -1,5 +1,5 @@
-"""Unified self-relaunch for Simmuse CLI: preserves inherited flags (--tui, --dev, --profile, --model…)
-across process replacement so ``hermes sessions browse`` / post-setup relaunch keep the user's mode."""
+"""Unified self-relaunch for Saju Rai CLI: preserves inherited flags (--tui, --dev, --profile, --model…)
+across process replacement so ``sajurai sessions browse`` / post-setup relaunch keep the user's mode."""
 
 import os
 import pathlib
@@ -60,7 +60,7 @@ def _extract_inherited_flags(argv: Sequence[str]) -> list[str]:
 
 
 def resolve_hermes_bin() -> Optional[str]:
-    """Simmuse entry point: ``sys.argv[0]`` if a real executable, else ``which hermes``, else ``None``
+    """Saju Rai entry point: ``sys.argv[0]`` if a real executable, else ``which hermes``, else ``None``
     (caller falls back to ``python -m hermes_cli.main``).
 
     Python launchers are never returned: on Windows a ``.py`` can't be exec'd directly, and on
@@ -134,7 +134,7 @@ def relaunch(
             print(
                 f"\nHermes relaunch failed: {exc}\n"
                 f"Command: {' '.join(new_argv)}\n"
-                f"Fix: open a new terminal so PATH picks up, then re-run hermes.",
+                f"Fix: open a new terminal so PATH picks up, then re-run sajurai.",
                 file=sys.stderr,
             )
             sys.exit(1)

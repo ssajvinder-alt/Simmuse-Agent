@@ -1,4 +1,4 @@
-"""Shared migration guards for Simmuse's native NeMo Relay ownership."""
+"""Shared migration guards for Saju Rai's native NeMo Relay ownership."""
 
 from __future__ import annotations
 

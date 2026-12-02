@@ -2,7 +2,7 @@
 
 One real HTTP server on 127.0.0.1 that speaks the OpenAI Chat Completions
 wire format (JSON and SSE streaming). Every request body is recorded so a test
-can assert on exactly what Simmuse sent (history integrity, prompt-cache prefix
+can assert on exactly what Saju Rai sent (history integrity, prompt-cache prefix
 stability, routing/credential isolation), and every response is scripted so a
 test can drive tool calls, reasoning, long streams and provider faults through
 the real client stack instead of mocking the agent loop.
@@ -16,7 +16,7 @@ Usage::
 
     with FakeLLMServer([ToolCall("terminal", {"command": "echo hi"}), Text("done")]) as srv:
         write_hermes_home(home, srv.base_url)
-        ...run hermes...
+        ...run sajurai...
         assert srv.main_requests()[1]["messages"][-1]["role"] == "tool"
 
 Run standalone for manual probes: ``python -m tests.fakes.fake_llm_provider 8765``.

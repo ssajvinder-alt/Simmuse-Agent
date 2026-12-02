@@ -93,5 +93,5 @@ case "$1" in
         ;;
 esac
 
-# Simmuse subcommand pass-through.
+# Saju Rai subcommand pass-through.
 drop hermes "$@"

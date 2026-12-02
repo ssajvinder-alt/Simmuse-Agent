@@ -2,16 +2,16 @@
 sidebar_position: 8
 sidebar_label: "SMS (Twilio)"
 title: "SMS (Twilio)"
-description: "Set up Simmuse Agent as an SMS chatbot via Twilio"
+description: "Set up Saju Rai as an SMS chatbot via Twilio"
 ---
 
 # SMS Setup (Twilio)
 
 Python dependency commands on this page use a
 [PM-prepared source checkout](../../reference/package-management.md#developer-workflow).
-After a dependency change, reactivate the checkout and restart Simmuse.
+After a dependency change, reactivate the checkout and restart Saju Rai.
 
-Simmuse connects to SMS through the [Twilio](https://www.twilio.com/) API. People text your Twilio phone number and get AI responses back — same conversational experience as Telegram or Discord, but over standard text messages.
+Saju Rai connects to SMS through the [Twilio](https://www.twilio.com/) API. People text your Twilio phone number and get AI responses back — same conversational experience as Telegram or Discord, but over standard text messages.
 
 :::info Shared Credentials
 The SMS gateway shares credentials with the optional [telephony skill](../../reference/skills-catalog.md). If you've already set up Twilio for voice calls or one-off SMS, the gateway works with the same `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_PHONE_NUMBER`.
@@ -36,12 +36,12 @@ The SMS gateway shares credentials with the optional [telephony skill](../../ref
 
 ---
 
-## Step 2: Configure Simmuse
+## Step 2: Configure Saju Rai
 
 ### Interactive setup (recommended)
 
 ```bash
-hermes gateway setup
+sajurai gateway setup
 ```
 
 Select **SMS (Twilio)** from the platform list. The wizard will prompt for your credentials.
@@ -75,7 +75,7 @@ Twilio needs to know where to send incoming messages. In the [Twilio Console](ht
    - **HTTP Method**: `POST`
 
 :::tip Exposing Your Webhook
-If you're running Simmuse locally, use a tunnel to expose the webhook:
+If you're running Saju Rai locally, use a tunnel to expose the webhook:
 
 ```bash
 # Using cloudflared
@@ -106,7 +106,7 @@ SMS_WEBHOOK_PORT=3000
 ## Step 4: Start the Gateway
 
 ```bash
-hermes gateway
+sajurai gateway
 ```
 
 You should see:
@@ -117,7 +117,7 @@ You should see:
 
 If you see `Refusing to start: SMS_WEBHOOK_URL is required`, set `SMS_WEBHOOK_URL` to the public URL configured in your Twilio Console (see Step 3).
 
-Text your Twilio number — Simmuse will respond via SMS.
+Text your Twilio number — Saju Rai will respond via SMS.
 
 ---
 
@@ -152,7 +152,7 @@ Text your Twilio number — Simmuse will respond via SMS.
 
 ### Webhook signature validation
 
-Simmuse validates that inbound webhooks genuinely originate from Twilio by verifying the `X-Twilio-Signature` header (HMAC-SHA1). This prevents attackers from injecting forged messages.
+Saju Rai validates that inbound webhooks genuinely originate from Twilio by verifying the `X-Twilio-Signature` header (HMAC-SHA1). This prevents attackers from injecting forged messages.
 
 **`SMS_WEBHOOK_URL` is required.** Set it to the public URL configured in your Twilio Console. The adapter will refuse to start without it.
 
@@ -194,7 +194,7 @@ SMS has no built-in encryption. Don't use SMS for sensitive operations unless yo
 
 1. Check `TWILIO_PHONE_NUMBER` is set correctly (E.164 format with `+`)
 2. Verify your Twilio account has SMS-capable numbers
-3. Check Simmuse gateway logs for Twilio API errors
+3. Check Saju Rai gateway logs for Twilio API errors
 
 ### Webhook port conflicts
 

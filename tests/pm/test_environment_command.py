@@ -1,4 +1,4 @@
-"""`hermes pm environment`: the shell entry skills use for a named side environment."""
+"""`sajurai pm environment`: the shell entry skills use for a named side environment."""
 
 from __future__ import annotations
 

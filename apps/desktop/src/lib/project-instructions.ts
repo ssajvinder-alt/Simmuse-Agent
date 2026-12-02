@@ -1,6 +1,6 @@
 import { DesktopFileMissingError, isDesktopFsRemoteMode, readDesktopFileText, writeDesktopFileText } from '@/lib/desktop-fs'
 
-// Project instructions: plain-language guidance for Simmuse that applies to every conversation in a
+// Project instructions: plain-language guidance for Saju Rai that applies to every conversation in a
 // project's main folder. The agent already reads one "project context" file from the working folder
 // (agent/prompt_builder.py, build_context_files_prompt), so the instructions live in that file, inside a
 // marked block. Nothing else in the file is ever touched.
@@ -124,7 +124,7 @@ export async function saveProjectInstructions(folder: string, file: string, inst
     const result = await readDesktopFileText(path)
 
     if (result.binary || result.truncated) {
-      throw new Error(`${file} is too large or is not a text file, so Simmuse will not change it.`)
+      throw new Error(`${file} is too large or is not a text file, so Saju Rai will not change it.`)
     }
 
     current = result.text

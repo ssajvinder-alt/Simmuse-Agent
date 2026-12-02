@@ -1,13 +1,13 @@
 """Regression tests for the /model picker's credential-discovery paths.
 
 Covers:
- - Normal path (tokens already in Simmuse auth store)
+ - Normal path (tokens already in Saju Rai auth store)
  - Claude Code fallback (tokens only in ~/.claude/.credentials.json)
  - Negative case (no credentials anywhere)
 
-Note: auto-import from ~/.codex/auth.json was removed in #12360 — Simmuse
+Note: auto-import from ~/.codex/auth.json was removed in #12360 — Saju Rai
 now owns its own openai-codex auth state, and users explicitly adopt
-existing Codex CLI tokens via `hermes auth openai-codex`. The old
+existing Codex CLI tokens via `sajurai auth openai-codex`. The old
 "Codex CLI shared file" discovery tests were removed with that change.
 """
 
@@ -30,7 +30,7 @@ def _make_fake_jwt(expiry_offset: int = 3600) -> str:
 
 @pytest.fixture()
 def hermes_auth_only_env(tmp_path, monkeypatch):
-    """Tokens already in Simmuse auth store (no Codex CLI needed)."""
+    """Tokens already in Saju Rai auth store (no Codex CLI needed)."""
     hermes_home = tmp_path / ".hermes"
     hermes_home.mkdir()
 
@@ -61,7 +61,7 @@ def hermes_auth_only_env(tmp_path, monkeypatch):
 
 
 def test_normal_path_still_works(hermes_auth_only_env):
-    """openai-codex appears when tokens are already in Simmuse auth store."""
+    """openai-codex appears when tokens are already in Saju Rai auth store."""
     from hermes_cli.model_switch import list_authenticated_providers
 
     providers = list_authenticated_providers(
@@ -77,7 +77,7 @@ def test_normal_path_still_works(hermes_auth_only_env):
 @pytest.fixture()
 def claude_code_only_env(tmp_path, monkeypatch):
     """Set up an environment where Anthropic credentials only exist in
-    ~/.claude/.credentials.json (Claude Code) — not in env vars or Simmuse
+    ~/.claude/.credentials.json (Claude Code) — not in env vars or Saju Rai
     auth store."""
     hermes_home = tmp_path / ".hermes"
     hermes_home.mkdir()

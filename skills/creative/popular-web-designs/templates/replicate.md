@@ -1,7 +1,7 @@
 # Design System: Replicate
 
 
-> **Simmuse Agent — Implementation Notes**
+> **Saju Rai — Implementation Notes**
 >
 > The original site uses proprietary fonts. For self-contained HTML output, use these CDN substitutes:
 > - **Primary:** `Inter` | **Mono:** `JetBrains Mono`

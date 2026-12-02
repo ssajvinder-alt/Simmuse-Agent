@@ -69,8 +69,8 @@ export function reportHandoffResult(host: HandoffReportHost): void {
       host.log(`[updates] detached update finished with warnings: ${result.warnings.join(' | ')}`)
       void host.dialog.showMessageBox({
         type: 'info',
-        title: 'Simmuse update',
-        message: 'Simmuse updated, but some follow-up steps need another try',
+        title: 'Saju Rai update',
+        message: 'Saju Rai updated, but some follow-up steps need another try',
         detail: `${result.warnings.join('\n')}\n\nHermes retries them on the next launch or the next update.`
       })
     } else if (result && result.ok && result.manual && result.releaseHolders.length && host.closeHoldersAndRetry) {
@@ -82,7 +82,7 @@ export function reportHandoffResult(host: HandoffReportHost): void {
       host.log(`[updates] detached update finished with manual action (branch ${result.branch}): ${result.message}`)
       host.dialog.showMessageBox({
         type: 'warning',
-        title: 'Simmuse update',
+        title: 'Saju Rai update',
         message: 'The update finished, but needs one more step',
         detail: result.message
       })
@@ -116,8 +116,8 @@ function reportFailedHandoff(host: HandoffReportHost, result: HandoffResult): vo
   void host.dialog
     .showMessageBox({
       type: 'error',
-      title: 'Simmuse update',
-      message: explained?.message ?? "Simmuse couldn't finish updating",
+      title: 'Saju Rai update',
+      message: explained?.message ?? "Saju Rai couldn't finish updating",
       detail:
         explained === null
           ? "You're still on the previous version and can keep using it. Try the update again, or open the update log to report the problem.\n\n" +
@@ -140,7 +140,7 @@ function reportFailedHandoff(host: HandoffReportHost, result: HandoffResult): vo
 }
 
 /**
- * #101789: the update landed, but a program outside Simmuse holds the Desktop app's folder. Name it
+ * #101789: the update landed, but a program outside Saju Rai holds the Desktop app's folder. Name it
  * and offer to close it, only on an explicit click; dismissing leaves it running. A holder whose
  * program path Windows would not reveal cannot be closed from here: it is named for the user to
  * close, with no Close button that could never work.
@@ -157,17 +157,17 @@ function reportReleaseHolders(host: HandoffReportHost, holders: ReleaseHolder[],
     .join('\n')
 
   const action = closable.length
-    ? 'Simmuse did not close it. Close it and retry the update now, or keep using the current app and update later.'
-    : 'Simmuse cannot close it. Close it yourself (Task Manager), then run the update again.'
+    ? 'Saju Rai did not close it. Close it and retry the update now, or keep using the current app and update later.'
+    : 'Saju Rai cannot close it. Close it yourself (Task Manager), then run the update again.'
 
-  host.log(`[updates] Desktop app swap blocked by programs outside Simmuse: ${names}`)
+  host.log(`[updates] Desktop app swap blocked by programs outside Saju Rai: ${names}`)
   void host.dialog
     .showMessageBox({
       type: 'warning',
-      title: 'Simmuse update',
+      title: 'Saju Rai update',
       message: `${names} is blocking the Desktop app update`,
       detail:
-        `Simmuse updated, but Windows would not replace the Desktop app because this program, which is not part of Simmuse, is using its folder:\n\n${listed}\n\n` +
+        `Saju Rai updated, but Windows would not replace the Desktop app because this program, which is not part of Saju Rai, is using its folder:\n\n${listed}\n\n` +
         `${action}\n\nDetails: ${message}`,
       buttons: closable.length ? [`Close ${closableNames} and retry`, 'Not now'] : ['OK'],
       defaultId: closable.length ? 1 : 0,

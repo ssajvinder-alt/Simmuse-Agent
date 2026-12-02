@@ -27,9 +27,9 @@ def legacy_account_label(row):
 def login_owned_by(row, subject):
     """Whether *subject* owns the login stamp a served dashboard put on this row.
 
-    Older ``hermes serve`` builds stamped the WS-upgrade login as ``<provider>:<user id>``
+    Older ``sajurai serve`` builds stamped the WS-upgrade login as ``<provider>:<user id>``
     (tui_gateway/session_transports.py), and the gateway stored a Webapp login as its
-    ``auth:v1:[...]`` subject. Simmuse is single-user and sign-in is owner-only, so both name the
+    ``auth:v1:[...]`` subject. Saju Rai is single-user and sign-in is owner-only, so both name the
     machine owner: the host owner's subject adopts them (gateway.owner_identity.same_owner).
     """
     user_id = row.get('user_id')

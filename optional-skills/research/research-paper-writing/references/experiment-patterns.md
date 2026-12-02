@@ -1,6 +1,6 @@
 # Experiment Design Patterns
 
-Patterns and best practices distilled from running research experiments at scale with the Simmuse agent. These cover experiment infrastructure, evaluation protocols, monitoring, and failure recovery.
+Patterns and best practices distilled from running research experiments at scale with the Saju Rai agent. These cover experiment infrastructure, evaluation protocols, monitoring, and failure recovery.
 
 ---
 

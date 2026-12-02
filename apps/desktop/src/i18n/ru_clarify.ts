@@ -2,7 +2,7 @@ import type { ClarifyCopy } from './types_clarify'
 
 export const ruClarify: Partial<ClarifyCopy> = {
   notReady: 'Запрос уточнения ещё не готов',
-  gatewayDisconnected: 'Шлюз Simmuse не подключён',
+  gatewayDisconnected: 'Шлюз Saju Rai не подключён',
   sendFailed: 'Не удалось отправить ответ на уточнение',
   loadingQuestion: 'Загрузка вопроса…',
   other: 'Другое (введите ответ)',

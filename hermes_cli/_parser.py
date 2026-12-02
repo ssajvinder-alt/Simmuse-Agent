@@ -90,54 +90,54 @@ def _inherited_flag(parser, *args, **kwargs):
 _EPILOGUE = """
 Examples:
     hermes                        Start interactive chat
-    hermes chat -q "Hello"        Single query mode
-    hermes --tui                  Launch the modern TUI (or set display.interface: tui)
-    hermes --cli                  Force the classic REPL (overrides display.interface: tui)
-    hermes -c                     Resume the most recent session
-    hermes -c "my project"        Resume a session by name (latest in lineage)
-    hermes --resume <session_id>  Resume a specific session by ID
-    hermes --resume latest        Resume the most recent session (same as -c)
-    hermes --tui --resume latest --in ./dir   Resume ./dir's latest session in the TUI
-    hermes setup                  Run setup wizard
-    hermes logout                 Clear stored authentication
-    hermes auth add <provider>    Add a pooled credential
-    hermes auth list              List pooled credentials
-    hermes auth remove <p> <t>    Remove pooled credential by index, id, or label
-    hermes auth reset <p> [t]     Clear exhaustion status for a provider, or one credential
-    hermes auth priority <p> <t> <n>  Move a pooled credential to priority n (0 = tried first)
-    hermes auth refresh <p> [t]   Refresh a pooled OAuth credential and clear its cooldown
-    hermes model                  Select default model
-    hermes fallback [list]        Show fallback provider chain
-    hermes fallback add           Add a fallback provider (same picker as `hermes model`)
-    hermes fallback remove        Remove a fallback provider from the chain
-    hermes config                 View configuration
-    hermes config edit            Edit config in $EDITOR
-    hermes config set model gpt-4 Set a config value
-    hermes gateway                Run messaging gateway
-    hermes gateway install        Install gateway background service
-    hermes gateway start          Start the installed gateway service
-    hermes gateway stop           Stop the gateway service
-    hermes gateway status         Show gateway status
-    hermes -p <profile> <cmd>     Run any command against a named profile's
-                                  home (also --profile) — e.g. hermes -p coder gateway stop
-    hermes -s hermes-agent-dev,github-auth
-    hermes -w                     Start in isolated git worktree
-    hermes sessions list          List past sessions
-    hermes sessions browse        Interactive session picker
-    hermes sessions rename ID T   Rename/title a session
-    hermes logs                   View agent.log (last 50 lines)
-    hermes logs -f                Follow agent.log in real time
-    hermes logs errors            View errors.log
-    hermes logs --since 1h        Lines from the last hour
-    hermes debug share             Upload debug report for support
-    hermes console                Open the safe Simmuse command console
-    hermes update                 Update to latest version
-    hermes dashboard              Start web UI dashboard (port 9119)
-    hermes dashboard --stop       Stop running dashboard processes
-    hermes dashboard --status     List running dashboard processes
+    sajurai chat -q "Hello"        Single query mode
+    sajurai --tui                  Launch the modern TUI (or set display.interface: tui)
+    sajurai --cli                  Force the classic REPL (overrides display.interface: tui)
+    sajurai -c                     Resume the most recent session
+    sajurai -c "my project"        Resume a session by name (latest in lineage)
+    sajurai --resume <session_id>  Resume a specific session by ID
+    sajurai --resume latest        Resume the most recent session (same as -c)
+    sajurai --tui --resume latest --in ./dir   Resume ./dir's latest session in the TUI
+    sajurai setup                  Run setup wizard
+    sajurai logout                 Clear stored authentication
+    sajurai auth add <provider>    Add a pooled credential
+    sajurai auth list              List pooled credentials
+    sajurai auth remove <p> <t>    Remove pooled credential by index, id, or label
+    sajurai auth reset <p> [t]     Clear exhaustion status for a provider, or one credential
+    sajurai auth priority <p> <t> <n>  Move a pooled credential to priority n (0 = tried first)
+    sajurai auth refresh <p> [t]   Refresh a pooled OAuth credential and clear its cooldown
+    sajurai model                  Select default model
+    sajurai fallback [list]        Show fallback provider chain
+    sajurai fallback add           Add a fallback provider (same picker as `sajurai model`)
+    sajurai fallback remove        Remove a fallback provider from the chain
+    sajurai config                 View configuration
+    sajurai config edit            Edit config in $EDITOR
+    sajurai config set model gpt-4 Set a config value
+    sajurai gateway                Run messaging gateway
+    sajurai gateway install        Install gateway background service
+    sajurai gateway start          Start the installed gateway service
+    sajurai gateway stop           Stop the gateway service
+    sajurai gateway status         Show gateway status
+    sajurai -p <profile> <cmd>     Run any command against a named profile's
+                                  home (also --profile) — e.g. sajurai -p coder gateway stop
+    sajurai -s hermes-agent-dev,github-auth
+    sajurai -w                     Start in isolated git worktree
+    sajurai sessions list          List past sessions
+    sajurai sessions browse        Interactive session picker
+    sajurai sessions rename ID T   Rename/title a session
+    sajurai logs                   View agent.log (last 50 lines)
+    sajurai logs -f                Follow agent.log in real time
+    sajurai logs errors            View errors.log
+    sajurai logs --since 1h        Lines from the last hour
+    sajurai debug share             Upload debug report for support
+    sajurai console                Open the safe Saju Rai command console
+    sajurai update                 Update to latest version
+    sajurai dashboard              Start web UI dashboard (port 9119)
+    sajurai dashboard --stop       Stop running dashboard processes
+    sajurai dashboard --status     List running dashboard processes
 
 For more help on a command:
-    hermes <command> --help
+    sajurai <command> --help
 """
 
 
@@ -164,7 +164,7 @@ def _add_top_level_flags(parser: argparse.ArgumentParser) -> None:
     inherited(parser, "--provider", default=None, help=(
         "Provider override for this invocation (e.g. openrouter, anthropic). "
         "Applies to -z/--oneshot and --tui. The persistent provider lives in config.yaml "
-        "under model.provider — use `hermes setup` or edit the file to change it."))
+        "under model.provider — use `sajurai setup` or edit the file to change it."))
     inherited(parser, "--reasoning", default=None, metavar="LEVEL", help=(
         "Reasoning effort for this invocation: none, minimal, low, medium, "
         "high, xhigh, max, or ultra. Overrides agent.reasoning_effort in "
@@ -219,7 +219,7 @@ def _build_chat_parser(subparsers) -> argparse.ArgumentParser:
     """The ``chat`` subparser (also the implicit default command).
 
     Flags ALSO declared on the top-level parser use ``default=argparse.SUPPRESS``: for
-    ``hermes -m foo chat`` argparse first sets ``args.model`` from the top-level parser, then
+    ``sajurai -m foo chat`` argparse first sets ``args.model`` from the top-level parser, then
     dispatches to the chat subparser, which shares the namespace and ``dest`` — a plain ``None``
     default would silently clobber the top-level value. SUPPRESS keeps the subparser action a no-op
     unless the flag is actually passed after the subcommand (tests/hermes_cli/
@@ -227,7 +227,7 @@ def _build_chat_parser(subparsers) -> argparse.ArgumentParser:
     """
     chat_parser = subparsers.add_parser(
         "chat", help="Interactive chat with the agent",
-        description="Start an interactive chat session with Simmuse Agent")
+        description="Start an interactive chat session with Saju Rai")
     add, inherited, SUPPRESS = chat_parser.add_argument, _inherited_flag, argparse.SUPPRESS
     _query_group = chat_parser.add_mutually_exclusive_group()
     _query_group.add_argument("-q", "--query", help=(
@@ -313,7 +313,7 @@ def _build_chat_parser(subparsers) -> argparse.ArgumentParser:
     inherited(chat_parser, "--ignore-rules", action="store_true", default=SUPPRESS,
               help="Skip auto-injection of AGENTS.md, SOUL.md, .cursorrules, memory, and preloaded skills. Combine with --ignore-user-config for a fully isolated run.")
     inherited(chat_parser, "--safe-mode", action="store_true", default=SUPPRESS,
-              help="Troubleshooting mode: disable ALL customizations — user config, AGENTS.md/memory injection, plugins, and MCP servers (implies --ignore-user-config and --ignore-rules). Use to isolate whether a problem comes from your setup or from Simmuse itself.")
+              help="Troubleshooting mode: disable ALL customizations — user config, AGENTS.md/memory injection, plugins, and MCP servers (implies --ignore-user-config and --ignore-rules). Use to isolate whether a problem comes from your setup or from Saju Rai itself.")
     add("--source", default=None,
         help="Session source tag for filtering (default: cli). Use 'tool' for third-party integrations that should not appear in user session lists.")
     inherited(chat_parser, "--tui", action="store_true", default=SUPPRESS,
@@ -329,8 +329,8 @@ def _build_chat_parser(subparsers) -> argparse.ArgumentParser:
 
 def _plugin_command_install_hint(prog: str, value: str):
     """Install command when *value* names a catalog memory plugin that resolves nowhere: its
-    ``hermes <name>`` command exists only once the plugin is installed. Top level only; never raises."""
-    if prog != "hermes" or not re.fullmatch(r"[a-z0-9_-]{1,64}", value):
+    ``sajurai <name>`` command exists only once the plugin is installed. Top level only; never raises."""
+    if prog not in ("hermes", "sajurai") or not re.fullmatch(r"[a-z0-9_-]{1,64}", value):
         return None
     try:
         from plugins.memory import find_provider_dir
@@ -343,7 +343,7 @@ def _plugin_command_install_hint(prog: str, value: str):
 
 
 def _moved_command_hint(prog: str, value: str) -> str:
-    """Where a command that left core went (``hermes auth spotify``, ``hermes mcp serve``, ...)."""
+    """Where a command that left core went (``sajurai auth spotify``, ``sajurai mcp serve``, ...)."""
     from hermes_cli.left_core_migration import moved_command_hint
     return moved_command_hint(prog, value)
 
@@ -359,7 +359,7 @@ class HermesArgumentParser(argparse.ArgumentParser):
 
     def _check_value(self, action, value):
         if isinstance(action, argparse._SubParsersAction) and value not in action.choices:
-            # ``self.prog`` is "hermes" at the top level and "hermes gateway" for a nested group
+            # ``self.prog`` is "sajurai" at the top level and "sajurai gateway" for a nested group
             # (argparse hands add_parser() the parent's class), so the copy stays correct for both.
             lines = [f"{self.prog}: '{value}' is not a `{self.prog}` command."]
             close = difflib.get_close_matches(str(value), list(action.choices), n=3, cutoff=0.6)
@@ -385,7 +385,7 @@ def build_top_level_parser():
     ``subparsers.add_parser(...)``.
     """
     parser = HermesArgumentParser(
-        prog="hermes", description="Simmuse Agent - AI assistant with tool-calling capabilities",
+        prog="sajurai", description="Saju Rai - AI assistant with tool-calling capabilities",
         formatter_class=argparse.RawDescriptionHelpFormatter, epilog=_EPILOGUE)
     _add_top_level_flags(parser)
     # metavar keeps the usage line to ``hermes [...] <command>`` instead of the brace list of

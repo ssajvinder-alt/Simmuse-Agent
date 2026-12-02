@@ -1,4 +1,4 @@
-"""``hermes logout`` subcommand parser."""
+"""``sajurai logout`` subcommand parser."""
 
 from __future__ import annotations
 

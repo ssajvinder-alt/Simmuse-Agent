@@ -1,4 +1,4 @@
-"""Pydantic request/response models for the Simmuse dashboard web server."""
+"""Pydantic request/response models for the Saju Rai dashboard web server."""
 
 from __future__ import annotations
 

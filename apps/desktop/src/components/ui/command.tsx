@@ -64,8 +64,11 @@ function CommandInput({ className, right, ...props }: CommandInputProps) {
   }
 
   return (
-    <div className="flex h-11 items-center gap-2 border-b border-border px-3" data-slot="command-input-wrapper">
-      <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
+    <div
+      className="flex h-12 items-center gap-2.5 border-b border-(--ui-stroke-tertiary) px-4"
+      data-slot="command-input-wrapper"
+    >
+      <SearchIcon className="size-4 shrink-0 text-(--ui-text-tertiary)" />
       <CommandPrimitive.Input
         className={cn(
           'flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
@@ -160,7 +163,7 @@ function CommandItem({ className, ...props }: React.ComponentProps<typeof Comman
               menuItemClass,
               'cursor-pointer data-[selected=true]:bg-(--ui-control-active-background) data-[selected=true]:text-foreground'
             )
-          : 'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground',
+          : 'relative flex cursor-default select-none items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none data-[selected=true]:bg-(--ui-control-active-background) data-[selected=true]:text-foreground',
         'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
         className
       )}

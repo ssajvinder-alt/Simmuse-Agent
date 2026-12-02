@@ -7,7 +7,7 @@ export const enThemePicker: ThemePickerCopy = {
   customColor: 'Custom color',
   themeAccent: 'Theme default',
   basic: 'Basic',
-  basicDetail: 'For talking to Simmuse.',
+  basicDetail: 'For talking to Saju Rai.',
   elite: 'Elite',
   eliteDetail: 'For developers: terminal, files, diffs.',
   noPick: 'No pick'

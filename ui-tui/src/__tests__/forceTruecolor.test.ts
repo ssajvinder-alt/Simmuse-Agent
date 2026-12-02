@@ -161,7 +161,7 @@ describe('forceTruecolor', () => {
     )
   })
 
-  it('respects existing FORCE_COLOR unless Simmuse truecolor is explicit', async () => {
+  it('respects existing FORCE_COLOR unless Saju Rai truecolor is explicit', async () => {
     await withCleanEnv(
       () => {
         process.env.FORCE_COLOR = ''
@@ -175,7 +175,7 @@ describe('forceTruecolor', () => {
     )
   })
 
-  it('lets explicit Simmuse truecolor override existing FORCE_COLOR', async () => {
+  it('lets explicit Saju Rai truecolor override existing FORCE_COLOR', async () => {
     await withCleanEnv(
       () => {
         process.env.FORCE_COLOR = '0'

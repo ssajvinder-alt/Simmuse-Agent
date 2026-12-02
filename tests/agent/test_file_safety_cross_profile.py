@@ -7,14 +7,14 @@ import pytest
 
 
 # ---------------------------------------------------------------------------
-# Helpers — set up a fake Simmuse root with two profiles, monkeypatch the
+# Helpers — set up a fake Saju Rai root with two profiles, monkeypatch the
 # resolver helpers so the classifier sees the test layout.
 # ---------------------------------------------------------------------------
 
 
 @pytest.fixture
 def fake_hermes(tmp_path, monkeypatch):
-    """Build a fake Simmuse layout:
+    """Build a fake Saju Rai layout:
 
         <tmp>/
           skills/foo/SKILL.md           # default profile

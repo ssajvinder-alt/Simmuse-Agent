@@ -1,0 +1,10 @@
+{
+  "name": "whatsapp-marketing",
+  "label": "WhatsApp Marketing",
+  "description": "Consent-first WhatsApp marketing API for the desktop Studio screens.",
+  "icon": "MessageCircle",
+  "version": "1.0.0",
+  "tab": { "path": "/whatsapp-marketing", "hidden": true },
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

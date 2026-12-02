@@ -10,22 +10,22 @@ export const enErrorLayers: Pick<ThreadCopy, 'errorLayerBodies' | 'errorLayers'>
     disk: 'Disk full',
     endpoint: "Can't reach your model server",
     gateway: "Couldn't send your message",
-    generic: "Simmuse couldn't finish this reply",
+    generic: "Saju Rai couldn't finish this reply",
     provider: 'The AI service returned an error',
-    runtime: 'Simmuse hit a problem',
+    runtime: 'Saju Rai hit a problem',
     streaming: 'The reply was cut off'
   },
   errorLayerBodies: {
     auth: 'The AI service rejected your sign-in. Check the credentials for this provider, then send your message again.',
     billing: 'Your account has no credits left for this provider. Top up or switch provider, then send again.',
-    disk: 'Your disk is full, so Simmuse could not save this conversation. Free some space, then retry.',
-    endpoint: "Simmuse can't reach your custom model server. Check that it is running, then send your message again.",
+    disk: 'Your disk is full, so Saju Rai could not save this conversation. Free some space, then retry.',
+    endpoint: "Saju Rai can't reach your custom model server. Check that it is running, then send your message again.",
     gateway:
-      'Simmuse hit an internal problem starting this reply. Send your message again; if it keeps happening, send diagnostics.',
-    generic: 'Something went wrong while Simmuse was replying. Retry, or copy the details if it keeps happening.',
+      'Saju Rai hit an internal problem starting this reply. Send your message again; if it keeps happening, send diagnostics.',
+    generic: 'Something went wrong while Saju Rai was replying. Retry, or copy the details if it keeps happening.',
     provider: 'The AI service could not complete this request. Retry in a moment or switch provider.',
     runtime:
-      'Simmuse hit an internal problem starting this reply. Send your message again; if it keeps happening, send diagnostics.',
+      'Saju Rai hit an internal problem starting this reply. Send your message again; if it keeps happening, send diagnostics.',
     streaming: 'The connection dropped before the reply finished. Retry to send it again.'
   }
 }

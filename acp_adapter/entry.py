@@ -5,7 +5,7 @@ JSON-RPC), and starts the ACP agent server.
 
 Usage::
 
-    python -m acp_adapter.entry   # or: hermes acp / hermes-acp
+    python -m acp_adapter.entry   # or: sajurai acp / hermes-acp
 """
 
 # IMPORTANT: hermes_bootstrap must be the very first import — UTF-8 stdio
@@ -17,7 +17,7 @@ except ModuleNotFoundError as exc:
     if exc.name != "hermes_bootstrap":
         raise  # the bootstrap exists but cannot load: skipping it would skip PM activation
 else:
-    # Stop a ``utils/``/``proxy/``/``ui/`` package in the launch cwd from shadowing Simmuse modules.
+    # Stop a ``utils/``/``proxy/``/``ui/`` package in the launch cwd from shadowing Saju Rai modules.
     hermes_bootstrap.harden_import_path()
 
 # `hermes-acp` runs without hermes_cli.main: repair a `hermes update` killed mid-pull here, before
@@ -92,11 +92,11 @@ def _load_env() -> None:
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(prog="hermes-acp", description="Run Simmuse Agent as an ACP stdio server.")
-    parser.add_argument("--version", action="store_true", help="Print Simmuse version and exit")
+    parser = argparse.ArgumentParser(prog="hermes-acp", description="Run Saju Rai as an ACP stdio server.")
+    parser.add_argument("--version", action="store_true", help="Print Saju Rai version and exit")
     parser.add_argument("--check", action="store_true", help="Verify ACP dependencies and adapter imports, then exit")
     parser.add_argument("--setup", action="store_true",
-                        help="Run interactive Simmuse provider/model setup for ACP terminal auth")
+                        help="Run interactive Saju Rai provider/model setup for ACP terminal auth")
     parser.add_argument("--setup-browser", action="store_true",
                         help="Prepare PM's pinned Chromium for browser_exec.")
     parser.add_argument("--yes", "-y", action="store_true", dest="assume_yes",
@@ -114,7 +114,7 @@ def _run_check() -> None:
     import acp
     from acp_adapter.server import HermesACPAgent
 
-    print("Simmuse ACP check OK")
+    print("Saju Rai ACP check OK")
 
 
 def _run_setup() -> None:

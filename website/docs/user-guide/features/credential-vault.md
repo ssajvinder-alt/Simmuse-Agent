@@ -30,7 +30,7 @@ a masked password field. *Save & sign in* stores it and continues; *Don't save*
 tells the agent to stop asking for this turn.
 
 From then on the agent lists your saved logins, types the identifier itself and
-fills the password through Simmuse. The tool result it sees is
+fills the password through Saju Rai. The tool result it sees is
 `{filled_fields: 1, origin: "https://github.com"}`; the password is also
 registered with the redactor so a later page read cannot echo it back.
 
@@ -40,12 +40,12 @@ Sites that ask for a code after the password are handled the same way:
 
 - **Authenticator key saved with the login** (the "setup key" or `otpauth://`
   link a site shows when you enable 2FA; 1Password and Bitwarden items that
-  hold a TOTP seed count too): Simmuse generates the current code and enters
+  hold a TOTP seed count too): Saju Rai generates the current code and enters
   it. Nobody is asked. Add the key in **Settings → Passwords & Logins → Add**
-  or `hermes vault add`; the item shows a *2FA auto* badge. Like the
+  or `sajurai vault add`; the item shows a *2FA auto* badge. Like the
   password, the code is only generated for a page on the login's saved site.
 - **Code sent to your phone or email**: a small prompt appears in your
-  surface ("Verification code for github.com"), you type the code, Simmuse
+  surface ("Verification code for github.com"), you type the code, Saju Rai
   enters it into the page. The code never enters the conversation either.
 - **Passkeys, hardware keys, app approvals** ("tap Approve in Duo"): nothing
   to type. The agent tells you to complete it on your device and waits for
@@ -54,10 +54,10 @@ Sites that ask for a code after the password are handled the same way:
 ## Already using 1Password or Bitwarden?
 
 Nothing to enable. If the `op` or `bw` command-line tool is installed and signed
-in, Simmuse picks it up automatically and its website logins become fillable
+in, Saju Rai picks it up automatically and its website logins become fillable
 alongside the local ones. The first time the agent needs one of those logins it
 asks you to unlock the manager with your master password (masked prompt; once
-per session, 30 minutes idle). Simmuse hands the master password to the manager's
+per session, 30 minutes idle). Saju Rai hands the master password to the manager's
 CLI through its non-interactive channel (`op signin` on stdin, `bw unlock
 --passwordenv` in the child's environment) and keeps only the session token in
 memory. The agent never sees the master password, the token, or any login.
@@ -65,13 +65,13 @@ A manager item that lists several websites (say `amazon.co.uk`,
 `www.amazon.co.uk` and `eu.account.amazon.com`) fills on each of those exact
 origins; nothing is inferred beyond the URLs saved on the item.
 
-Prefer not to use a detected manager? `hermes vault sources --disable bitwarden`,
+Prefer not to use a detected manager? `sajurai vault sources --disable bitwarden`,
 or the switch in **Settings → Passwords & Logins**.
 
 ## Paying and filling addresses
 
 Cards and addresses work the same way as logins: saved once (**Settings →
-Passwords & Logins → Add**, or `hermes vault add`), bound to the checkout site,
+Passwords & Logins → Add**, or `sajurai vault add`), bound to the checkout site,
 and filled by the agent on that site only. **Every card fill asks you first**,
 with the same approval prompt as a dangerous command; declining writes nothing.
 Headless sessions (cron, webhooks, the API server) cannot confirm and are
@@ -82,8 +82,8 @@ cannot spend. Address fills need no confirmation.
 
 - **Desktop → Settings → Passwords & Logins**: everything saved, the detected
   password managers with Unlock/Lock, Add, Remove.
-- **CLI**: `hermes vault list`, `hermes vault add`, `hermes vault rm <handle>`,
-  `hermes vault sources`, `hermes vault key`.
+- **CLI**: `sajurai vault list`, `sajurai vault add`, `sajurai vault rm <handle>`,
+  `sajurai vault sources`, `sajurai vault key`.
 
 Items live encrypted under `~/.hermes/vault/`, scoped to the profile. Labels,
 site origins and login identifiers are visible metadata; passwords and card
@@ -97,9 +97,9 @@ system's keychain instead (macOS Keychain, Windows Credential Manager, the
 Secret Service / KWallet on Linux):
 
 ```bash
-hermes vault key                          # where the key is now, and whether a keychain is reachable
-hermes vault key migrate --to keychain    # move it (installs the small `keychain` feature if needed)
-hermes vault key migrate --to file        # move it back
+sajurai vault key                          # where the key is now, and whether a keychain is reachable
+sajurai vault key migrate --to keychain    # move it (installs the small `keychain` feature if needed)
+sajurai vault key migrate --to file        # move it back
 ```
 
 The move writes the key to the keychain, checks that the keychain copy decrypts
@@ -116,7 +116,7 @@ With `keychain` and no reachable keychain (a headless Linux server, an SSH
 session without a desktop keyring), a new vault's key goes to `vault.key` as
 before, with a warning in the log. Each profile gets its own keychain entry,
 named in `~/.hermes/vault/vault.keyref` (which holds no secret). A profile
-made with `hermes profile create --clone-all` gets an entry of its own while it
+made with `sajurai profile create --clone-all` gets an entry of its own while it
 is being created, so the original moving its key back to a file later cannot
 leave the copy without a key; if the keychain cannot be reached at that moment,
 the clone is refused with a message instead of sharing the original's entry. A
@@ -125,16 +125,16 @@ vault, and never deletes the entry it came from.
 
 What changes in keychain mode:
 
-- **Backups and copies hold the vault without its key.** `hermes backup`, a
+- **Backups and copies hold the vault without its key.** `sajurai backup`, a
   synced or copied `~/.hermes`, or a disk image no longer carries everything
   needed to open the vault. Before moving a profile to another machine, run
-  `hermes vault key migrate --to file`.
-- **The keychain may ask.** macOS can ask whether Simmuse may use the entry
-  (for example after an update replaces Simmuse' Python), and a locked Linux
+  `sajurai vault key migrate --to file`.
+- **The keychain may ask.** macOS can ask whether Saju Rai may use the entry
+  (for example after an update replaces Saju Rai' Python), and a locked Linux
   keyring asks to be unlocked. Cron jobs that run while you are logged out
   cannot read the key, so their local logins fail with a clear error.
 - **A lost entry means lost items.** If the keychain entry is deleted, the
-  vault cannot be opened and Simmuse says so instead of creating a new key over
+  vault cannot be opened and Saju Rai says so instead of creating a new key over
   it. Restore the entry from a keychain backup, or delete `vault.json.enc` to
   start over.
 
@@ -142,7 +142,7 @@ That is why keychain storage is opt-in rather than the default.
 
 ## Headless sessions
 
-Cron jobs, webhooks, the API server and `hermes chat -q` have nobody to answer a
+Cron jobs, webhooks, the API server and `sajurai chat -q` have nobody to answer a
 prompt. Saved local logins keep working there; a locked password manager reports
 `unavailable_in_this_session` and a missing login reports `prompt_unavailable`.
 Unlock or save from an interactive session first, or give 1Password a service
@@ -160,7 +160,7 @@ vault:
 
 ## What this does and does not guarantee
 
-**Does:** the password never enters the model's context through Simmuse: not in
+**Does:** the password never enters the model's context through Saju Rai: not in
 tool results, logs, the session database, or the CLI arguments of any process.
 Fills happen over the supervised browser session's direct CDP socket and are
 refused unless the page origin exactly matches the saved origin, checked again
@@ -182,18 +182,18 @@ against a compromised right one.
 | Other users on this computer (not administrators) | Blocked: both files are `0600` | Blocked |
 | Someone with a backup, sync copy or image of `~/.hermes` | Can decrypt: key and vault travel together | Gets ciphertext only |
 | Someone with the powered-off disk and no full-disk encryption | Can decrypt | Needs whatever protects that keychain (on macOS and Windows, your login password; a Linux keyring left unencrypted protects nothing) |
-| A program running as you, or a plugin running inside Simmuse | Can decrypt | Can still ask the keychain, or call the vault code directly |
+| A program running as you, or a plugin running inside Saju Rai | Can decrypt | Can still ask the keychain, or call the vault code directly |
 | An administrator / root, or malware with your privileges | Can decrypt | Can decrypt |
 
-Password-manager session tokens (1Password, Bitwarden) stay in Simmuse's memory
+Password-manager session tokens (1Password, Bitwarden) stay in Saju Rai's memory
 only, are dropped after 30 idle minutes or on Lock, and are handed only to the
-single `op`/`bw` command that needs them, never to Simmuse's own environment, the
+single `op`/`bw` command that needs them, never to Saju Rai's own environment, the
 terminal tool or any other child process. They are kept out of reach of a plain
 import, which stops casual access by other code in the process, but not a
-plugin determined to read Simmuse's memory.
+plugin determined to read Saju Rai's memory.
 
 Plugins are the boundary that matters: a third-party plugin that runs inside
-the Simmuse process can do anything Simmuse can, including filling a saved login.
+the Saju Rai process can do anything Saju Rai can, including filling a saved login.
 If you save logins and install plugins you have not reviewed, run them out of
 process with [`plugins.isolation: host`](plugins.md#running-plugins-out-of-process-pluginsisolation).
 A plugin host still runs as your user and can read files you can read, so for

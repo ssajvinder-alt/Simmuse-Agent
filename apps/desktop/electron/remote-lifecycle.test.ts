@@ -140,7 +140,7 @@ function fakeSsh(rules: any[] = []) {
   }
 }
 
-test('POSIX relaunch gate refuses live and uncertain install markers without executing Simmuse', async () => {
+test('POSIX relaunch gate refuses live and uncertain install markers without executing Saju Rai', async () => {
   for (const observation of ['LIVE:4242', 'UNCERTAIN']) {
     const calls: string[] = []
 

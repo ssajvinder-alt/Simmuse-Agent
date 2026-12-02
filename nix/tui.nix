@@ -1,4 +1,4 @@
-# Self-contained Simmuse TUI, compiled by the same recipe as npm.
+# Self-contained Saju Rai TUI, compiled by the same recipe as npm.
 { hermesNpmLib, ... }:
 hermesNpmLib.buildNpmPackage {
   dirs = [

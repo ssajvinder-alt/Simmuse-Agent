@@ -106,15 +106,15 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    expect(await screen.findByText('Set up Simmuse Desktop')).toBeTruthy()
-    expect(screen.getByText('Connect to existing Simmuse')).toBeTruthy()
-    expect(screen.getByText('Install Simmuse locally')).toBeTruthy()
+    expect(await screen.findByText('Set up Saju Rai Desktop')).toBeTruthy()
+    expect(screen.getByText('Connect to existing Saju Rai')).toBeTruthy()
+    expect(screen.getByText('Install Saju Rai locally')).toBeTruthy()
     expect(screen.getByText(/Will install to/i)).toBeTruthy()
     expect(screen.queryByText(/steps complete/i)).toBeNull()
     expect(screen.queryByText(/Fetching installer manifest/i)).toBeNull()
   })
 
-  it('continues local bootstrap only when Install Simmuse locally is selected', async () => {
+  it('continues local bootstrap only when Install Saju Rai locally is selected', async () => {
     const desktop = installDesktopMock(
       bootstrapState({
         setupChoice: {
@@ -128,16 +128,16 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Install Simmuse locally'))
+    fireEvent.click(await screen.findByText('Install Saju Rai locally'))
 
     expect(desktop.continueBootstrapLocal).toHaveBeenCalledTimes(1)
-    expect(screen.getByText('Set up Simmuse Desktop')).toBeTruthy()
+    expect(screen.getByText('Set up Saju Rai Desktop')).toBeTruthy()
 
     act(() => {
       desktop.emitBootstrapEvent({ type: 'manifest', protocolVersion: 1, stages: [] })
     })
 
-    await waitFor(() => expect(screen.queryByText('Set up Simmuse Desktop')).toBeNull())
+    await waitFor(() => expect(screen.queryByText('Set up Saju Rai Desktop')).toBeNull())
     expect(screen.getByText(/Fetching installer manifest/i)).toBeTruthy()
   })
 
@@ -156,11 +156,11 @@ describe('DesktopInstallOverlay first-run setup', () => {
     desktop.continueBootstrapLocal = undefined as never
     render(<DesktopInstallOverlay />)
 
-    const install = (await screen.findByText('Install Simmuse locally')).closest('button') as HTMLButtonElement
+    const install = (await screen.findByText('Install Saju Rai locally')).closest('button') as HTMLButtonElement
     fireEvent.click(install)
 
     expect(
-      await screen.findByText('Local installation could not start. Restart Simmuse Desktop and try again.')
+      await screen.findByText('Local installation could not start. Restart Saju Rai Desktop and try again.')
     ).toBeTruthy()
     expect(install.disabled).toBe(false)
   })
@@ -183,14 +183,14 @@ describe('DesktopInstallOverlay first-run setup', () => {
     // Click the instant the choice paints, before React drains the passive
     // effect that reacts to the first snapshot. A loaded runner hits this
     // window by accident; observing the DOM directly hits it every time.
-    const install = (await whenPresent('Install Simmuse locally')).closest('button') as HTMLButtonElement
+    const install = (await whenPresent('Install Saju Rai locally')).closest('button') as HTMLButtonElement
     fireEvent.click(install)
 
     await act(async () => {
       await Promise.resolve()
     })
 
-    expect(screen.queryByText('Local installation could not start. Restart Simmuse Desktop and try again.')).toBeTruthy()
+    expect(screen.queryByText('Local installation could not start. Restart Saju Rai Desktop and try again.')).toBeTruthy()
   })
 
   it('clears a stale local-start error when a repair presents a different root', async () => {
@@ -208,9 +208,9 @@ describe('DesktopInstallOverlay first-run setup', () => {
     desktop.continueBootstrapLocal = undefined as never
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click((await screen.findByText('Install Simmuse locally')).closest('button') as HTMLButtonElement)
+    fireEvent.click((await screen.findByText('Install Saju Rai locally')).closest('button') as HTMLButtonElement)
     expect(
-      await screen.findByText('Local installation could not start. Restart Simmuse Desktop and try again.')
+      await screen.findByText('Local installation could not start. Restart Saju Rai Desktop and try again.')
     ).toBeTruthy()
 
     act(() => {
@@ -222,7 +222,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
       })
     })
 
-    expect(screen.queryByText('Local installation could not start. Restart Simmuse Desktop and try again.')).toBeNull()
+    expect(screen.queryByText('Local installation could not start. Restart Saju Rai Desktop and try again.')).toBeNull()
   })
 
   it('opens the remote connection form from the first-run choice', async () => {
@@ -234,7 +234,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Connect to existing Simmuse'))
+    fireEvent.click(await screen.findByText('Connect to existing Saju Rai'))
 
     expect(await screen.findByText('Gateway URL')).toBeTruthy()
     expect(screen.getByText('Test connection')).toBeTruthy()
@@ -250,13 +250,13 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Connect to existing Simmuse'))
+    fireEvent.click(await screen.findByText('Connect to existing Saju Rai'))
     expect(await screen.findByText('Gateway URL')).toBeTruthy()
 
     fireEvent.click(screen.getByText('Back'))
 
-    expect(await screen.findByText('Set up Simmuse Desktop')).toBeTruthy()
-    expect(screen.getByText('Install Simmuse locally')).toBeTruthy()
+    expect(await screen.findByText('Set up Saju Rai Desktop')).toBeTruthy()
+    expect(screen.getByText('Install Saju Rai locally')).toBeTruthy()
   })
 
   it('requires a successful token connection test before applying remote config', async () => {
@@ -287,7 +287,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Connect to existing Simmuse'))
+    fireEvent.click(await screen.findByText('Connect to existing Saju Rai'))
     fireEvent.change(await screen.findByPlaceholderText('https://gateway.example.com/hermes'), {
       target: { value: 'https://gateway.example.com/hermes' }
     })
@@ -353,7 +353,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Connect to existing Simmuse'))
+    fireEvent.click(await screen.findByText('Connect to existing Saju Rai'))
     fireEvent.change(await screen.findByPlaceholderText('https://gateway.example.com/hermes'), {
       target: { value: 'https://gateway.example.com/hermes' }
     })
@@ -405,7 +405,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    fireEvent.click(await screen.findByText('Connect to existing Simmuse'))
+    fireEvent.click(await screen.findByText('Connect to existing Saju Rai'))
     fireEvent.change(await screen.findByPlaceholderText('https://gateway.example.com/hermes'), {
       target: { value: 'https://gateway.example.com/hermes' }
     })
@@ -471,7 +471,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
       })
     )
     render(<DesktopInstallOverlay />)
-    fireEvent.click(await screen.findByText('Connect to existing Simmuse'))
+    fireEvent.click(await screen.findByText('Connect to existing Saju Rai'))
     const url = screen.getByPlaceholderText('https://gateway.example.com/hermes')
     fireEvent.change(url, { target: { value: 'https://a.example' } })
     fireEvent.click(await screen.findByRole('button', { name: /Sign in with/ }))
@@ -484,7 +484,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
     expect(saveConnectionConfig).not.toHaveBeenCalled()
     expect(desktop.applyConnectionConfig).not.toHaveBeenCalled()
     fireEvent.click(screen.getByText('Back'))
-    fireEvent.click(await screen.findByText('Install Simmuse locally'))
+    fireEvent.click(await screen.findByText('Install Saju Rai locally'))
     expect(desktop.continueBootstrapLocal).toHaveBeenCalledTimes(1)
     expect(saveConnectionConfig).not.toHaveBeenCalled()
   })
@@ -503,7 +503,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
 
     render(<DesktopInstallOverlay />)
 
-    expect(await screen.findByText('Simmuse needs a one-time install')).toBeTruthy()
+    expect(await screen.findByText('Saju Rai needs a one-time install')).toBeTruthy()
 
     fireEvent.click(screen.getByText('Connect existing'))
 
@@ -544,7 +544,7 @@ describe('DesktopInstallOverlay first-run setup', () => {
     fireEvent.click(screen.getByText('Apply and reconnect'))
 
     await waitFor(() => expect(screen.queryByText('Gateway URL')).toBeNull())
-    expect(screen.queryByText('Simmuse needs a one-time install')).toBeNull()
+    expect(screen.queryByText('Saju Rai needs a one-time install')).toBeNull()
   })
 
   it('dismisses a cancelled/failed install via the footer Close button, without reloading or resetting bootstrap', async () => {
@@ -577,9 +577,9 @@ describe('DesktopInstallOverlay first-run setup', () => {
 })
 
 it.each([
-  ['installed', false, 'Use Simmuse on this computer', /already installed here/i, false],
-  ['bundled', true, 'Use Simmuse on this computer', /included with this app/i, false],
-  [undefined, false, 'Install Simmuse locally', /Will install to/i, true]
+  ['installed', false, 'Use Saju Rai on this computer', /already installed here/i, false],
+  ['bundled', true, 'Use Saju Rai on this computer', /included with this app/i, false],
+  [undefined, false, 'Install Saju Rai locally', /Will install to/i, true]
 ] as const)(
   'local presentation for %s (including old backends)',
   async (
@@ -590,7 +590,7 @@ it.each([
     footer: boolean
   ): Promise<void> => {
     const state: DesktopBootstrapState = bootstrapState({
-      setupChoice: { platform: 'win32', activeRoot: 'C:\\Simmuse', local: local ?? 'none', bundled }
+      setupChoice: { platform: 'win32', activeRoot: 'C:\\Saju Rai', local: local ?? 'none', bundled }
     })
 
     if (local === undefined && state.setupChoice) {
@@ -604,7 +604,7 @@ it.each([
     expect(screen.queryByText(/Will install to/i) !== null).toBe(footer)
 
     if (!footer) {
-      expect(screen.queryByText('Install Simmuse locally')).toBeNull()
+      expect(screen.queryByText('Install Saju Rai locally')).toBeNull()
     }
   }
 )

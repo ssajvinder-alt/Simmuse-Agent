@@ -80,9 +80,9 @@ export const $sharedMetricsConsent = atom<SharedMetricsConsent | null>(null)
 export const $sharedMetricsDetailsOpen = atom(false)
 
 /**
- * Whether Simmuse invites anyone to share usage metrics (the first-run strip, its details
+ * Whether Saju Rai invites anyone to share usage metrics (the first-run strip, its details
  * dialog and the Settings > Privacy section). False: the only upload address the app ships
- * with is Nous Research's, and Simmuse does not send them data; the backend refuses that
+ * with is Nous Research's, and Saju Rai does not send them data; the backend refuses that
  * address too (hermes_cli/observability/shared_metrics_send_config.py). Turn this back on
  * only together with an owner-controlled endpoint.
  */

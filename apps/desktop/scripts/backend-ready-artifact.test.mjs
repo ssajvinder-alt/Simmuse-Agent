@@ -43,8 +43,8 @@ it('resolves the asar path per platform, including the branded macOS bundle', ()
   expect(resolvePackagedAsarPath({
     appOutDir: '/out/mac',
     electronPlatformName: 'darwin',
-    packager: { appInfo: { productFilename: 'Simmuse Preview' } }
-  })).toBe(path.join('/out/mac', 'Simmuse Preview.app', 'Contents', 'Resources', 'app.asar'))
+    packager: { appInfo: { productFilename: 'Saju Rai Preview' } }
+  })).toBe(path.join('/out/mac', 'Saju Rai Preview.app', 'Contents', 'Resources', 'app.asar'))
   expect(() => resolvePackagedAsarPath({ electronPlatformName: 'linux' }))
     .toThrow('missing appOutDir')
 })

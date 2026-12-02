@@ -1,4 +1,4 @@
-"""Bring back a ``hermes --tui -w`` worktree a resume needs (N8).
+"""Bring back a ``sajurai --tui -w`` worktree a resume needs (N8).
 
 Quitting a clean, idle ``--tui -w`` session removes its tree and branch, but the session's policy
 froze that cwd, and the owner refuses every turn in a missing directory (``workspace_unavailable``).
@@ -74,7 +74,7 @@ def _recorded_tree_for(cwd: str) -> Optional[dict]:
         repo = Path(str(entry.get("repo_root") or ""))
         tree = Path(str(entry.get("path") or ""))
         branch = str(entry.get("branch") or "")
-        # Only a direct child of the repo's Simmuse worktree dir, as _setup_worktree makes them.
+        # Only a direct child of the repo's Saju Rai worktree dir, as _setup_worktree makes them.
         if (branch and (repo / ".git").exists()
                 and _key(tree.parent) == _key(repo / ".worktrees") and _key(tree) == _key(candidate)):
             return {"path": str(tree), "branch": branch, "repo_root": str(repo)}
