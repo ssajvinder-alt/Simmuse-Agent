@@ -102,7 +102,7 @@ def record_opt_in(phone: str, source: str, evidence: str = "", at: Optional[floa
     with store.connect() as conn:
         contact_id, _ = upsert_contact(conn, normalized, name=name)
         _apply_opt_in(conn, contact_id, source, evidence, at or store.now(), reconsent)
-        return store.row_dict(conn.execute("SELECT * FROM contacts WHERE id=?", (contact_id,)))  # type: ignore[return-value]
+        return store.row_dict(conn.execute("SELECT * FROM contacts WHERE id=?", (contact_id,)).fetchone())  # type: ignore[return-value]
 
 
 def record_opt_out(phone: str, source: str, evidence: str = "", at: Optional[float] = None) -> Optional[dict[str, Any]]:
@@ -114,7 +114,7 @@ def record_opt_out(phone: str, source: str, evidence: str = "", at: Optional[flo
         contact_id, _ = upsert_contact(conn, normalized)
         _ledger(conn, contact_id, "opt_out", (source or "manual").strip()[:MAX_SOURCE_LEN],
                 (evidence or "").strip(), at or store.now())
-        return store.row_dict(conn.execute("SELECT * FROM contacts WHERE id=?", (contact_id,)))
+        return store.row_dict(conn.execute("SELECT * FROM contacts WHERE id=?", (contact_id,)).fetchone())
 
 
 def get_contact(contact_id: int) -> Optional[dict[str, Any]]:
