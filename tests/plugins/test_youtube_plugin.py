@@ -242,7 +242,7 @@ class UploadServer:
         self.chunk_puts += 1
         if self.fail_on_chunk == self.chunk_puts:
             return httpx.Response(503)
-        start, end = (int(x) for x in spec.split("-"))
+        start = int(spec.split("-")[0])
         assert start == len(self.data), "chunk must continue exactly where the server left off"
         self.data += request.content
         if len(self.data) == total:

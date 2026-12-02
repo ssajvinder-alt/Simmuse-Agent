@@ -12,6 +12,7 @@ import base64
 import hashlib
 import hmac
 import html
+import logging
 import secrets
 import threading
 import time
@@ -21,7 +22,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any, Optional
 from urllib.parse import parse_qs, urlencode, urlparse
 
+import httpx
+
 from plugins.youtube import transport
+
+logger = logging.getLogger(__name__)
 
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -145,8 +150,8 @@ def disconnect() -> None:
         try:
             with transport.new_client() as c:
                 c.post(REVOKE_URL, data={"token": token})
-        except Exception:  # health: allow BLE001 -- revocation is best effort; local removal is what matters
-            pass
+        except httpx.HTTPError as exc:  # revocation is best effort; local removal is what matters
+            logger.warning("YouTube token revocation failed: %s", exc)
     with _ACCESS_LOCK:
         _forget_tokens()
 
@@ -244,7 +249,7 @@ class _CallbackHandler(BaseHTTPRequestHandler):
     def log_message(self, *args: Any) -> None:  # never log: the URL carries the authorization code
         return
 
-    def do_GET(self) -> None:  # noqa: N802 -- stdlib hook name
+    def do_GET(self) -> None:
         url = urlparse(self.path)
         if url.path != "/callback":
             self.send_error(404)

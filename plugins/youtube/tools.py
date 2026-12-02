@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from plugins.youtube import auth, client, service
+from plugins.youtube import auth, client, service, store
 from tools.registry import tool_error, tool_result
 
 _ERRORS = (service.ServiceError, client.YouTubeAPIError, auth.YouTubeAuthError, ValueError)
@@ -179,7 +179,7 @@ YOUTUBE_CALENDAR_SCHEMA = _schema(
      "date": _str("ISO date or timestamp for the planned publish time."), "start": _str("List filter start."),
      "end": _str("List filter end."), "title": _str("Working title."), "description": _str("Draft description."),
      "tags": {"type": "array", "items": {"type": "string"}},
-     "status": {"type": "string", "enum": list(("idea", "scripted", "scheduled", "published", "skipped"))},
+     "status": {"type": "string", "enum": list(store.CALENDAR_STATUSES)},
      "video_id": _str("YouTube video id once it exists."), "notes": _str("Free-form notes.")},
     ["action"])
 
