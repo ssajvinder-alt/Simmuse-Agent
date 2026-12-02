@@ -16,7 +16,7 @@ import logging
 import os
 import re
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Callable, Dict, Optional
 
 from gateway.platforms._shared import (
     decode_json_list_literal as _decode_json_list_literal, extra_or_secret as _extra_or_wsecret,
@@ -28,6 +28,30 @@ from gateway.platforms.access_policy_mixin import OwnAccessPolicyMixin
 logger = logging.getLogger(__name__)
 
 _TRUTHY = {"true", "1", "yes", "on"}
+
+# Webhook observers: plugins (whatsapp-marketing) that need the Cloud API's receipts, replies and
+# template-status events. ``fn(change, entry) -> set[str]`` returns wamids the agent must not also
+# process (an opt-out keyword is consumed, not answered by the agent).
+_WEBHOOK_OBSERVERS: list[Callable[[dict, dict], set]] = []
+
+
+def register_webhook_observer(fn: Callable[[dict, dict], set]) -> Callable[[], None]:
+    """Register ``fn``; returns the unregister callable. Idempotent per function object."""
+    if fn not in _WEBHOOK_OBSERVERS:
+        _WEBHOOK_OBSERVERS.append(fn)
+    return lambda: _WEBHOOK_OBSERVERS.remove(fn) if fn in _WEBHOOK_OBSERVERS else None
+
+
+def run_webhook_observers(change: dict, entry: dict) -> set:
+    """Blocking (observers touch SQLite / HTTP): call from a worker thread. One observer failing
+    never affects the others or the adapter."""
+    claimed: set = set()
+    for fn in tuple(_WEBHOOK_OBSERVERS):
+        try:
+            claimed |= set(fn(change, entry) or ())
+        except Exception:  # health: allow BLE001 -- observer isolation
+            logger.exception("WhatsApp webhook observer %r failed", fn)
+    return claimed
 
 
 def _stash(pattern: str, text: str, tag: str) -> tuple[str, list[str]]:

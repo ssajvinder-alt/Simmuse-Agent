@@ -1,5 +1,7 @@
 // YOUTUBE-STUDIO: registers the /studio/youtube route + palette command (self-contained; see register.tsx).
 import '../studio/youtube/register'
+// >>> WhatsApp Studio route entry (self-registering; remove this line to drop the page) <<<
+import '@/app/studio/whatsapp/route-entry'
 
 import { useStore } from '@nanostores/react'
 import { atom, computed } from 'nanostores'

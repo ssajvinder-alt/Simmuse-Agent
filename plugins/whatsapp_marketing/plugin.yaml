@@ -1,0 +1,7 @@
+name: whatsapp-marketing
+version: 1.0.0
+description: "WhatsApp marketing over the official Business Cloud API: consented contact lists, templates, campaigns, analytics and a reply inbox. Never messages a contact without recorded opt-in."
+author: Saju Rai
+kind: standalone
+provides_tools:
+  - whatsapp_marketing
