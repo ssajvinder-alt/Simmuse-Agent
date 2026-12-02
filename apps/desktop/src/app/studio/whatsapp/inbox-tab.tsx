@@ -76,7 +76,13 @@ function Thread({ phone }: { phone: string }) {
           </p>
         ) : null}
         {thread.data?.messages.map(m => (
-          <div className={cn('max-w-[75%] rounded px-2.5 py-1.5 text-xs', m.direction === 'out' ? 'ml-auto bg-primary/10' : 'bg-foreground/5')} key={m.id}>
+          <div
+            className={cn(
+              'max-w-[75%] rounded px-2.5 py-1.5 text-xs',
+              m.direction === 'out' ? 'ml-auto bg-primary/10' : 'bg-foreground/5'
+            )}
+            key={m.id}
+          >
             <p className="whitespace-pre-wrap text-foreground">{m.body}</p>
             <p className="mt-0.5 text-[0.62rem] text-muted-foreground">{formatDateTime(m.at)}</p>
           </div>
@@ -86,7 +92,12 @@ function Thread({ phone }: { phone: string }) {
         <div className="grid gap-1.5">
           <p className="text-[0.7rem] text-muted-foreground">{I.windowOpen(formatWindow(left))}</p>
           <Textarea className="h-16" onChange={e => setText(e.target.value)} placeholder={I.placeholder} value={text} />
-          <Button className="justify-self-end" disabled={!text.trim() || reply.isPending} onClick={() => reply.mutate()} size="sm">
+          <Button
+            className="justify-self-end"
+            disabled={!text.trim() || reply.isPending}
+            onClick={() => reply.mutate()}
+            size="sm"
+          >
             {I.send}
           </Button>
         </div>

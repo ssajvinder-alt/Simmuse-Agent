@@ -44,7 +44,8 @@ export const S = {
     optOutBody: 'They will never receive marketing messages until they send START themselves.',
     since: (date: string, source: string) => `${date} via ${source}`,
     importTitle: 'Import contacts from CSV',
-    importHint: 'Needs a phone column. Optional: name, tags, opt_in, consent_source, consent_date, and any custom columns.',
+    importHint:
+      'Needs a phone column. Optional: name, tags, opt_in, consent_source, consent_date, and any custom columns.',
     pickFile: 'Choose a CSV file',
     orPaste: 'or paste CSV text',
     consentSource: 'Where did these contacts agree?',
@@ -57,7 +58,13 @@ export const S = {
       'Rows without a consent attestation are imported as contacts with no consent and will not be messaged.',
     listName: 'Add to list (optional)',
     run: 'Import',
-    result: (r: { created: number; updated: number; opted_in: number; no_consent: number; blocked_opted_out: number }) =>
+    result: (r: {
+      created: number
+      updated: number
+      opted_in: number
+      no_consent: number
+      blocked_opted_out: number
+    }) =>
       `${r.created} new, ${r.updated} updated, ${r.opted_in} opted in, ${r.no_consent} without consent, ${r.blocked_opted_out} skipped (already opted out).`,
     invalidRows: (n: number) => `${n} row(s) had an invalid phone number and were skipped.`,
     optInTitle: 'Record an opt-in',
@@ -122,8 +129,18 @@ export const S = {
     confirmStart: 'Start this campaign?',
     confirmStartBody: (name: string) =>
       `"${name}" will message only opted-in contacts, re-checked one by one at send time. Opt-outs received meanwhile are honoured.`,
-    stats: { total: 'Audience', sent: 'Sent', delivered: 'Delivered', read: 'Read', replied: 'Replied', failed: 'Failed', skipped: 'Skipped', optOuts: 'Opt-outs' },
-    keepOpen: 'Sending continues while this window is open. Schedule `hermes whatsapp-marketing tick` in cron to send in the background.'
+    stats: {
+      total: 'Audience',
+      sent: 'Sent',
+      delivered: 'Delivered',
+      read: 'Read',
+      replied: 'Replied',
+      failed: 'Failed',
+      skipped: 'Skipped',
+      optOuts: 'Opt-outs'
+    },
+    keepOpen:
+      'Sending continues while this window is open. Schedule `hermes whatsapp-marketing tick` in cron to send in the background.'
   },
   inbox: {
     empty: 'No replies yet',

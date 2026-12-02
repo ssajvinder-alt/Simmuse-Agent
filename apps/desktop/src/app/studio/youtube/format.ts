@@ -20,7 +20,14 @@ export function formatDuration(iso: string): string {
 
 /** Comma/newline separated tags → trimmed, de-duplicated, empty-free. */
 export function parseTags(raw: string): string[] {
-  return [...new Set(raw.split(/[,\n]/).map(t => t.trim()).filter(Boolean))]
+  return [
+    ...new Set(
+      raw
+        .split(/[,\n]/)
+        .map(t => t.trim())
+        .filter(Boolean)
+    )
+  ]
 }
 
 const isoDay = (d: Date) => d.toISOString().slice(0, 10)

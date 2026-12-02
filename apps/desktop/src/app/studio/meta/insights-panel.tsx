@@ -52,7 +52,11 @@ export function InsightsPanel() {
             </div>
           ))}
           {Object.keys(insights.data.unavailable).map(name => (
-            <div className="rounded-sm bg-(--ui-bg-quaternary) p-3 opacity-60" key={name} title={insights.data.unavailable[name]}>
+            <div
+              className="rounded-sm bg-(--ui-bg-quaternary) p-3 opacity-60"
+              key={name}
+              title={insights.data.unavailable[name]}
+            >
               <dt className="text-xs text-(--ui-text-tertiary)">{name.replaceAll('_', ' ')}</dt>
               <dd className="text-xs text-(--ui-text-tertiary)">{M.insights.unavailable}</dd>
             </div>

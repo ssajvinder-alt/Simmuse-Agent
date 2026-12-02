@@ -81,8 +81,10 @@ export const uploadThumbnail = (videoId: string, file: { bytes: ArrayBuffer; con
 export const getPlaylists = () => get<{ next_page_token: string; playlists: Playlist[] }>('/playlists')
 export const createPlaylist = (title: string, description = '', privacy_status = 'private') =>
   send<Playlist>('POST', '/playlists', { description, privacy_status, title })
-export const updatePlaylist = (id: string, patch: Partial<Pick<Playlist, 'description' | 'privacy_status' | 'title'>>) =>
-  send<Playlist>('PATCH', `/playlists/${enc(id)}`, patch)
+export const updatePlaylist = (
+  id: string,
+  patch: Partial<Pick<Playlist, 'description' | 'privacy_status' | 'title'>>
+) => send<Playlist>('PATCH', `/playlists/${enc(id)}`, patch)
 export const deletePlaylist = (id: string) => send<unknown>('DELETE', `/playlists/${enc(id)}`)
 export const getPlaylistItems = (id: string) =>
   get<{ items: PlaylistItem[]; next_page_token: string }>(`/playlists/${enc(id)}/items`)

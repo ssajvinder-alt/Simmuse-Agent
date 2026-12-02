@@ -51,7 +51,12 @@ export function MediaPanel() {
         {(media.data ?? []).map(item => (
           <li className="flex flex-col gap-1 rounded-sm bg-(--ui-bg-quaternary) p-2 text-xs" key={item.id}>
             {item.kind === 'image' && item.url ? (
-              <img alt={item.alt || item.filename} className="aspect-square w-full rounded-sm object-cover" loading="lazy" src={item.url} />
+              <img
+                alt={item.alt || item.filename}
+                className="aspect-square w-full rounded-sm object-cover"
+                loading="lazy"
+                src={item.url}
+              />
             ) : (
               <div className="grid aspect-square w-full place-items-center rounded-sm bg-(--ui-bg-tertiary) text-(--ui-text-tertiary)">
                 {item.kind}

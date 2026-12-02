@@ -29,7 +29,8 @@ export const frPreviewWeb: TranslationOverride<Translations['preview']['web']> =
   address: 'Adresse',
   addressPlaceholder: 'Saisir une adresse',
   blankPageBody: "Saisissez une adresse ci-dessus pour naviguer, ou demandez à Saju Rai d'ouvrir une page.",
-  finishedRestarting: message => `Saju Rai a terminé le redémarrage du serveur d'aperçu${message ? `: ${message}` : ''}`,
+  finishedRestarting: message =>
+    `Saju Rai a terminé le redémarrage du serveur d'aperçu${message ? `: ${message}` : ''}`,
   failedRestarting: message => `Échec du redémarrage du serveur : ${message}`,
   unknownError: 'erreur inconnue',
   restartedTitle: "Serveur d'aperçu redémarré",

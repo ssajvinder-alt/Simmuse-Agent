@@ -84,9 +84,11 @@ export function formatCooldown(seconds: number): string {
 }
 
 /** Setup steps that are still missing, in the order the person must do them. */
-export function setupGaps(status: { app_configured: boolean; connected: boolean; redirect_configured: boolean }): Array<
-  'app' | 'connect' | 'redirect'
-> {
+export function setupGaps(status: {
+  app_configured: boolean
+  connected: boolean
+  redirect_configured: boolean
+}): Array<'app' | 'connect' | 'redirect'> {
   if (!status.app_configured) {
     return ['app', 'redirect', 'connect']
   }

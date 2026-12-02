@@ -1,20 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  formatDuration,
-  lastDays,
-  localToRfc3339,
-  parseError,
-  parseTags,
-  rfc3339ToLocal,
-  sumColumns
-} from './format'
+import { formatDuration, lastDays, localToRfc3339, parseError, parseTags, rfc3339ToLocal, sumColumns } from './format'
 
 describe('parseError', () => {
   it('reads the router detail out of the desktop error wrapper and flags reauth', () => {
-    const e = new Error(
-      '424: {"detail":{"code":"youtube_auth","message":"Token has been revoked.","reauth":true}}'
-    )
+    const e = new Error('424: {"detail":{"code":"youtube_auth","message":"Token has been revoked.","reauth":true}}')
 
     expect(parseError(e)).toEqual({ code: 'youtube_auth', message: 'Token has been revoked.', reauth: true })
   })

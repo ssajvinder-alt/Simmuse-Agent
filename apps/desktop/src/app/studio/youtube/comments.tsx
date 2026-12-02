@@ -60,12 +60,7 @@ export function ReplyCard({
           <div className="line-clamp-3 whitespace-pre-wrap">{draft.original_text}</div>
         </blockquote>
       )}
-      <Textarea
-        aria-label={y.comments.editDraft}
-        onChange={e => setText(e.target.value)}
-        rows={3}
-        value={text}
-      />
+      <Textarea aria-label={y.comments.editDraft} onChange={e => setText(e.target.value)} rows={3} value={text} />
       {draft.status === 'failed' && <p className="text-[0.7rem] text-destructive">{draft.error}</p>}
       <div className="flex items-center gap-2">
         <Button disabled={busy || !text.trim()} onClick={() => void approve()} size="sm">
@@ -80,7 +75,15 @@ export function ReplyCard({
   )
 }
 
-function ThreadRow({ onDrafted, text: y, thread }: { onDrafted: () => void; text: YouTubeText; thread: CommentThread }) {
+function ThreadRow({
+  onDrafted,
+  text: y,
+  thread
+}: {
+  onDrafted: () => void
+  text: YouTubeText
+  thread: CommentThread
+}) {
   const [open, setOpen] = useState(false)
   const [text, setText] = useState('')
 
@@ -88,7 +91,9 @@ function ThreadRow({ onDrafted, text: y, thread }: { onDrafted: () => void; text
     <li className="grid gap-1 rounded px-2 py-2 hover:bg-(--chrome-action-hover)">
       <div className="flex items-baseline gap-2 text-xs">
         <span className="font-medium">{thread.author}</span>
-        <span className="text-[0.65rem] text-(--ui-text-tertiary)">{new Date(thread.published_at).toLocaleDateString()}</span>
+        <span className="text-[0.65rem] text-(--ui-text-tertiary)">
+          {new Date(thread.published_at).toLocaleDateString()}
+        </span>
         {thread.reply_count > 0 && <Pill>{fill(y.comments.replies, thread.reply_count)}</Pill>}
       </div>
       <p className="whitespace-pre-wrap text-xs text-foreground/90">{thread.text}</p>
@@ -99,7 +104,12 @@ function ThreadRow({ onDrafted, text: y, thread }: { onDrafted: () => void; text
       )}
       {open && (
         <div className="grid gap-1.5">
-          <Textarea onChange={e => setText(e.target.value)} placeholder={y.comments.draftPlaceholder} rows={2} value={text} />
+          <Textarea
+            onChange={e => setText(e.target.value)}
+            placeholder={y.comments.draftPlaceholder}
+            rows={2}
+            value={text}
+          />
           <div className="flex gap-2">
             <Button
               disabled={!text.trim()}
@@ -128,11 +138,15 @@ function ThreadRow({ onDrafted, text: y, thread }: { onDrafted: () => void; text
 export function Comments({ text: y }: { text: YouTubeText }) {
   const invalidate = useInvalidate()
 
-  const queue = useYT(['replies', 'pending'], async () => {
-    const [pending, failed] = await Promise.all([getReplies('pending'), getReplies('failed')])
+  const queue = useYT(
+    ['replies', 'pending'],
+    async () => {
+      const [pending, failed] = await Promise.all([getReplies('pending'), getReplies('failed')])
 
-    return [...pending.replies, ...failed.replies]
-  }, { refetchInterval: 10_000 })
+      return [...pending.replies, ...failed.replies]
+    },
+    { refetchInterval: 10_000 }
+  )
 
   const threads = useYT(['comments'], () => getComments())
 
@@ -154,7 +168,9 @@ export function Comments({ text: y }: { text: YouTubeText }) {
       <section>
         <SectionTitle>{y.tabs.comments}</SectionTitle>
         {threads.isPending && <PageLoader className="h-24" />}
-        {threads.isError && <ErrorLine error={threads.error} onRetry={() => void threads.refetch()} retryLabel={y.refresh} />}
+        {threads.isError && (
+          <ErrorLine error={threads.error} onRetry={() => void threads.refetch()} retryLabel={y.refresh} />
+        )}
         {threads.data && threads.data.threads.length === 0 && <EmptyState title={y.comments.empty} />}
         <ul>
           {threads.data?.threads.map(t => (

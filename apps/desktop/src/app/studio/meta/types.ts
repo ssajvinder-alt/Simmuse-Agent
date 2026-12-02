@@ -2,13 +2,7 @@ export type MetaPlatform = 'facebook' | 'instagram'
 export type PostKind = 'carousel' | 'post' | 'reel' | 'story'
 
 export type PostStatus =
-  | 'cancelled'
-  | 'draft'
-  | 'failed'
-  | 'pending_approval'
-  | 'published'
-  | 'publishing'
-  | 'scheduled'
+  'cancelled' | 'draft' | 'failed' | 'pending_approval' | 'published' | 'publishing' | 'scheduled'
 
 export interface MetaAccount {
   ig_user_id: null | string

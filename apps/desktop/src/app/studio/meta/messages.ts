@@ -16,7 +16,8 @@ export const M = {
       'Saju Rai uses the official Meta Graph API with your own Meta app. Nothing is posted or sent without the steps below.',
     stepApp: 'Add META_APP_ID and META_APP_SECRET to your .env file (secrets never go in config.yaml).',
     stepRedirect: 'Set meta_studio.oauth_redirect_uri in config.yaml to the redirect URL registered in your Meta app.',
-    stepConnect: 'Open Facebook Login, approve the Pages and Instagram permissions, then paste the address you land on.',
+    stepConnect:
+      'Open Facebook Login, approve the Pages and Instagram permissions, then paste the address you land on.',
     open: 'Open Facebook Login',
     paste: 'Paste the full address you were redirected to',
     finish: 'Finish connecting',

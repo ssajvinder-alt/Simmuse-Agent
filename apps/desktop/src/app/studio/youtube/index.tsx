@@ -52,7 +52,9 @@ export function YouTubeStudioPage() {
 
       <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">
         {status.isPending && <PageLoader label={y.loading} />}
-        {status.isError && <ErrorLine error={status.error} onRetry={() => void status.refetch()} retryLabel={y.refresh} />}
+        {status.isError && (
+          <ErrorLine error={status.error} onRetry={() => void status.refetch()} retryLabel={y.refresh} />
+        )}
         {status.data && (!status.data.connected || !channel) && (
           <ConnectPanel onChanged={refresh} status={status.data} text={y} />
         )}

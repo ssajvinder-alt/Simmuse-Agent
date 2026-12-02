@@ -93,7 +93,8 @@ const VIEW_BY_NAV_ID: Record<string, AppView> = {
 
 function isNavActive(item: SidebarNavItem, currentView: AppView, pathname: string): boolean {
   return (
-    VIEW_BY_NAV_ID[item.id] === currentView || (currentView === 'extension' && Boolean(item.route) && pathname === item.route)
+    VIEW_BY_NAV_ID[item.id] === currentView ||
+    (currentView === 'extension' && Boolean(item.route) && pathname === item.route)
   )
 }
 
@@ -139,7 +140,6 @@ function useSidebarNavItems(): SidebarNavItem[] {
     () => applySidebarNavPrefs([...SIDEBAR_NAV, ...contributedNav].filter(shownInMode(interfaceMode)), navPrefs),
     [contributedNav, interfaceMode, navPrefs]
   )
-
 
   return navItems
 }
@@ -187,70 +187,70 @@ export function SidebarNavGroup({
 
   return (
     <>
-    <SidebarGroup className="shrink-0 p-0 pb-2 pt-[calc(var(--titlebar-height)+0.375rem)]">
-      <SidebarGroupContent>
-        <SidebarMenu className="gap-px">
-          {items.map(item => {
-            const isInteractive = Boolean(item.action) || Boolean(item.route)
+      <SidebarGroup className="shrink-0 p-0 pb-2 pt-[calc(var(--titlebar-height)+0.375rem)]">
+        <SidebarGroupContent>
+          <SidebarMenu className="gap-px">
+            {items.map(item => {
+              const isInteractive = Boolean(item.action) || Boolean(item.route)
 
-            const active = isNavActive(item, currentView, pathname)
+              const active = isNavActive(item, currentView, pathname)
 
-            const isNewSession = item.id === 'new-session'
+              const isNewSession = item.id === 'new-session'
 
-            const button = (
-              <SidebarMenuButton
-                aria-disabled={!isInteractive}
-                className={navRowClass(active, isInteractive)}
-                // A tip anchored to the label points at the end of the
-                // word; the row is what it's actually about.
-                data-tip-region=""
-                onClick={() => {
-                  // A plain new session lands in whatever profile the live
-                  // gateway is on (= the active switcher context). null →
-                  // no swap. The switcher header is the single place to
-                  // change which profile that is.
-                  if (isNewSession) {
-                    $newChatProfile.set(null)
+              const button = (
+                <SidebarMenuButton
+                  aria-disabled={!isInteractive}
+                  className={navRowClass(active, isInteractive)}
+                  // A tip anchored to the label points at the end of the
+                  // word; the row is what it's actually about.
+                  data-tip-region=""
+                  onClick={() => {
+                    // A plain new session lands in whatever profile the live
+                    // gateway is on (= the active switcher context). null →
+                    // no swap. The switcher header is the single place to
+                    // change which profile that is.
+                    if (isNewSession) {
+                      $newChatProfile.set(null)
+                    }
+
+                    if (item.keybindActionId) {
+                      recordAction(item.keybindActionId, 'click')
+                    }
+
+                    onNavigate(item)
+                  }}
+                  onPointerDown={event => {
+                    // The "New session" row is a drag source too: drag it onto
+                    // a chat zone's tab strip / edge / center to create the
+                    // session exactly there (stack / split). The pointer drag
+                    // session owns the gesture — a sub-threshold release falls
+                    // through to the onClick above (ordinary new session), and
+                    // an engaged drag suppresses that click so it never
+                    // double-creates. The create callback sets $newChatProfile
+                    // itself (the suppressed click can't), so a dragged new
+                    // session lands in the same profile a click would.
+                    if (!isNewSession) {
+                      return
+                    }
+
+                    startNewSessionDrag(placement => {
+                      $newChatProfile.set(null)
+                      onNewSessionSplit(placement.dir, { anchor: placement.anchor, before: placement.before })
+                    }, event)
+                  }}
+                  tooltip={
+                    item.keybindActionId
+                      ? {
+                          children: (
+                            <TipKeybindLabel actionId={item.keybindActionId} text={s.nav[item.id] ?? item.label} />
+                          )
+                        }
+                      : (s.nav[item.id] ?? item.label)
                   }
-
-                  if (item.keybindActionId) {
-                    recordAction(item.keybindActionId, 'click')
-                  }
-
-                  onNavigate(item)
-                }}
-                onPointerDown={event => {
-                  // The "New session" row is a drag source too: drag it onto
-                  // a chat zone's tab strip / edge / center to create the
-                  // session exactly there (stack / split). The pointer drag
-                  // session owns the gesture — a sub-threshold release falls
-                  // through to the onClick above (ordinary new session), and
-                  // an engaged drag suppresses that click so it never
-                  // double-creates. The create callback sets $newChatProfile
-                  // itself (the suppressed click can't), so a dragged new
-                  // session lands in the same profile a click would.
-                  if (!isNewSession) {
-                    return
-                  }
-
-                  startNewSessionDrag(placement => {
-                    $newChatProfile.set(null)
-                    onNewSessionSplit(placement.dir, { anchor: placement.anchor, before: placement.before })
-                  }, event)
-                }}
-                tooltip={
-                  item.keybindActionId
-                    ? {
-                        children: (
-                          <TipKeybindLabel actionId={item.keybindActionId} text={s.nav[item.id] ?? item.label} />
-                        )
-                      }
-                    : (s.nav[item.id] ?? item.label)
-                }
-                type="button"
-              >
-                <item.icon className="size-4 shrink-0 text-[color-mix(in_srgb,currentColor_72%,transparent)]" />
-                {/* Shrink-to-fit, not flex-1: the label carries the row's
+                  type="button"
+                >
+                  <item.icon className="size-4 shrink-0 text-[color-mix(in_srgb,currentColor_72%,transparent)]" />
+                  {/* Shrink-to-fit, not flex-1: the label carries the row's
                     `data-tour` handle, and anything anchored to it should
                     land at the end of the WORD, not out at the sidebar's
                     edge. Still truncates — `min-w-0` lets it shrink past
@@ -259,50 +259,50 @@ export function SidebarNavGroup({
                     `flex-1` looked like it was for.
                     Its own `sidebar-nav-` namespace: the overlay nav owns
                     `nav-<id>`, and both are on screen with Settings open. */}
-                <span className="min-w-0 truncate" data-tip-arrow-only="" data-tour={`sidebar-nav-${item.id}`}>
-                  {s.nav[item.id] ?? item.label}
-                </span>
-                {isNewSession && (
-                  <KbdGroup
-                    className={cn('ml-auto opacity-55', newSessionKbdFlash && 'opacity-100!')}
-                    keys={newSessionKbd}
-                    size="sm"
-                  />
-                )}
-              </SidebarMenuButton>
-            )
+                  <span className="min-w-0 truncate" data-tip-arrow-only="" data-tour={`sidebar-nav-${item.id}`}>
+                    {s.nav[item.id] ?? item.label}
+                  </span>
+                  {isNewSession && (
+                    <KbdGroup
+                      className={cn('ml-auto opacity-55', newSessionKbdFlash && 'opacity-100!')}
+                      keys={newSessionKbd}
+                      size="sm"
+                    />
+                  )}
+                </SidebarMenuButton>
+              )
 
-            // New session + route-backed pages can open in a split —
-            // right-click for the directional "Open in split" submenu.
-            return (
-              <SidebarMenuItem key={item.id}>
-                {isNewSession || item.route ? (
-                  <ContextMenu>
-                    <ContextMenuTrigger asChild>{button}</ContextMenuTrigger>
-                    <ContextMenuContent aria-label={s.nav[item.id] ?? item.label}>
-                      <SplitSubmenu
-                        kit={CONTEXT_SPLIT_KIT}
-                        label={s.row.openInSplit}
-                        onSplit={dir => {
-                          if (isNewSession) {
-                            onNewSessionSplit(dir)
-                          } else if (item.route) {
-                            openRouteTile(item.route, dir)
-                          }
-                        }}
-                      />
-                    </ContextMenuContent>
-                  </ContextMenu>
-                ) : (
-                  button
-                )}
-              </SidebarMenuItem>
-            )
-          })}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
-    <SidebarStudioSection currentView={currentView} onNavigate={onNavigate} pathname={pathname} />
+              // New session + route-backed pages can open in a split —
+              // right-click for the directional "Open in split" submenu.
+              return (
+                <SidebarMenuItem key={item.id}>
+                  {isNewSession || item.route ? (
+                    <ContextMenu>
+                      <ContextMenuTrigger asChild>{button}</ContextMenuTrigger>
+                      <ContextMenuContent aria-label={s.nav[item.id] ?? item.label}>
+                        <SplitSubmenu
+                          kit={CONTEXT_SPLIT_KIT}
+                          label={s.row.openInSplit}
+                          onSplit={dir => {
+                            if (isNewSession) {
+                              onNewSessionSplit(dir)
+                            } else if (item.route) {
+                              openRouteTile(item.route, dir)
+                            }
+                          }}
+                        />
+                      </ContextMenuContent>
+                    </ContextMenu>
+                  ) : (
+                    button
+                  )}
+                </SidebarMenuItem>
+              )
+            })}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+      <SidebarStudioSection currentView={currentView} onNavigate={onNavigate} pathname={pathname} />
     </>
   )
 }

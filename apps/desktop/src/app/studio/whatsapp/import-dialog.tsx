@@ -2,7 +2,14 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle
+} from '@/components/ui/dialog'
 import { Field, FieldHint } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -30,8 +37,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
   const blocker = csv.trim() ? importBlocker(inspection, { attest, source }) : 'no-phone-column'
 
   const run = useMutation({
-    mutationFn: () =>
-      importContacts({ attest_consent: attest, consent_source: source, csv, list_name: listName }),
+    mutationFn: () => importContacts({ attest_consent: attest, consent_source: source, csv, list_name: listName }),
     onError: error => notifyError(error, C.importTitle),
     onSuccess: result => {
       setReport(result)
@@ -54,10 +60,20 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
         </DialogHeader>
         <div className="grid gap-4">
           <Field htmlFor="wa-csv-file" label={C.pickFile}>
-            <Input accept=".csv,text/csv" id="wa-csv-file" onChange={e => void pickFile(e.target.files?.[0])} type="file" />
+            <Input
+              accept=".csv,text/csv"
+              id="wa-csv-file"
+              onChange={e => void pickFile(e.target.files?.[0])}
+              type="file"
+            />
           </Field>
           <Field htmlFor="wa-csv-text" label={C.orPaste}>
-            <Textarea className="h-24 font-mono text-xs" id="wa-csv-text" onChange={e => setCsv(e.target.value)} value={csv} />
+            <Textarea
+              className="h-24 font-mono text-xs"
+              id="wa-csv-text"
+              onChange={e => setCsv(e.target.value)}
+              value={csv}
+            />
           </Field>
           {csv.trim() && blocker === 'no-phone-column' ? <Notice tone="bad">{C.noPhone}</Notice> : null}
           <Field htmlFor="wa-csv-source" label={C.consentSource} optional optionalLabel="">

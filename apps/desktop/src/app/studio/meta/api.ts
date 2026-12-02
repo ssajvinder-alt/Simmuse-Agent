@@ -6,7 +6,16 @@
 
 import { hermesApi } from '@/api/client'
 
-import type { InboxItem, InsightsResult, MetaAccount, MetaMedia, MetaPost, MetaReply, MetaStatus, NewPost } from './types'
+import type {
+  InboxItem,
+  InsightsResult,
+  MetaAccount,
+  MetaMedia,
+  MetaPost,
+  MetaReply,
+  MetaStatus,
+  NewPost
+} from './types'
 
 const BASE = '/api/plugins/meta_studio'
 
