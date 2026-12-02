@@ -46,7 +46,7 @@ def run_webhook_observers(change: dict, entry: dict) -> set:
     """Blocking (observers touch SQLite / HTTP): call from a worker thread. One observer failing
     never affects the others or the adapter."""
     claimed: set = set()
-    for fn in list(_WEBHOOK_OBSERVERS):
+    for fn in tuple(_WEBHOOK_OBSERVERS):
         try:
             claimed |= set(fn(change, entry) or ())
         except Exception:  # health: allow BLE001 -- observer isolation

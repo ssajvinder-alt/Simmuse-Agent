@@ -179,7 +179,7 @@ def test_submit_posts_to_meta_and_sync_pulls_approval_status(mock_graph):
     templates.save_draft("promo_one", "en", "MARKETING", comps)
     out = templates.submit("promo_one", "en", mock_graph.client())
     assert out["status"] == "PENDING" and out["meta_id"] == "meta-1"
-    post = json.loads([r for r in mock_graph.requests if r.method == "POST"][0].content)
+    post = json.loads(next(r for r in mock_graph.requests if r.method == "POST").content)
     assert post["name"] == "promo_one" and post["category"] == "MARKETING"
     assert "WABA/message_templates" in str([r.url for r in mock_graph.requests])
 

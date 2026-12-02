@@ -99,7 +99,7 @@ def test_marketing_template_send_carries_the_one_tap_opt_out_payload(mock_graph)
     make_contact()
     _run_campaign()
     campaigns.tick(client=mock_graph.client())
-    button = [c for c in mock_graph.sends()[0]["template"]["components"] if c["type"] == "button"][0]
+    button = next(c for c in mock_graph.sends()[0]["template"]["components"] if c["type"] == "button")
     assert button["parameters"][0]["payload"] == config.settings()["opt_out_button_payload"]
 
 

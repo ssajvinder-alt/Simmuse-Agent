@@ -6,6 +6,7 @@ import argparse
 import json
 from datetime import datetime
 from pathlib import Path
+from typing import Callable
 
 from plugins.whatsapp_marketing import analytics, campaigns, contacts, csv_import, templates
 
@@ -34,23 +35,27 @@ def _print(data: object) -> None:
     print(json.dumps(data, indent=2, default=str))
 
 
+def _import(args: argparse.Namespace) -> None:
+    text = Path(args.file).expanduser().read_text(encoding="utf-8-sig")
+    _print(csv_import.import_csv(text, args.consent_source, args.attest_consent, args.tags, args.list_name))
+
+
+_COMMANDS: dict[str, Callable[[argparse.Namespace], None]] = {
+    "import": _import,
+    "sync-templates": lambda args: _print(templates.sync()),
+    "tick": lambda args: _print(campaigns.tick()),
+    "overview": lambda args: _print(analytics.overview()),
+    "opt-out": lambda args: _print(contacts.record_opt_out(args.phone, "manual_cli")),
+    "campaign": lambda args: _campaign(args),
+}
+
+
 def wm_command(args: argparse.Namespace) -> None:
-    cmd = getattr(args, "wm_cmd", None)
-    if cmd == "import":
-        text = Path(args.file).expanduser().read_text(encoding="utf-8-sig")
-        _print(csv_import.import_csv(text, args.consent_source, args.attest_consent, args.tags, args.list_name))
-    elif cmd == "sync-templates":
-        _print(templates.sync())
-    elif cmd == "tick":
-        _print(campaigns.tick())
-    elif cmd == "overview":
-        _print(analytics.overview())
-    elif cmd == "opt-out":
-        _print(contacts.record_opt_out(args.phone, "manual_cli"))
-    elif cmd == "campaign":
-        _campaign(args)
-    else:
-        print("usage: whatsapp-marketing {import,sync-templates,tick,overview,opt-out,campaign} ...")
+    handler = _COMMANDS.get(getattr(args, "wm_cmd", None) or "")
+    if handler is None:
+        print("usage: whatsapp-marketing {" + ",".join(_COMMANDS) + "} ...")
+        return
+    handler(args)
 
 
 def _campaign(args: argparse.Namespace) -> None:

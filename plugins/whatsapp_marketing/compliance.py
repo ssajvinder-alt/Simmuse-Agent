@@ -34,7 +34,7 @@ class Decision:
 class SendAuthorization:
     """Proof that :func:`authorize_template` / :func:`authorize_session` allowed one send."""
 
-    __slots__ = ("phone", "kind", "template", "issued_at")
+    __slots__ = ("issued_at", "kind", "phone", "template")
 
     def __init__(self, mint: object, phone: str, kind: str, template: str = "") -> None:
         if mint is not _MINT:

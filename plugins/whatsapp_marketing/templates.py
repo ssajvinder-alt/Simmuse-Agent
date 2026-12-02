@@ -18,7 +18,7 @@ OPT_OUT_BUTTON_TEXT = "Stop promotions"
 _NAME_RE = re.compile(r"^[a-z0-9_]{1,512}$")
 _LANG_RE = re.compile(r"^[a-z]{2,3}(_[A-Z]{2})?$")
 _VAR_RE = re.compile(r"\{\{(\d+)\}\}")
-_OPT_OUT_TEXT_RE = re.compile(r"\b(stop|unsubscribe|opt[ -]?out)\b", re.I)
+_OPT_OUT_TEXT_RE = re.compile(r"\b(stop|unsubscribe|opt[ -]?out)\b", re.IGNORECASE)
 
 
 def _variables(text: str) -> list[int]:
