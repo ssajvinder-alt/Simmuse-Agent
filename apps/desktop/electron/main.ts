@@ -716,6 +716,7 @@ import {
   shouldSurfaceErrorForRendererStackCookieCrashLoop,
   writeGpuStackCookieMarker
 } from './windows-stack-cookie-fallback'
+import { migrateLegacyUserData } from './userdata-migration'
 import { readWindowsUserEnvVar } from './windows-user-env'
 import { isPackagedInstallPath as isPackagedInstallPathUnderRoots } from './workspace-cwd'
 import { readWslWindowsClipboardImage } from './wsl-clipboard-image'
@@ -723,6 +724,14 @@ import { resolvePickerDefaultPath, setActiveGatewayProfile, setWslBridgeProfileS
 
 const IDENTITY_APP_NAME: string | null = applyDesktopIdentity(app)
 const USER_DATA_OVERRIDE: string | undefined = process.env.HERMES_DESKTOP_USER_DATA_DIR
+
+// Stable builds use Electron's default <appData>/<productName> folder, which the
+// rebrand moved from "Simmuse" to "Saju Rai". Carry the old state over once, before
+// anything reads userData. Isolated runs (override/suffix) and nonstable identities
+// own their own folders and must never absorb the stable install's state.
+if (!IDENTITY_APP_NAME && !USER_DATA_OVERRIDE && !process.env.HERMES_DATA_DIR_SUFFIX) {
+  migrateLegacyUserData(app.getPath('userData'))
+}
 
 if (USER_DATA_OVERRIDE || process.env.HERMES_DATA_DIR_SUFFIX) {
   const resolvedUserData: string = resolveDesktopUserData(app.getPath('userData'))
@@ -1391,7 +1400,7 @@ const BOOT_FAKE_STEP_MS = (() => {
   return Math.max(120, raw)
 })()
 
-const APP_NAME: string = IDENTITY_APP_NAME || process.env.HERMES_DESKTOP_APP_NAME || 'Simmuse'
+const APP_NAME: string = IDENTITY_APP_NAME || process.env.HERMES_DESKTOP_APP_NAME || 'Saju Rai'
 const HUD_WINDOW_TITLE = `${APP_NAME} HUD`
 const TITLEBAR_HEIGHT = 34
 const MACOS_TRAFFIC_LIGHTS_HEIGHT = 14

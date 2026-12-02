@@ -86,8 +86,8 @@ async function stampExeIdentity(
   const options = {
     icon,
     'version-string': {
-      ProductName: 'Simmuse',
-      FileDescription: 'Simmuse',
+      ProductName: 'Saju Rai',
+      FileDescription: 'Saju Rai',
       CompanyName: 'Nous Research',
       LegalCopyright: 'Copyright (c) 2026 Nous Research'
     }

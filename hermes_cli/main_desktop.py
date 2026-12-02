@@ -159,17 +159,17 @@ def _desktop_packaged_executable_in(release_dir: Path) -> Optional[Path]:
     stage-and-swap staging dir (#86443).
     """
     if sys.platform == "darwin":
-        # The bundle holds one executable, named after the product (Simmuse, formerly Hermes).
+        # The bundle holds one executable, named after the product (Saju Rai, formerly Simmuse and Hermes).
         candidates = list(release_dir.glob("mac*/*.app/Contents/MacOS/*"))
     elif sys.platform == "win32":
         candidates = [
             release_dir / d / n
             for d in ("win-unpacked", "win-ia32-unpacked", "win-arm64-unpacked")
-            for n in ("Simmuse.exe", "Hermes.exe")
+            for n in ("Saju Rai.exe", "Simmuse.exe", "Hermes.exe")
         ]
     else:
         candidates = [
-            release_dir / d / n for d in ("linux-unpacked", "linux-arm64-unpacked") for n in ("hermes", "Simmuse")
+            release_dir / d / n for d in ("linux-unpacked", "linux-arm64-unpacked") for n in ("hermes", "Saju Rai", "Simmuse")
         ]
 
     existing = [p for p in candidates if p.exists()]
@@ -975,7 +975,7 @@ def _running_macos_app_bundles() -> set[Path]:
     bundles: set[Path] = set()
     for proc in psutil.process_iter(["exe"]):
         exe = proc.info.get("exe") or ""
-        if exe.endswith(("/Contents/MacOS/Simmuse", "/Contents/MacOS/Hermes")):
+        if exe.endswith(("/Contents/MacOS/Saju Rai", "/Contents/MacOS/Simmuse", "/Contents/MacOS/Hermes")):
             bundles.add(Path(exe).resolve().parents[2])
     return bundles
 

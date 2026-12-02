@@ -1,6 +1,6 @@
 // The desktop product identity — THE single source for every name-shaped
-// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "Simmuse
-// Light", the remote-only client; everything else is full "Simmuse".
+// value a variant owns. HERMES_DESKTOP_VARIANT=light builds "Saju Rai
+// Light", the remote-only client; everything else is full "Saju Rai".
 //
 // Consumed at build time by electron-builder.config.cjs (packaging
 // identity). electron/product-identity.ts is the typed runtime accessor.
@@ -9,16 +9,16 @@
 'use strict'
 
 const variants = {
-  '': { display: 'Simmuse', kebab: 'simmuse', pascal: 'Simmuse' },
+  '': { display: 'Saju Rai', kebab: 'simmuse', pascal: 'SajuRai' },
   light: {
-    display: 'Simmuse Light',
+    display: 'Saju Rai Light',
     kebab: 'simmuse-light',
-    pascal: 'SimmuseLight'
+    pascal: 'SajuRaiLight'
   },
   bundled: {
-    display: 'Simmuse Agent',
+    display: 'Saju Rai Agent',
     kebab: 'simmuse-bundled',
-    pascal: 'SimmuseBundled'
+    pascal: 'SajuRaiBundled'
   }
 }
 
