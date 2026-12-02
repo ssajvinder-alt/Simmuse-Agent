@@ -133,7 +133,7 @@ class GraphClient:
     def close(self) -> None:
         self._http.close()
 
-    def __enter__(self) -> "GraphClient":
+    def __enter__(self) -> GraphClient:
         return self
 
     def __exit__(self, *exc: object) -> None:

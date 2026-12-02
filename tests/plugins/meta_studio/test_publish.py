@@ -8,8 +8,7 @@ import pytest
 
 from plugins.meta_studio import media, publisher, store
 from plugins.meta_studio.graph import GraphError, RateLimited
-from tests.plugins.conftest_meta_studio import meta  # noqa: F401  (fixture)
-from tests.plugins.meta_studio_fakes import graph_error
+from tests.plugins.meta_studio.fakes import graph_error
 
 IMG = "https://cdn.example.com/a.jpg"
 VID = "https://cdn.example.com/a.mp4"

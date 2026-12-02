@@ -11,13 +11,12 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from plugins.meta_studio import inbox, media, publisher, store
-from tests.plugins.conftest_meta_studio import meta  # noqa: F401  (fixture)
-from tests.plugins.meta_studio_fakes import graph_error
+from tests.plugins.meta_studio.fakes import graph_error
 
 
 @pytest.fixture
 def client(meta):
-    path = Path(__file__).parents[2] / "plugins" / "meta_studio" / "dashboard" / "plugin_api.py"
+    path = Path(__file__).parents[3] / "plugins" / "meta_studio" / "dashboard" / "plugin_api.py"
     spec = importlib.util.spec_from_file_location("meta_studio_plugin_api", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

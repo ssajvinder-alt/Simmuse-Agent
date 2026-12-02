@@ -12,7 +12,6 @@ import pytest
 
 from plugins.meta_studio import accounts, config, insights, media, publisher, store, tools
 from plugins.meta_studio.graph import GraphError
-from tests.plugins.conftest_meta_studio import meta  # noqa: F401  (fixture)
 
 REDIRECT = "https://example.com/meta/callback"
 

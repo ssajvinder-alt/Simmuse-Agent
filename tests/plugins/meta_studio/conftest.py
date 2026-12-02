@@ -1,11 +1,11 @@
-"""Fixtures for the meta_studio tests (imported by name from each test module)."""
+"""Fixtures for the meta_studio tests."""
 
 from __future__ import annotations
 
 import pytest
 
 from plugins.meta_studio import graph
-from tests.plugins.meta_studio_fakes import FakeMeta
+from tests.plugins.meta_studio.fakes import FakeMeta
 
 PAGE = {"id": "P1", "name": "Acme", "access_token": "page-token-1",
         "instagram_business_account": {"id": "IG1", "username": "acme"}}

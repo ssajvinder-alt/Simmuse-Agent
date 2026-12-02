@@ -144,7 +144,7 @@ def _publish_instagram(client: GraphClient, account: dict, post: dict, items: li
     if quota.get("quota_usage", 0) >= total:
         raise RateLimited("Instagram's 24-hour publishing quota is used up.", RATE_LIMIT_RETRY_S)
     urls = _urls(items)
-    key = lambda item, url: {"video_url" if item["kind"] == "video" else "image_url": url}  # noqa: E731
+    key = lambda item, url: {"video_url" if item["kind"] == "video" else "image_url": url}
     kind = post["kind"]
     if kind == "carousel":
         children = [client.post(f"{ig}/media", is_carousel_item="true", **key(i, u))["id"] for i, u in zip(items, urls)]

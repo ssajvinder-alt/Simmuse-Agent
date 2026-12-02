@@ -9,8 +9,7 @@ import pytest
 
 from plugins.meta_studio import graph
 from plugins.meta_studio.graph import AuthError, GraphClient, GraphError, RateLimited
-from tests.plugins.conftest_meta_studio import meta  # noqa: F401  (fixture)
-from tests.plugins.meta_studio_fakes import graph_error, usage_header
+from tests.plugins.meta_studio.fakes import graph_error, usage_header
 
 
 def _client(sleeps=None, **kw):

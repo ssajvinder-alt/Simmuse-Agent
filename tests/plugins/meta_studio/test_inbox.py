@@ -4,14 +4,13 @@ from __future__ import annotations
 
 import json
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
 from plugins.meta_studio import inbox, store, tools
-from tests.plugins.conftest_meta_studio import meta  # noqa: F401  (fixture)
 
-NOW = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+NOW = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S+0000")
 
 
 @pytest.fixture
