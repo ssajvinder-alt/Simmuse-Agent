@@ -1,0 +1,26 @@
+name: meta_studio
+version: 0.1.0
+description: "Manage Instagram Business and Facebook Pages through the official Meta Graph API: schedule posts, reels and stories, media library, comment and DM inbox with human approval before any reply is sent, insights. Official API only; no scraping, no fake engagement."
+author: Saju Rai
+kind: standalone
+requires_env:
+  - META_APP_ID
+  - META_APP_SECRET
+optional_env:
+  - META_USER_ACCESS_TOKEN
+provides_tools:
+  - meta_studio_status
+  - meta_studio_posts
+  - meta_studio_media
+  - meta_studio_inbox
+  - meta_studio_insights
+config_keys:
+  - meta_studio.graph_version
+  - meta_studio.scopes
+  - meta_studio.oauth_redirect_uri
+  - meta_studio.post_approval
+  - meta_studio.max_publishes_per_day
+  - meta_studio.max_replies_per_hour
+  - meta_studio.dm_window_hours
+  - meta_studio.media_public_base_url
+  - meta_studio.insights
