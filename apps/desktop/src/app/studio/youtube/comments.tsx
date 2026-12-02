@@ -127,6 +127,7 @@ function ThreadRow({ onDrafted, text: y, thread }: { onDrafted: () => void; text
 
 export function Comments({ text: y }: { text: YouTubeText }) {
   const invalidate = useInvalidate()
+
   const queue = useYT(['replies', 'pending'], async () => {
     const [pending, failed] = await Promise.all([getReplies('pending'), getReplies('failed')])
 

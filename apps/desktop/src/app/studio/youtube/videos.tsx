@@ -18,7 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea'
 import { notify } from '@/store/notifications'
 
-import { getUploads, getVideos, YOUTUBE_KEY, resumeUpload, setThumbnailFromPath, startUpload, updateVideo } from './api'
+import { getUploads, getVideos, resumeUpload, setThumbnailFromPath, startUpload, updateVideo, YOUTUBE_KEY } from './api'
 import { formatCount, formatDuration, localToRfc3339, parseTags, rfc3339ToLocal } from './format'
 import { fill, type YouTubeText } from './i18n'
 import { attempt, ErrorLine, Pill, SectionTitle, useInvalidate, useScope, useYT } from './shared'

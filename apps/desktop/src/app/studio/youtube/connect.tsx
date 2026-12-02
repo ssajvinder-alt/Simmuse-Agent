@@ -116,12 +116,12 @@ export function DisconnectButton({ onChanged, text: y }: { onChanged: () => void
       <ConfirmDialog
         confirmLabel={y.connect.disconnect}
         description={y.connect.disconnectConfirm}
+        destructive
+        onClose={() => setOpen(false)}
         onConfirm={async () => {
           await disconnect()
           onChanged()
         }}
-        destructive
-        onClose={() => setOpen(false)}
         open={open}
         title={y.connect.disconnect}
       />
