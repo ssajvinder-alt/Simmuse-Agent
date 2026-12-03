@@ -140,12 +140,19 @@ jobs:
             echo "::notice::macOS signing secrets not set: building unsigned."
           fi
 
+      # The HUD helper links X11 and some Python extras compile native code.
+      - name: Install Linux build libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libx11-dev libxtst-dev libxi-dev cmake
+
       # A build can fail for reasons that have nothing to do with the code (a dropped
       # download, a flaky runner). Try twice from a clean output folder before giving up.
       - name: Build installers (macOS, Linux)
         if: runner.os != 'Windows'
         shell: bash
         env:
+          # python-olm's vendored CMake file predates CMake 4, which the runners now ship.
+          CMAKE_POLICY_VERSION_MINIMUM: '3.5'
           SIGN_ARG: ${{ steps.signing.outputs.sign }}
           CSC_LINK: ${{ secrets.CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
