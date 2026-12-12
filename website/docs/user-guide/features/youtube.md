@@ -79,7 +79,7 @@ The page uses the plugin's router under `/api/plugins/youtube/`: `status`, `setu
 | Symptom | Fix |
 |---|---|
 | "Google rejected the saved sign-in" | The token was revoked or expired (test-mode projects expire refresh tokens after 7 days). Sign in again. |
-| "Google returned no refresh token" | Remove the app at <https://myaccount.google.com/permissions> and sign in again. |
+| "Google returned no refresh token" | Remove the app at [myaccount.google.com/permissions](https://myaccount.google.com/permissions) and sign in again. |
 | `access_denied` on sign-in | Add your Google account as a test user on the consent screen. |
 | Agent has no YouTube tools | `hermes plugins enable youtube`, save the OAuth client, then start a new session. |
 | Analytics empty | Analytics lags about two days; very small channels return sparse data. |
