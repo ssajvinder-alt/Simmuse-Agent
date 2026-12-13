@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saju Rai: the AI agent that grows with you</title>
+<meta name="claude:search" content="Promotional landing page for Saju Rai, a self-hosted open-source AI agent. It shows the pitch, feature cards, an install command and a download link, plus copy buttons for ready-made social posts. Dark gradient hero, clean cards. Similar to a product launch page or open-source project homepage.">
+<style>
+:root{--bg:#0f1115;--fg:#eef0f3;--muted:#9aa3b0;--line:#272b33;--accent:#6b8cff;--card:#171a20}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0f1115,#1d2a5c);padding:72px 20px 56px}
+.w{max-width:760px;margin:0 auto}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);letter-spacing:-.02em;margin:0 0 8px}
+.tag{font-size:1.3rem;color:#b9c6ff;margin:0 0 18px}
+.lead{color:#cfd5e2;margin:0 0 28px}
+a.btn{display:inline-block;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg);margin:0 8px 8px 0}
+a.btn.p{background:var(--accent);color:#0f1115;border-color:var(--accent)}
+section{padding:36px 20px}
+h2{font-size:1.3rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{font-size:1rem;margin:0 0 6px}.card p{margin:0;color:var(--muted);font-size:.95rem}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.85rem;white-space:pre-wrap;word-break:break-all}
+button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;margin-bottom:10px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.post p{margin:0 0 10px;color:var(--muted);white-space:pre-wrap}
+footer{color:var(--muted);font-size:.9rem;padding:24px 20px 48px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Saju Rai</h1>
+<p class="tag">The AI agent that grows with you.</p>
+<p class="lead">A self-hosted personal AI agent for your terminal, desktop app and chat apps. It remembers across sessions, writes its own skills and runs scheduled jobs. Works with any model provider.</p>
+<a class="btn p" href="https://github.com/ssajvinder-alt/Simmuse-Agent/releases">Download</a>
+<a class="btn" href="https://github.com/ssajvinder-alt/Simmuse-Agent">Source on GitHub</a>
+</div></header>
+<section><div class="w">
+<div class="grid">
+<div class="card"><h3>Remembers</h3><p>Memory and search across past conversations.</p></div>
+<div class="card"><h3>Learns skills</h3><p>Turns hard tasks into reusable skills.</p></div>
+<div class="card"><h3>Scheduled jobs</h3><p>Daily reports and backups in plain language.</p></div>
+<div class="card"><h3>Everywhere</h3><p>CLI, terminal UI, desktop, Telegram, Discord, Slack.</p></div>
+<div class="card"><h3>Any model</h3><p>OpenRouter, OpenAI or your own endpoint.</p></div>
+<div class="card"><h3>Self-hosted</h3><p>Laptop, a $5 VPS or serverless.</p></div>
+</div></div></section>
+<section><div class="w"><h2>Install (Linux and macOS)</h2>
+<pre>curl -fsSL https://raw.githubusercontent.com/ssajvinder-alt/Simmuse-Agent/main/scripts/install.sh | HERMES_REPO_URL=https://github.com/ssajvinder-alt/Simmuse-Agent.git bash</pre>
+<p style="color:var(--muted)">Early pre-release. Builds are unsigned, so macOS and Windows warn on first launch.</p></div></section>
+<section><div class="w"><h2>Share it</h2>
+<div class="post"><p id="p1">Saju Rai: an open-source AI agent that remembers across sessions, writes its own skills and runs scheduled jobs. Use it from your terminal, desktop app or Telegram/Discord/Slack. Self-hosted, any model. Early pre-release, feedback welcome. https://github.com/ssajvinder-alt/Simmuse-Agent #AIagents #selfhosted #opensource</p><button data-t="p1">Copy for X / Bluesky</button></div>
+<div class="post"><p id="p2">I've been building Saju Rai, a self-hosted personal AI agent based on Hermes Agent by Nous Research. One agent core, many front ends: CLI, desktop app and chat apps. It keeps memory, creates reusable skills and runs scheduled jobs described in plain language. Early pre-release; feedback welcome. https://github.com/ssajvinder-alt/Simmuse-Agent</p><button data-t="p2">Copy for LinkedIn</button></div>
+</div></section>
+<footer><div class="w">Based on Hermes Agent by Nous Research.</div></footer>
+<script>
+document.querySelectorAll('button[data-t]').forEach(function(b){b.onclick=function(){
+var t=document.getElementById(b.dataset.t).textContent,o=b.textContent;
+function ok(){b.textContent='Copied';setTimeout(function(){b.textContent=o},1500)}
+try{navigator.clipboard.writeText(t).then(ok,function(){b.textContent='Select the text above'})}catch(e){b.textContent='Select the text above'}}});
+</script>
+</body>
+</html>
