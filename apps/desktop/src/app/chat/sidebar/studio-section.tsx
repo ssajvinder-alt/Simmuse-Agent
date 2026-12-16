@@ -3,7 +3,13 @@ import { memo } from 'react'
 
 import { Codicon } from '@/components/ui/codicon'
 import { DisclosureCaret } from '@/components/ui/disclosure-caret'
-import { SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar'
+import {
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem
+} from '@/components/ui/sidebar'
 import { useI18n } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { $sidebarStudioOpen, setSidebarStudioOpen } from '@/store/studio'

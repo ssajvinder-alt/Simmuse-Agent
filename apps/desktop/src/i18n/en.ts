@@ -420,7 +420,8 @@ export const en: Translations = {
     updateReadyTitle: 'Update ready',
     updateReadyMessage: count => `${count} new change${count === 1 ? '' : 's'} available.`,
     updateReadyMessageUnknown: 'A new update is available.',
-    updateReadyMessageAppInstaller: 'A new version of Saju Rai is ready. Update now and Windows will finish it for you.',
+    updateReadyMessageAppInstaller:
+      'A new version of Saju Rai is ready. Update now and Windows will finish it for you.',
     seeWhatsNew: "See what's new",
     mcp: {
       needsAuthTitle: 'MCP server needs re-authentication',
@@ -906,7 +907,8 @@ export const en: Translations = {
       deleteAction: 'Remove saved item',
       otpField: 'Authenticator key',
       otpPlaceholder: 'Base32 secret or otpauth:// link',
-      otpHint: 'The "setup key" the site shows when you enable 2FA. With it saved, Saju Rai generates the codes itself.',
+      otpHint:
+        'The "setup key" the site shows when you enable 2FA. With it saved, Saju Rai generates the codes itself.',
       twoFactorBadge: '2FA auto',
       deleteTitle: 'Delete this item?',
       deleteDescription: label => `"${label}" will be removed. This cannot be undone.`,
@@ -2827,7 +2829,8 @@ export const en: Translations = {
       menuItem: 'Connect to a remote host…',
       badge: (host: string) => `Runs on ${host}`,
       title: (profile: string) => `Connect ${profile} to a remote host`,
-      description: 'Sessions in this profile will run on the remote Saju Rai you point it at, instead of this computer.',
+      description:
+        'Sessions in this profile will run on the remote Saju Rai you point it at, instead of this computer.',
       urlLabel: 'Remote address',
       urlPlaceholder: 'https://hermes.example.com',
       urlInvalid: 'Enter a full address starting with http:// or https://',
@@ -3729,7 +3732,8 @@ export const en: Translations = {
     copyFullLog: 'Copy full changelog',
     manualTitle: 'Update from your terminal',
     manualUnavailableTitle: "Can't update from here",
-    manualBody: 'You installed Saju Rai from the command line, so updates run there too. Paste this into your terminal:',
+    manualBody:
+      'You installed Saju Rai from the command line, so updates run there too. Paste this into your terminal:',
     manualBodyBackend: 'The Saju Rai backend is managed outside this app. Run this on the server that hosts it:',
     manualPickedUp: 'Saju Rai will pick up the new version next time you launch it.',
     manualPickedUpBackend: 'The backend picks up the new version after the update completes.',
@@ -3870,7 +3874,8 @@ export const en: Translations = {
     bundledLocalDesc: 'Use the Saju Rai runtime included with this app — the bundled backend is the local install.',
     localStartUnavailable: 'Local installation could not start. Restart Saju Rai Desktop and try again.',
     remoteSetupTitle: 'Connect to existing Saju Rai',
-    remoteSetupDesc: 'Enter your gateway URL. Saju Rai Desktop will detect whether it needs a token or browser sign-in.',
+    remoteSetupDesc:
+      'Enter your gateway URL. Saju Rai Desktop will detect whether it needs a token or browser sign-in.',
     remoteUrlTitle: 'Gateway URL',
     remoteUrlDesc: 'Use the base URL of the Saju Rai gateway, including https:// when remote.',
     remoteUrlPlaceholder: 'https://gateway.example.com/hermes',

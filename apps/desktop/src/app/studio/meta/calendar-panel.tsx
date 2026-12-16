@@ -22,15 +22,32 @@ const TONE_CLASS: Record<Tone, string> = {
 const KINDS: readonly PostKind[] = ['post', 'reel', 'story', 'carousel']
 
 const whenLabel = (post: MetaPost) =>
-  post.scheduled_at ? new Date(post.scheduled_at * 1000).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''
+  post.scheduled_at
+    ? new Date(post.scheduled_at * 1000).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })
+    : ''
 
 function PostRow({ post }: { post: MetaPost }) {
   const { invalidate } = useMetaKeys()
   const done = () => void invalidate()
 
-  const approve = useMutation({ mutationFn: () => metaApi.approvePost(post.id), onSuccess: done, onError: e => notifyError(e, M.calendar.approve) })
-  const publish = useMutation({ mutationFn: () => metaApi.publishPost(post.id), onSuccess: done, onError: e => { notifyError(e, M.calendar.publishNow); done() } })
-  const cancel = useMutation({ mutationFn: () => metaApi.cancelPost(post.id), onSuccess: done, onError: e => notifyError(e, M.calendar.cancel) })
+  const approve = useMutation({
+    mutationFn: () => metaApi.approvePost(post.id),
+    onSuccess: done,
+    onError: e => notifyError(e, M.calendar.approve)
+  })
+  const publish = useMutation({
+    mutationFn: () => metaApi.publishPost(post.id),
+    onSuccess: done,
+    onError: e => {
+      notifyError(e, M.calendar.publishNow)
+      done()
+    }
+  })
+  const cancel = useMutation({
+    mutationFn: () => metaApi.cancelPost(post.id),
+    onSuccess: done,
+    onError: e => notifyError(e, M.calendar.cancel)
+  })
   const closed = ['published', 'cancelled', 'publishing'].includes(post.status)
 
   return (
@@ -101,14 +118,22 @@ function Composer({ media, onDone }: { media: MetaMedia[]; onDone: () => void })
       <div className="flex flex-wrap gap-2">
         <label className="flex flex-col gap-1">
           {M.calendar.platform}
-          <select className="rounded-sm bg-background px-2 py-1" onChange={e => setPlatform(e.target.value as MetaPlatform)} value={platform}>
+          <select
+            className="rounded-sm bg-background px-2 py-1"
+            onChange={e => setPlatform(e.target.value as MetaPlatform)}
+            value={platform}
+          >
             <option value="instagram">Instagram</option>
             <option value="facebook">Facebook</option>
           </select>
         </label>
         <label className="flex flex-col gap-1">
           {M.calendar.kind}
-          <select className="rounded-sm bg-background px-2 py-1" onChange={e => setKind(e.target.value as PostKind)} value={kind}>
+          <select
+            className="rounded-sm bg-background px-2 py-1"
+            onChange={e => setKind(e.target.value as PostKind)}
+            value={kind}
+          >
             {KINDS.map(k => (
               <option key={k} value={k}>
                 {k}
@@ -118,7 +143,12 @@ function Composer({ media, onDone }: { media: MetaMedia[]; onDone: () => void })
         </label>
         <label className="flex flex-col gap-1">
           {M.calendar.when}
-          <input className="rounded-sm bg-background px-2 py-1" onChange={e => setWhen(e.target.value)} type="datetime-local" value={when} />
+          <input
+            className="rounded-sm bg-background px-2 py-1"
+            onChange={e => setWhen(e.target.value)}
+            type="datetime-local"
+            value={when}
+          />
         </label>
       </div>
       <label className="flex flex-col gap-1">
@@ -126,7 +156,9 @@ function Composer({ media, onDone }: { media: MetaMedia[]; onDone: () => void })
         <Textarea onChange={e => setCaption(e.target.value)} rows={4} value={caption} />
       </label>
       <p className={cn('tabular-nums', stats.overLimit ? 'text-destructive' : 'text-(--ui-text-tertiary)')}>
-        {platform === 'instagram' ? `${stats.chars} / 2200 · ${M.calendar.hashtagsOf(stats.hashtags)}` : `${stats.chars}`}
+        {platform === 'instagram'
+          ? `${stats.chars} / 2200 · ${M.calendar.hashtagsOf(stats.hashtags)}`
+          : `${stats.chars}`}
         {stats.overLimit && ` · ${M.calendar.over}`}
       </p>
       <fieldset className="flex flex-col gap-1">
@@ -172,7 +204,9 @@ export function CalendarPanel() {
       {groups.map(group => (
         <div className="flex flex-col gap-1.5" key={group.day}>
           <h3 className="text-xs font-semibold text-foreground">
-            {group.day === 'unscheduled' ? M.calendar.unscheduled : new Date(`${group.day}T00:00`).toLocaleDateString([], { dateStyle: 'full' })}
+            {group.day === 'unscheduled'
+              ? M.calendar.unscheduled
+              : new Date(`${group.day}T00:00`).toLocaleDateString([], { dateStyle: 'full' })}
           </h3>
           <ul className="flex flex-col gap-1.5">
             {group.posts.map(post => (

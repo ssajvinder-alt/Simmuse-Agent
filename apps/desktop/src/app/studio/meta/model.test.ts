@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import { awaitingApproval, captionStats, formatCooldown, groupByDay, localInputToIso, setupGaps, statusTone } from './model'
+import {
+  awaitingApproval,
+  captionStats,
+  formatCooldown,
+  groupByDay,
+  localInputToIso,
+  setupGaps,
+  statusTone
+} from './model'
 import type { MetaPost } from './types'
 
 const post = (id: number, scheduled_at: null | number, status: MetaPost['status'] = 'scheduled'): MetaPost => ({

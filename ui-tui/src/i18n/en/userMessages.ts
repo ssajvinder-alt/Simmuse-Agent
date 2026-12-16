@@ -12,7 +12,8 @@ export const userMessagesEn = {
     details: (text: string) => `Details: ${text}`,
 
     backend: {
-      restarting: 'Saju Rai stopped unexpectedly — restarting and reopening your chat (the reply in progress was lost).',
+      restarting:
+        'Saju Rai stopped unexpectedly — restarting and reopening your chat (the reply in progress was lost).',
       restartingActivity: 'Saju Rai stopped unexpectedly · restarting…',
       connectionLost: 'Connection to Saju Rai lost — reconnecting and reopening your chat…',
       connectionLostActivity: 'connection lost · reconnecting…',
@@ -103,7 +104,8 @@ export const userMessagesEn = {
         localRuntimeUnavailable: {
           title: 'The local model server is not running',
           hint: 'Try /retry once it is up, or switch with /model.',
-          hintNoRetry: 'Start the local model server (Saju Rai desktop app, or `sajurai model` → Local models), or switch with /model.'
+          hintNoRetry:
+            'Start the local model server (Saju Rai desktop app, or `sajurai model` → Local models), or switch with /model.'
         },
         modelNotFound: {
           title: 'The model provider does not know this model',

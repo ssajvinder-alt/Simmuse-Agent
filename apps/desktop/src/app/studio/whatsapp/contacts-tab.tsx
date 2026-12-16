@@ -3,7 +3,14 @@ import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle
+} from '@/components/ui/dialog'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -70,15 +77,22 @@ export function ContactsTab() {
       ) : (
         <ul className="grid">
           {contacts.data?.items.map(contact => (
-            <li className="flex items-center gap-3 rounded px-2 py-1.5 text-xs hover:bg-(--chrome-action-hover)" key={contact.id}>
+            <li
+              className="flex items-center gap-3 rounded px-2 py-1.5 text-xs hover:bg-(--chrome-action-hover)"
+              key={contact.id}
+            >
               <span className="w-32 shrink-0 truncate font-mono text-muted-foreground">+{contact.phone}</span>
               <span className="min-w-0 flex-1 truncate text-foreground">
                 {contact.name || '—'}
-                {contact.tags.length ? <span className="ml-2 text-muted-foreground">{contact.tags.join(', ')}</span> : null}
+                {contact.tags.length ? (
+                  <span className="ml-2 text-muted-foreground">{contact.tags.join(', ')}</span>
+                ) : null}
               </span>
               <Pill tone={CONSENT_TONE[contact.consent_status]}>{S.consent[contact.consent_status]}</Pill>
               <span className="hidden w-48 truncate text-muted-foreground md:block">
-                {contact.consent_status === 'opted_in' ? C.since(formatDate(contact.consent_at), contact.consent_source) : ''}
+                {contact.consent_status === 'opted_in'
+                  ? C.since(formatDate(contact.consent_at), contact.consent_source)
+                  : ''}
               </span>
               {contact.consent_status === 'opted_in' ? (
                 <Button onClick={() => setOptingOut(contact)} size="xs" variant="text">
@@ -114,7 +128,8 @@ export function ContactsTab() {
 
 function OptInDialog({ onClose, onSaved }: { onClose: () => void; onSaved: () => unknown }) {
   const [form, setForm] = useState({ evidence: '', name: '', phone: '', source: '' })
-  const set = (key: keyof typeof form) => (e: { target: { value: string } }) => setForm(f => ({ ...f, [key]: e.target.value }))
+  const set = (key: keyof typeof form) => (e: { target: { value: string } }) =>
+    setForm(f => ({ ...f, [key]: e.target.value }))
 
   const save = useMutation({
     mutationFn: () => recordOptIn(form),
@@ -140,7 +155,12 @@ function OptInDialog({ onClose, onSaved }: { onClose: () => void; onSaved: () =>
             <Input id="wa-oi-name" onChange={set('name')} value={form.name} />
           </Field>
           <Field htmlFor="wa-oi-source" label={C.source}>
-            <Input id="wa-oi-source" onChange={set('source')} placeholder={C.consentSourcePlaceholder} value={form.source} />
+            <Input
+              id="wa-oi-source"
+              onChange={set('source')}
+              placeholder={C.consentSourcePlaceholder}
+              value={form.source}
+            />
           </Field>
           <Field htmlFor="wa-oi-evidence" label={C.evidence}>
             <Input id="wa-oi-evidence" onChange={set('evidence')} value={form.evidence} />

@@ -24,7 +24,14 @@ export function Overview({ channel, text: y }: { channel: YouTubeChannel; text: 
   )
 
   const top = useYT(['analytics', 'top', days], () =>
-    getAnalytics({ dimensions: 'video', end_date: range.end, max_results: 8, metrics: 'views,likes', sort: '-views', start_date: range.start })
+    getAnalytics({
+      dimensions: 'video',
+      end_date: range.end,
+      max_results: 8,
+      metrics: 'views,likes',
+      sort: '-views',
+      start_date: range.start
+    })
   )
 
   const sums = totals.data ? sumColumns(totals.data) : {}
@@ -53,7 +60,9 @@ export function Overview({ channel, text: y }: { channel: YouTubeChannel; text: 
           {fill(y.overview.range, days)}
         </SectionTitle>
         {totals.isPending && <PageLoader className="h-24" />}
-        {totals.isError && <ErrorLine error={totals.error} onRetry={() => void totals.refetch()} retryLabel={y.refresh} />}
+        {totals.isError && (
+          <ErrorLine error={totals.error} onRetry={() => void totals.refetch()} retryLabel={y.refresh} />
+        )}
         {totals.data && !hasData && <p className="py-3 text-xs text-muted-foreground">{y.overview.noAnalytics}</p>}
         {hasData && (
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -72,7 +81,10 @@ export function Overview({ channel, text: y }: { channel: YouTubeChannel; text: 
           <SectionTitle>{y.overview.topVideos}</SectionTitle>
           <ol className="grid gap-1 text-xs">
             {top.data.records.map(r => (
-              <li className="flex items-center gap-2 rounded px-2 py-1 hover:bg-(--chrome-action-hover)" key={String(r.video)}>
+              <li
+                className="flex items-center gap-2 rounded px-2 py-1 hover:bg-(--chrome-action-hover)"
+                key={String(r.video)}
+              >
                 <span className="min-w-0 flex-1 truncate font-mono text-(--ui-text-secondary)">{String(r.video)}</span>
                 <span className="tabular-nums">{formatCount(Number(r.views))}</span>
               </li>

@@ -51,7 +51,15 @@ export function SectionTitle({ children, actions }: { actions?: ReactNode; child
   )
 }
 
-export function ErrorLine({ error, onRetry, retryLabel }: { error: unknown; onRetry?: () => void; retryLabel: string }) {
+export function ErrorLine({
+  error,
+  onRetry,
+  retryLabel
+}: {
+  error: unknown
+  onRetry?: () => void
+  retryLabel: string
+}) {
   return (
     <div className="flex items-center gap-2 py-3 text-xs text-destructive" role="alert">
       <span className="min-w-0 flex-1">{parseError(error).message}</span>
@@ -74,8 +82,7 @@ export function Stat({ label, value }: { label: string; value: string }) {
 }
 
 export function Pill({ children, tone = 'muted' }: { children: ReactNode; tone?: 'ok' | 'muted' | 'warn' }) {
-  const color =
-    tone === 'ok' ? 'text-emerald-500' : tone === 'warn' ? 'text-amber-500' : 'text-(--ui-text-tertiary)'
+  const color = tone === 'ok' ? 'text-emerald-500' : tone === 'warn' ? 'text-amber-500' : 'text-(--ui-text-tertiary)'
 
   return (
     <span className={`rounded-full bg-(--ui-bg-quaternary) px-1.5 py-px text-[0.625rem] ${color}`}>{children}</span>

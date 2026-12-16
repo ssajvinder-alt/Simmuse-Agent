@@ -32,10 +32,22 @@ export function percent(rate: number): string {
 }
 
 export function parseList(text: string): string[] {
-  return [...new Set(text.split(/[,;\n]/).map(part => part.trim().toLowerCase()).filter(Boolean))]
+  return [
+    ...new Set(
+      text
+        .split(/[,;\n]/)
+        .map(part => part.trim().toLowerCase())
+        .filter(Boolean)
+    )
+  ]
 }
 
-export function buildSegment(input: { attrKey: string; attrValue: string; excludeTags: string; tagsAny: string }): Segment {
+export function buildSegment(input: {
+  attrKey: string
+  attrValue: string
+  excludeTags: string
+  tagsAny: string
+}): Segment {
   const segment: Segment = {}
   const any = parseList(input.tagsAny)
   const exclude = parseList(input.excludeTags)
@@ -114,7 +126,11 @@ export function formatWindow(ms: number): string {
 }
 
 /** The ways a preview can make a campaign unsafe to start, most blocking first. */
-export function startBlockers(preview: { eligible: number; missing_params: number; template_status: string }): string[] {
+export function startBlockers(preview: {
+  eligible: number
+  missing_params: number
+  template_status: string
+}): string[] {
   const blockers: string[] = []
 
   if (preview.template_status !== 'APPROVED') {

@@ -123,7 +123,8 @@ describe('gateway `error` event → error card + toast', () => {
   })
 
   it("still toasts a bare error's server sentence on screen: the card copy is generic", () => {
-    const sentence = 'Another Saju Rai process holds the auth store lock. Wait for it to finish or close it, then retry.'
+    const sentence =
+      'Another Saju Rai process holds the auth store lock. Wait for it to finish or close it, then retry.'
     const { ctx } = errorContext(sentence)
 
     handleStatusEvent({ ...ctx, isActiveEvent: true })

@@ -438,9 +438,7 @@ export function DesktopOnboardingOverlay({
             : 'motion-pop overflow-hidden rounded-2xl border border-(--ui-stroke-secondary) bg-(--ui-chat-bubble-background) shadow-(--elev-4)',
           // Bare confirm screen orchestrates its own per-element exit; the
           // carded states use the simple lift/blur dissolve.
-          leaving && !bare
-            ? '-translate-y-1 scale-[0.985] opacity-0'
-            : 'translate-y-0 scale-100 opacity-100'
+          leaving && !bare ? '-translate-y-1 scale-[0.985] opacity-0' : 'translate-y-0 scale-100 opacity-100'
         )}
       >
         {showPicker || !ready ? <Header /> : null}

@@ -68,7 +68,10 @@ export function MetaStudioPage() {
       </header>
 
       {connected && status.data && status.data.cooldown_seconds > 0 && (
-        <p className="mx-4 rounded-sm bg-amber-500/15 px-3 py-1.5 text-xs text-amber-700 dark:text-amber-300" role="status">
+        <p
+          className="mx-4 rounded-sm bg-amber-500/15 px-3 py-1.5 text-xs text-amber-700 dark:text-amber-300"
+          role="status"
+        >
           {M.cooldown(formatCooldown(status.data.cooldown_seconds))}
         </p>
       )}

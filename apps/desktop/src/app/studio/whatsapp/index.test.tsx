@@ -101,7 +101,18 @@ describe('WhatsApp Studio', () => {
     fireEvent.change(screen.getByLabelText('Where did these contacts agree?'), { target: { value: 'web form' } })
     expect((run as HTMLButtonElement).disabled).toBe(false)
 
-    route({ 'POST /contacts/import': { blocked_opted_out: 0, created: 1, duplicates: 0, invalid: [], no_consent: 0, opted_in: 1, total_rows: 1, updated: 0 } })
+    route({
+      'POST /contacts/import': {
+        blocked_opted_out: 0,
+        created: 1,
+        duplicates: 0,
+        invalid: [],
+        no_consent: 0,
+        opted_in: 1,
+        total_rows: 1,
+        updated: 0
+      }
+    })
     fireEvent.click(run)
     await waitFor(() =>
       expect(rest).toHaveBeenCalledWith(

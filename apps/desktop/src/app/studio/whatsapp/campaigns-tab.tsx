@@ -72,7 +72,11 @@ export function CampaignsTab() {
           {campaigns.data?.map(c => (
             <li className="rounded px-2 py-2 text-xs hover:bg-(--chrome-action-hover)" key={c.id}>
               <div className="flex flex-wrap items-center gap-2">
-                <button className="font-medium text-foreground hover:underline" onClick={() => setOpenId(openId === c.id ? null : c.id)} type="button">
+                <button
+                  className="font-medium text-foreground hover:underline"
+                  onClick={() => setOpenId(openId === c.id ? null : c.id)}
+                  type="button"
+                >
                   {c.name}
                 </button>
                 <span className="text-muted-foreground">{c.template_name}</span>
@@ -127,7 +131,11 @@ export function CampaignsTab() {
 }
 
 function CampaignStatsPanel({ id }: { id: number }) {
-  const detail = useQuery({ queryFn: () => getCampaign(id), queryKey: ['wa-studio', 'campaign', id], refetchInterval: 10_000 })
+  const detail = useQuery({
+    queryFn: () => getCampaign(id),
+    queryKey: ['wa-studio', 'campaign', id],
+    refetchInterval: 10_000
+  })
   const s = detail.data?.stats
 
   if (!s) {
@@ -147,7 +155,11 @@ function CampaignStatsPanel({ id }: { id: number }) {
         <Stat label={C.stats.skipped} value={s.skipped} />
       </div>
       {Object.keys(s.errors).length ? (
-        <p className="text-muted-foreground">{Object.entries(s.errors).map(([code, n]) => `${code}: ${n}`).join(' · ')}</p>
+        <p className="text-muted-foreground">
+          {Object.entries(s.errors)
+            .map(([code, n]) => `${code}: ${n}`)
+            .join(' · ')}
+        </p>
       ) : null}
     </div>
   )
@@ -174,7 +186,10 @@ function CampaignDialog({ onClose, onSaved }: { onClose: () => void; onSaved: ()
     language: chosen?.language ?? 'en',
     list_id: listId === EVERYONE ? null : Number(listId),
     name,
-    params: paramsText.split('\n').map(line => line.trim()).filter(Boolean),
+    params: paramsText
+      .split('\n')
+      .map(line => line.trim())
+      .filter(Boolean),
     segment: buildSegment({ attrKey, attrValue, excludeTags, tagsAny }),
     template_name: chosen?.name ?? ''
   })
@@ -208,7 +223,13 @@ function CampaignDialog({ onClose, onSaved }: { onClose: () => void; onSaved: ()
           </Field>
           <Field htmlFor="wa-c-tpl" label={C.template}>
             {approved.length ? (
-              <Select onValueChange={v => { setTemplateKey(v); setPreview(null) }} value={templateKey}>
+              <Select
+                onValueChange={v => {
+                  setTemplateKey(v)
+                  setPreview(null)
+                }}
+                value={templateKey}
+              >
                 <SelectTrigger className="h-9" id="wa-c-tpl">
                   <SelectValue />
                 </SelectTrigger>
@@ -225,7 +246,13 @@ function CampaignDialog({ onClose, onSaved }: { onClose: () => void; onSaved: ()
             )}
           </Field>
           <Field htmlFor="wa-c-list" label={`${C.audience}: ${C.list}`}>
-            <Select onValueChange={v => { setListId(v); setPreview(null) }} value={listId}>
+            <Select
+              onValueChange={v => {
+                setListId(v)
+                setPreview(null)
+              }}
+              value={listId}
+            >
               <SelectTrigger className="h-9" id="wa-c-list">
                 <SelectValue />
               </SelectTrigger>
@@ -241,20 +268,56 @@ function CampaignDialog({ onClose, onSaved }: { onClose: () => void; onSaved: ()
           </Field>
           <div className="grid items-start gap-3 sm:grid-cols-2">
             <Field htmlFor="wa-c-any" label={C.tagsAny}>
-              <Input id="wa-c-any" onChange={e => { setTagsAny(e.target.value); setPreview(null) }} value={tagsAny} />
+              <Input
+                id="wa-c-any"
+                onChange={e => {
+                  setTagsAny(e.target.value)
+                  setPreview(null)
+                }}
+                value={tagsAny}
+              />
             </Field>
             <Field htmlFor="wa-c-ex" label={C.excludeTags}>
-              <Input id="wa-c-ex" onChange={e => { setExcludeTags(e.target.value); setPreview(null) }} value={excludeTags} />
+              <Input
+                id="wa-c-ex"
+                onChange={e => {
+                  setExcludeTags(e.target.value)
+                  setPreview(null)
+                }}
+                value={excludeTags}
+              />
             </Field>
             <Field htmlFor="wa-c-ak" label={C.attrKey}>
-              <Input id="wa-c-ak" onChange={e => { setAttrKey(e.target.value); setPreview(null) }} value={attrKey} />
+              <Input
+                id="wa-c-ak"
+                onChange={e => {
+                  setAttrKey(e.target.value)
+                  setPreview(null)
+                }}
+                value={attrKey}
+              />
             </Field>
             <Field htmlFor="wa-c-av" label={C.attrValue}>
-              <Input id="wa-c-av" onChange={e => { setAttrValue(e.target.value); setPreview(null) }} value={attrValue} />
+              <Input
+                id="wa-c-av"
+                onChange={e => {
+                  setAttrValue(e.target.value)
+                  setPreview(null)
+                }}
+                value={attrValue}
+              />
             </Field>
           </div>
           <Field htmlFor="wa-c-params" label={C.params}>
-            <Textarea className="h-16 font-mono text-xs" id="wa-c-params" onChange={e => { setParamsText(e.target.value); setPreview(null) }} value={paramsText} />
+            <Textarea
+              className="h-16 font-mono text-xs"
+              id="wa-c-params"
+              onChange={e => {
+                setParamsText(e.target.value)
+                setPreview(null)
+              }}
+              value={paramsText}
+            />
           </Field>
           {preview ? (
             <div className="grid gap-1.5">
@@ -286,7 +349,10 @@ function CampaignDialog({ onClose, onSaved }: { onClose: () => void; onSaved: ()
           <Button disabled={!chosen || run.isPending} onClick={() => run.mutate()} variant="outline">
             {C.preview}
           </Button>
-          <Button disabled={!preview || blockers.length > 0 || !name.trim() || save.isPending} onClick={() => save.mutate()}>
+          <Button
+            disabled={!preview || blockers.length > 0 || !name.trim() || save.isPending}
+            onClick={() => save.mutate()}
+          >
             {C.saveDraft}
           </Button>
         </DialogFooter>

@@ -4,7 +4,8 @@ export const frOnboarding: TranslationOverrides['onboarding'] = {
   headerTitle: 'Configurons Saju Rai pour vous',
   headerDesc:
     'Connectez un fournisseur de modèles pour commencer à discuter. La plupart des options nécessitent un clic.',
-  preparingInstall: "Saju Rai finalise l'installation. Cela prend généralement moins d'une minute au premier lancement.",
+  preparingInstall:
+    "Saju Rai finalise l'installation. Cela prend généralement moins d'une minute au premier lancement.",
   starting: 'Démarrage de Saju Rai…',
   setupSlowTitle: 'La configuration prend plus de temps que d’habitude.',
   setupSlowBody: 'Saju Rai est toujours en cours de démarrage en arrière-plan.',

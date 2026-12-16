@@ -44,7 +44,7 @@ describe('24-hour window', () => {
   const now = Date.UTC(2026, 0, 2, 12, 0, 0)
   const inboundAt = (hoursAgo: number) => (now - hoursAgo * 3600_000) / 1000
 
-  it('counts down from the contact\'s last message and closes at 24h', () => {
+  it("counts down from the contact's last message and closes at 24h", () => {
     expect(formatWindow(windowRemainingMs(inboundAt(1), now))).toBe('23h 0m')
     expect(windowRemainingMs(inboundAt(24), now)).toBe(0)
     expect(windowRemainingMs(inboundAt(30), now)).toBe(0)
@@ -58,7 +58,9 @@ describe('24-hour window', () => {
 
 describe('campaign helpers', () => {
   it('builds a segment from form text and omits empty parts', () => {
-    expect(buildSegment({ attrKey: 'city', attrValue: 'Delhi', excludeTags: 'Snooze; test', tagsAny: ' VIP, vip ,' })).toEqual({
+    expect(
+      buildSegment({ attrKey: 'city', attrValue: 'Delhi', excludeTags: 'Snooze; test', tagsAny: ' VIP, vip ,' })
+    ).toEqual({
       attrs: { city: 'Delhi' },
       exclude_tags: ['snooze', 'test'],
       tags_any: ['vip']

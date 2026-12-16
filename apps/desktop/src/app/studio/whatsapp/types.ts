@@ -1,6 +1,7 @@
 export type ConsentStatus = 'none' | 'opted_in' | 'opted_out'
 
-export type TemplateStatus = 'APPROVED' | 'DISABLED' | 'DRAFT' | 'FLAGGED' | 'IN_APPEAL' | 'PAUSED' | 'PENDING' | 'REJECTED'
+export type TemplateStatus =
+  'APPROVED' | 'DISABLED' | 'DRAFT' | 'FLAGGED' | 'IN_APPEAL' | 'PAUSED' | 'PENDING' | 'REJECTED'
 
 export type CampaignStatus = 'cancelled' | 'completed' | 'draft' | 'paused' | 'running' | 'scheduled'
 

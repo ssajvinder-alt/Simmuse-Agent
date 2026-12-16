@@ -57,7 +57,10 @@ export function TemplatesTab() {
             const body = t.components.find(c => c.type === 'BODY')?.text ?? ''
 
             return (
-              <li className="grid gap-1 rounded px-2 py-2 text-xs hover:bg-(--chrome-action-hover)" key={`${t.name}/${t.language}`}>
+              <li
+                className="grid gap-1 rounded px-2 py-2 text-xs hover:bg-(--chrome-action-hover)"
+                key={`${t.name}/${t.language}`}
+              >
                 <div className="flex items-center gap-2">
                   <span className="font-medium text-foreground">{t.name}</span>
                   <span className="text-muted-foreground">
@@ -88,7 +91,15 @@ export function TemplatesTab() {
   )
 }
 
-const EMPTY: TemplateDraft = { body: '', category: 'MARKETING', footer: '', header: '', language: 'en', name: '', submit: false }
+const EMPTY: TemplateDraft = {
+  body: '',
+  category: 'MARKETING',
+  footer: '',
+  header: '',
+  language: 'en',
+  name: '',
+  submit: false
+}
 
 function CreateTemplateDialog({ onClose, onSaved }: { onClose: () => void; onSaved: () => unknown }) {
   const [form, setForm] = useState<TemplateDraft>(EMPTY)

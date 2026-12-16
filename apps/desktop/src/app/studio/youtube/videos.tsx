@@ -26,7 +26,15 @@ import type { UploadJob, VideosPage, YouTubeVideo } from './types'
 
 const PRIVACY = ['private', 'unlisted', 'public'] as const
 
-function PrivacySelect({ onChange, text: y, value }: { onChange: (v: string) => void; text: YouTubeText; value: string }) {
+function PrivacySelect({
+  onChange,
+  text: y,
+  value
+}: {
+  onChange: (v: string) => void
+  text: YouTubeText
+  value: string
+}) {
   return (
     <Select onValueChange={onChange} value={value}>
       <SelectTrigger>
@@ -247,7 +255,9 @@ function UploadRow({ job, text: y }: { job: UploadJob; text: YouTubeText }) {
     <li className="flex items-center gap-2 py-1 text-xs">
       <span className="min-w-0 flex-1 truncate">{job.title}</span>
       {job.status === 'uploading' && <span className="tabular-nums text-muted-foreground">{pct}%</span>}
-      <Pill tone={job.status === 'done' ? 'ok' : job.status === 'failed' ? 'warn' : 'muted'}>{y.videos.status[job.status]}</Pill>
+      <Pill tone={job.status === 'done' ? 'ok' : job.status === 'failed' ? 'warn' : 'muted'}>
+        {y.videos.status[job.status]}
+      </Pill>
       {job.status === 'failed' && (
         <Button
           onClick={async () => {
@@ -322,8 +332,12 @@ export function Videos({ text: y }: { text: YouTubeText }) {
               <div className="flex items-center gap-2 text-[0.65rem] text-(--ui-text-tertiary)">
                 <span>{formatCount(video.stats.viewCount ?? 0)} views</span>
                 <span>{formatDuration(video.duration)}</span>
-                <Pill tone={video.privacy_status === 'public' ? 'ok' : 'muted'}>{y.videos.privacyOptions[video.privacy_status as (typeof PRIVACY)[number]] ?? video.privacy_status}</Pill>
-                {video.publish_at && <span>{fill(y.videos.scheduledFor, new Date(video.publish_at).toLocaleString())}</span>}
+                <Pill tone={video.privacy_status === 'public' ? 'ok' : 'muted'}>
+                  {y.videos.privacyOptions[video.privacy_status as (typeof PRIVACY)[number]] ?? video.privacy_status}
+                </Pill>
+                {video.publish_at && (
+                  <span>{fill(y.videos.scheduledFor, new Date(video.publish_at).toLocaleString())}</span>
+                )}
               </div>
             </div>
             <Button onClick={() => setEditing(video)} size="xs" variant="outline">
@@ -334,7 +348,13 @@ export function Videos({ text: y }: { text: YouTubeText }) {
       </ul>
 
       {page.hasNextPage && (
-        <Button className="justify-self-start" disabled={page.isFetchingNextPage} onClick={() => void page.fetchNextPage()} size="sm" variant="secondary">
+        <Button
+          className="justify-self-start"
+          disabled={page.isFetchingNextPage}
+          onClick={() => void page.fetchNextPage()}
+          size="sm"
+          variant="secondary"
+        >
           {y.videos.loadMore}
         </Button>
       )}

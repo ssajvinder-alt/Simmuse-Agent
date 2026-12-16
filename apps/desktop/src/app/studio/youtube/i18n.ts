@@ -36,7 +36,8 @@ const en = {
     signedIn: 'Signed in.',
     failed: 'Sign-in did not complete',
     reauth: 'Google rejected the saved sign-in. Sign in again.',
-    enablePlugin: 'The agent tools need the plugin enabled: run "hermes plugins enable youtube" and start a new session.'
+    enablePlugin:
+      'The agent tools need the plugin enabled: run "hermes plugins enable youtube" and start a new session.'
   },
   overview: {
     subscribers: 'Subscribers',
@@ -56,7 +57,8 @@ const en = {
   videos: {
     empty: 'No uploads yet.',
     upload: 'Upload video',
-    uploadHint: 'Resumable upload from a file on the machine running Saju Rai. New uploads are private unless you pick otherwise.',
+    uploadHint:
+      'Resumable upload from a file on the machine running Saju Rai. New uploads are private unless you pick otherwise.',
     chooseFile: 'Choose file…',
     noFile: 'No file chosen',
     titleLabel: 'Title',

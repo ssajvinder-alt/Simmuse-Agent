@@ -92,7 +92,12 @@ export function Playlists({ text: y }: { text: YouTubeText }) {
           }
         }}
       >
-        <Input aria-label={y.playlists.name} onChange={e => setName(e.target.value)} placeholder={y.playlists.name} value={name} />
+        <Input
+          aria-label={y.playlists.name}
+          onChange={e => setName(e.target.value)}
+          placeholder={y.playlists.name}
+          value={name}
+        />
         <Button disabled={!name.trim()} size="sm" type="submit">
           {y.playlists.create}
         </Button>
@@ -106,7 +111,11 @@ export function Playlists({ text: y }: { text: YouTubeText }) {
         {lists.data?.playlists.map(p => (
           <li key={p.id}>
             <div className="flex items-center gap-2 rounded px-2 py-1.5 hover:bg-(--chrome-action-hover)">
-              <button className="min-w-0 flex-1 truncate text-left text-xs font-medium" onClick={() => setOpen(open === p.id ? null : p.id)} type="button">
+              <button
+                className="min-w-0 flex-1 truncate text-left text-xs font-medium"
+                onClick={() => setOpen(open === p.id ? null : p.id)}
+                type="button"
+              >
                 {p.title}
               </button>
               <Pill>{fill(y.playlists.count, p.item_count)}</Pill>

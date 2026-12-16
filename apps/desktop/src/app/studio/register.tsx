@@ -52,30 +52,32 @@ function StudioRoute({ page }: { page: StudioPage }) {
  *  batch so each area notifies once. Idempotent: same ids replace in place. */
 export function registerStudio(pages: readonly StudioPage[] = STUDIO_PAGES): () => void {
   return registry.registerMany(
-    pages.filter(page => !page.owned).flatMap((page, index) => {
-      const title = translateNow(`studio.pages.${page.id}.title`)
+    pages
+      .filter(page => !page.owned)
+      .flatMap((page, index) => {
+        const title = translateNow(`studio.pages.${page.id}.title`)
 
-      return [
-        {
-          id: `studio.${page.id}`,
-          area: ROUTES_AREA,
-          order: index,
-          title,
-          data: { path: page.path } satisfies RouteContribution,
-          render: () => <StudioRoute page={page} />
-        },
-        {
-          id: `studio.${page.id}.palette`,
-          area: PALETTE_AREA,
-          order: index,
-          data: {
+        return [
+          {
             id: `studio.${page.id}`,
-            label: `Studio: ${title}`,
-            keywords: ['studio', title.toLowerCase()],
-            run: () => requestRoute(page.path)
-          } satisfies PaletteContribution
-        }
-      ]
-    })
+            area: ROUTES_AREA,
+            order: index,
+            title,
+            data: { path: page.path } satisfies RouteContribution,
+            render: () => <StudioRoute page={page} />
+          },
+          {
+            id: `studio.${page.id}.palette`,
+            area: PALETTE_AREA,
+            order: index,
+            data: {
+              id: `studio.${page.id}`,
+              label: `Studio: ${title}`,
+              keywords: ['studio', title.toLowerCase()],
+              run: () => requestRoute(page.path)
+            } satisfies PaletteContribution
+          }
+        ]
+      })
   )
 }
