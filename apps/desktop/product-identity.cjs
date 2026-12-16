@@ -8,17 +8,58 @@
 /// <reference types="node" />
 'use strict'
 
+// The kit's brand: python -m scripts.simmuse env turns simmuse.yaml into
+// SIMMUSE_BRAND_JSON. Unset, the defaults below are today's Saju Rai names,
+// so an ordinary build is unchanged. Patterns match scripts/simmuse/config.py.
+const BRAND_DEFAULTS = Object.freeze({
+  display: 'Saju Rai',
+  kebab: 'saju-rai',
+  pascal: 'SajuRai',
+  idPrefix: 'com.sajurai',
+  cli: 'sajurai'
+})
+const BRAND_PATTERNS = {
+  display: /^[A-Za-z][A-Za-z0-9]*( [A-Za-z0-9]+){0,3}$/,
+  kebab: /^[a-z0-9]+(-[a-z0-9]+){0,3}$/,
+  pascal: /^[A-Z][A-Za-z0-9]{0,39}$/,
+  idPrefix: /^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*){1,3}$/,
+  cli: /^[a-z][a-z0-9]{1,23}$/
+}
+
+/** @param {string | undefined} raw */
+function brandFrom(raw) {
+  if (raw === undefined || raw === '') return BRAND_DEFAULTS
+  let parsed
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    throw new Error('SIMMUSE_BRAND_JSON is not JSON; make it with `python -m scripts.simmuse env`')
+  }
+  /** @type {Record<string, string>} */
+  const brand = {}
+  for (const [key, pattern] of Object.entries(BRAND_PATTERNS)) {
+    const value = parsed?.[key]
+    if (typeof value !== 'string' || !pattern.test(value)) {
+      throw new Error(`SIMMUSE_BRAND_JSON.${key} is missing or invalid; check simmuse.yaml`)
+    }
+    brand[key] = value
+  }
+  return Object.freeze(brand)
+}
+
+const brand = brandFrom(process.env.SIMMUSE_BRAND_JSON)
+
 const variants = {
-  '': { display: 'Saju Rai', kebab: 'saju-rai', pascal: 'SajuRai' },
+  '': { display: brand.display, kebab: brand.kebab, pascal: brand.pascal },
   light: {
-    display: 'Saju Rai Light',
-    kebab: 'saju-rai-light',
-    pascal: 'SajuRaiLight'
+    display: `${brand.display} Light`,
+    kebab: `${brand.kebab}-light`,
+    pascal: `${brand.pascal}Light`
   },
   bundled: {
-    display: 'Saju Rai Agent',
-    kebab: 'saju-rai-bundled',
-    pascal: 'SajuRaiBundled'
+    display: `${brand.display} Agent`,
+    kebab: `${brand.kebab}-bundled`,
+    pascal: `${brand.pascal}Bundled`
   }
 }
 
@@ -54,7 +95,7 @@ const displayName = buildCommit
 
 const kebabSuffix = buildCommit ? `-${buildCommit}` : canary ? '-canary' : ''
 const pascalSuffix = buildCommit ? `Commit${buildCommit}` : canary ? 'Canary' : ''
-const cliName = `${light ? 'sajurai-light' : 'sajurai'}${kebabSuffix}`
+const cliName = `${light ? `${brand.cli}-light` : brand.cli}${kebabSuffix}`
 if (store && (canary || buildCommit)) {
   throw new Error('Store packaging is only eligible for stable releases')
 }
@@ -66,16 +107,16 @@ const identity = {
   store,
   light,
   displayName,
-  appId: `com.sajurai.${name.kebab}${kebabSuffix}`,
+  appId: `${brand.idPrefix}.${name.kebab}${kebabSuffix}`,
   // Store and commit builds do not publish a release feed.
   channel: store || buildCommit ? null : light ? (canary ? 'light-canary' : 'light') : (canary ? 'canary' : 'latest'),
   appNamePascal: `${name.pascal}${pascalSuffix}`,
   artifactNamePascal: name.pascal,
   // The visible program file (Task Manager, shortcuts). Suffixed builds need a name of their own so
   // installs stay side by side; it is Saju Rai-branded, while `cliName` keeps the internal command name.
-  windowsExecutableName: kebabSuffix ? `${light ? 'saju-rai-light' : 'saju-rai'}${kebabSuffix}` : displayName,
+  windowsExecutableName: kebabSuffix ? `${light ? `${brand.kebab}-light` : brand.kebab}${kebabSuffix}` : displayName,
   cliName,
-  msixAppIdWithOrg: `SajuRai.${name.pascal}${pascalSuffix}`,
+  msixAppIdWithOrg: `${brand.pascal}.${name.pascal}${pascalSuffix}`,
   ...(store
     ? {
         storeMsix: {

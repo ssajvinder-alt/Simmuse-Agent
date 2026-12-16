@@ -1,0 +1,37 @@
+# simmuse.yaml: the one file that names an app built with the Simmuse kit.
+#
+# Change these values to ship your own app from this code. Then check the file:
+#   python -m scripts.simmuse validate
+# and see the exact names your installers will get:
+#   python -m scripts.simmuse names
+#
+# The values below reproduce today's Saju Rai installers exactly.
+schema: 1
+
+app:
+  # Shown to people: window title, Start menu, Dock, installer.
+  name: Saju Rai
+  # Reverse-DNS prefix that makes the app unique on each computer.
+  # The kit adds the variant after it, e.g. com.sajurai.saju-rai.
+  id: com.sajurai
+  # The terminal command, e.g. `sajurai chat`.
+  command: sajurai
+
+publisher:
+  name: Sajvinder Singh
+  contact: sajuraiteam@gmail.com
+
+updates:
+  # Where people can find new versions. Recorded for the update check;
+  # it does not change how today's installers update.
+  page: https://github.com/ssajvinder-alt/Simmuse-Agent/releases
+
+# What the app may do on a person's computer. Each one is "allow", "ask" or "off".
+# Declared here so a person can read them before installing; the kit does not
+# enforce them yet.
+permissions:
+  files: ask
+  terminal: ask
+  network: allow
+  browser: ask
+  microphone: off
