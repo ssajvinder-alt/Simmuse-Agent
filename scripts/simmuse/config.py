@@ -150,7 +150,7 @@ def load(path: Path | str = DEFAULT_PATH) -> Brand:
 
     path = Path(path)
     try:
-        text = path.read_text(encoding="utf-8")
+        text = path.read_text(encoding="utf-8-sig")
     except FileNotFoundError:
         raise ConfigError(f"no simmuse.yaml at {path}") from None
     try:
