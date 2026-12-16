@@ -2,7 +2,7 @@
   "name": "hermes",
   "productName": "Saju Rai",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.3.0",
   "description": "Native desktop shell for Saju Rai.",
   "author": "Nous Research",
   "repository": {
