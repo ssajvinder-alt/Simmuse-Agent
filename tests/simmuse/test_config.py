@@ -1,8 +1,10 @@
 """simmuse.yaml checks, and the brand handed to the desktop build."""
+
 from __future__ import annotations
 
 import copy
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -54,7 +56,11 @@ def test_new_brand_names():
     assert brand.names()["Agent app id"] == "in.example.daftar-sahayak-bundled"
     # Unlisted permissions default to ask; YAML's bare `off` is read as False.
     assert brand.permissions == {
-        "files": "ask", "terminal": "ask", "network": "ask", "browser": "ask", "microphone": "off",
+        "files": "ask",
+        "terminal": "ask",
+        "network": "ask",
+        "browser": "ask",
+        "microphone": "off",
     }
 
 
@@ -85,7 +91,10 @@ def test_missing_file(tmp_path):
 def test_cli_env_line():
     result = subprocess.run(
         [sys.executable, "-m", "scripts.simmuse", "env"],
-        cwd=ROOT, capture_output=True, text=True, check=True,
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
     )
     key, _, value = result.stdout.strip().partition("=")
     assert key == "SIMMUSE_BRAND_JSON"
@@ -95,18 +104,33 @@ def test_cli_env_line():
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
 def test_desktop_build_reads_the_brand():
     """The .cjs accepts what the Python side emits, and rejects a hand-edited bad value."""
-    script = "console.log(JSON.stringify(require('./apps/desktop/product-identity.cjs')))"
+    script = (
+        "console.log(JSON.stringify(require('./apps/desktop/product-identity.cjs')))"
+    )
     env_line = parse(GOOD).build_env()
-    base = {k: v for k, v in __import__("os").environ.items()
-            if not k.startswith(("HERMES_", "SIMMUSE_"))}
-    out = subprocess.run(["node", "-e", script], cwd=ROOT, capture_output=True, text=True,
-                         env={**base, **env_line, "HERMES_DESKTOP_VARIANT": "bundled"}, check=True)
+    base = {
+        k: v for k, v in os.environ.items() if not k.startswith(("HERMES_", "SIMMUSE_"))
+    }
+    out = subprocess.run(
+        ["node", "-e", script],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        env={**base, **env_line, "HERMES_DESKTOP_VARIANT": "bundled"},
+        check=True,
+    )
     identity = json.loads(out.stdout)
     assert identity["displayName"] == "Daftar Sahayak Agent"
     assert identity["appId"] == "in.example.daftar-sahayak-bundled"
     assert identity["cliName"] == "daftar"
 
-    bad = subprocess.run(["node", "-e", script], cwd=ROOT, capture_output=True, text=True,
-                         env={**base, "SIMMUSE_BRAND_JSON": '{"display":"x;rm -rf"}'})
+    bad = subprocess.run(
+        ["node", "-e", script],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        env={**base, "SIMMUSE_BRAND_JSON": '{"display":"x;rm -rf"}'},
+        check=False,
+    )
     assert bad.returncode != 0
     assert "SIMMUSE_BRAND_JSON.display" in bad.stderr

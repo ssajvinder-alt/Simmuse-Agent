@@ -5,6 +5,7 @@ apps/desktop/product-identity.cjs. Everything here exists to produce that
 value safely: every field is checked against the same patterns the .cjs
 checks, so a bad file fails here with a plain message, before a long build.
 """
+
 from __future__ import annotations
 
 import json
@@ -57,7 +58,11 @@ class Brand:
             "idPrefix": self.app_id,
             "cli": self.command,
         }
-        return {"SIMMUSE_BRAND_JSON": json.dumps(value, separators=(",", ":"), sort_keys=True)}
+        return {
+            "SIMMUSE_BRAND_JSON": json.dumps(
+                value, separators=(",", ":"), sort_keys=True
+            )
+        }
 
     def names(self) -> dict[str, str]:
         """What each installer is called, for a person to check before building."""
@@ -95,13 +100,19 @@ def parse(document: Any) -> Brand:
     app = _section(document, "app")
     name = _text(app, "name", "app")
     if not NAME_RE.match(name):
-        raise ConfigError("app.name must be 1 to 4 words of letters and digits, starting with a letter")
+        raise ConfigError(
+            "app.name must be 1 to 4 words of letters and digits, starting with a letter"
+        )
     app_id = _text(app, "id", "app")
     if not ID_RE.match(app_id):
-        raise ConfigError("app.id must look like com.yourname (lowercase, dots between parts)")
+        raise ConfigError(
+            "app.id must look like com.yourname (lowercase, dots between parts)"
+        )
     command = _text(app, "command", "app")
     if not COMMAND_RE.match(command):
-        raise ConfigError("app.command must be 2 to 24 lowercase letters or digits, starting with a letter")
+        raise ConfigError(
+            "app.command must be 2 to 24 lowercase letters or digits, starting with a letter"
+        )
 
     publisher = _section(document, "publisher")
     publisher_name = _text(publisher, "name", "publisher")
@@ -120,7 +131,9 @@ def parse(document: Any) -> Brand:
     permissions: dict[str, str] = {}
     for key, value in raw_permissions.items():
         if key not in PERMISSIONS:
-            raise ConfigError(f"unknown permission '{key}'; use one of: {', '.join(PERMISSIONS)}")
+            raise ConfigError(
+                f"unknown permission '{key}'; use one of: {', '.join(PERMISSIONS)}"
+            )
         # YAML reads a bare `off` as False; accept it as meaning off.
         value = "off" if value is False else value
         if value not in PERMISSION_VALUES:
