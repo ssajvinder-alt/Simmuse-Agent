@@ -115,6 +115,16 @@ jobs:
         with:
           python-version: '3.12'
 
+      # The Simmuse kit: simmuse.yaml names the app. Check it before a long build,
+      # then hand its names to the desktop build (apps/desktop/product-identity.cjs).
+      - name: Apply simmuse.yaml
+        shell: bash
+        run: |
+          python -m pip install --quiet "PyYAML==6.0.3"
+          python -m scripts.simmuse validate
+          python -m scripts.simmuse names
+          python -m scripts.simmuse env >> "$GITHUB_ENV"
+
       # Signing is optional. Only when every Apple secret exists does the macOS build
       # get --sign; with none (or a partial set) it builds unsigned and still succeeds.
       - name: Check for macOS signing secrets
@@ -222,6 +232,10 @@ jobs:
     permissions:
       contents: write
       actions: read
+      # Build proofs: anyone can check a download came from this workflow with
+      # `gh attestation verify <file> --repo ${{ github.repository }}`.
+      id-token: write
+      attestations: write
     steps:
       - name: Download installers built in this run
         if: ${{ needs.build.result != 'skipped' }}
@@ -240,6 +254,14 @@ jobs:
           merge-multiple: true
           run-id: ${{ inputs.reuse_run_id }}
           github-token: ${{ github.token }}
+
+      # Never blocks the release: a file without a proof is still a good file.
+      - name: Record build proofs
+        if: ${{ hashFiles('installers/*') != '' }}
+        continue-on-error: true
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: installers/*
 
       - name: Create the draft release
         env:
