@@ -103,6 +103,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      # Leave out the payload's second copy of every Python wheel, so each
+      # installer stays under GitHub's 2 GiB release-file limit. Installs need
+      # the internet later only when they add a plugin or feature.
+      SIMMUSE_LEAN_PAYLOAD: '1'
     steps:
       - name: Check out the code
         uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1

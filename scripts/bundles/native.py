@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Mapping
 from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
@@ -56,7 +57,22 @@ def _arch_guard(store_dir: Path) -> list[str]:
 
 from pm.uv_cache_prune import lock_package_names, prune_uv_cache_to_lock
 
-__all__ = ["lock_package_names", "prune_uv_cache_to_lock", "stage_uv_cache"]
+__all__ = [
+    "lean_payload",
+    "lock_package_names",
+    "prune_uv_cache_to_lock",
+    "stage_uv_cache",
+]
+
+
+def lean_payload(env: Mapping[str, str] | None = None) -> bool:
+    """True when the build asks to ship the payload without its uv cache.
+
+    Set SIMMUSE_LEAN_PAYLOAD=1 for installers that must fit a size limit,
+    such as GitHub's 2 GiB cap on a release file. Unset, nothing changes.
+    """
+    value = (os.environ if env is None else env).get("SIMMUSE_LEAN_PAYLOAD", "")
+    return value.strip().lower() in {"1", "true", "yes"}
 
 
 def stage_uv_cache(source: Path, destination: Path) -> None:
@@ -265,7 +281,14 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
     if payload_cache.exists():
         shutil.rmtree(payload_cache, ignore_errors=True)
     src_cache = cache
-    if src_cache.is_dir():
+    if lean_payload(build_env):
+        # The cache holds a second, unpacked copy of every wheel in the venv,
+        # which roughly doubles the installer. Ship it empty: the runtime
+        # supports a payload without a seed cache, and a later rebuild
+        # (a plugin extra, a feature change) downloads what it needs.
+        payload_cache.mkdir()
+        print("✓ uv-cache (empty: SIMMUSE_LEAN_PAYLOAD; rebuilds download)", flush=True)
+    elif src_cache.is_dir():
         print(f"  uv-cache: copying {src_cache} → payload...", flush=True)
         stage_uv_cache(src_cache, payload_cache)
         pruned = prune_uv_cache_to_lock(payload_cache, repo_dir)
