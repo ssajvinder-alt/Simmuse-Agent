@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Mapping
 from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
@@ -56,7 +57,40 @@ def _arch_guard(store_dir: Path) -> list[str]:
 
 from pm.uv_cache_prune import lock_package_names, prune_uv_cache_to_lock
 
-__all__ = ["lock_package_names", "prune_uv_cache_to_lock", "stage_uv_cache"]
+__all__ = [
+    "LEAN_ON_DEMAND_TOOLS",
+    "lean_payload",
+    "lean_tool_names",
+    "lock_package_names",
+    "prune_uv_cache_to_lock",
+    "stage_uv_cache",
+]
+
+
+# GPU builds of llama.cpp that the local-models screen downloads when a user
+# picks one. CUDA (with its runtime) and ROCm are each hundreds of MB, and
+# together they push the Windows MSIX past GitHub's 2 GiB file limit. The CPU
+# and Vulkan builds still ship, so local models work offline on any machine.
+LEAN_ON_DEMAND_TOOLS = ("llamacpp-cuda", "llamacpp-hip")
+
+
+def lean_tool_names(names: list[str], env: Mapping[str, str] | None = None) -> list[str]:
+    """The pinned tools to bundle: all of them, minus the on-demand GPU
+    engines when SIMMUSE_LEAN_PAYLOAD is set."""
+    if not lean_payload(env):
+        return list(names)
+    return [n for n in names if n not in LEAN_ON_DEMAND_TOOLS]
+
+
+def lean_payload(env: Mapping[str, str] | None = None) -> bool:
+    """True when the build asks for a lean payload: no uv cache, and no
+    on-demand GPU engines (LEAN_ON_DEMAND_TOOLS).
+
+    Set SIMMUSE_LEAN_PAYLOAD=1 for installers that must fit a size limit,
+    such as GitHub's 2 GiB cap on a release file. Unset, nothing changes.
+    """
+    value = (os.environ if env is None else env).get("SIMMUSE_LEAN_PAYLOAD", "")
+    return value.strip().lower() in {"1", "true", "yes"}
 
 
 def stage_uv_cache(source: Path, destination: Path) -> None:
@@ -190,10 +224,10 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
         raise ValueError("selected revision's PM lock differs from the builder; use a checkout at that revision")
     build_env = os.environ if env is None else env
 
-    names = [
+    names = lean_tool_names([
         n for n in _bundle_package_names()
         if get_package(n).missing_reason(current_target()) is None
-    ]
+    ], build_env)
     from pm import prepare_tools, stage_tools
 
     with _phase(f"preparing {len(names)} pinned tools"):
@@ -265,7 +299,14 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
     if payload_cache.exists():
         shutil.rmtree(payload_cache, ignore_errors=True)
     src_cache = cache
-    if src_cache.is_dir():
+    if lean_payload(build_env):
+        # The cache holds a second, unpacked copy of every wheel in the venv,
+        # which roughly doubles the installer. Ship it empty: the runtime
+        # supports a payload without a seed cache, and a later rebuild
+        # (a plugin extra, a feature change) downloads what it needs.
+        payload_cache.mkdir()
+        print("✓ uv-cache (empty: SIMMUSE_LEAN_PAYLOAD; rebuilds download)", flush=True)
+    elif src_cache.is_dir():
         print(f"  uv-cache: copying {src_cache} → payload...", flush=True)
         stage_uv_cache(src_cache, payload_cache)
         pruned = prune_uv_cache_to_lock(payload_cache, repo_dir)
