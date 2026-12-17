@@ -58,15 +58,33 @@ def _arch_guard(store_dir: Path) -> list[str]:
 from pm.uv_cache_prune import lock_package_names, prune_uv_cache_to_lock
 
 __all__ = [
+    "LEAN_ON_DEMAND_TOOLS",
     "lean_payload",
+    "lean_tool_names",
     "lock_package_names",
     "prune_uv_cache_to_lock",
     "stage_uv_cache",
 ]
 
 
+# GPU builds of llama.cpp that the local-models screen downloads when a user
+# picks one. CUDA (with its runtime) and ROCm are each hundreds of MB, and
+# together they push the Windows MSIX past GitHub's 2 GiB file limit. The CPU
+# and Vulkan builds still ship, so local models work offline on any machine.
+LEAN_ON_DEMAND_TOOLS = ("llamacpp-cuda", "llamacpp-hip")
+
+
+def lean_tool_names(names: list[str], env: Mapping[str, str] | None = None) -> list[str]:
+    """The pinned tools to bundle: all of them, minus the on-demand GPU
+    engines when SIMMUSE_LEAN_PAYLOAD is set."""
+    if not lean_payload(env):
+        return list(names)
+    return [n for n in names if n not in LEAN_ON_DEMAND_TOOLS]
+
+
 def lean_payload(env: Mapping[str, str] | None = None) -> bool:
-    """True when the build asks to ship the payload without its uv cache.
+    """True when the build asks for a lean payload: no uv cache, and no
+    on-demand GPU engines (LEAN_ON_DEMAND_TOOLS).
 
     Set SIMMUSE_LEAN_PAYLOAD=1 for installers that must fit a size limit,
     such as GitHub's 2 GiB cap on a release file. Unset, nothing changes.
@@ -206,10 +224,10 @@ def _prepare_native(*, out: Path, ref: str, source: Path, cache: Path,
         raise ValueError("selected revision's PM lock differs from the builder; use a checkout at that revision")
     build_env = os.environ if env is None else env
 
-    names = [
+    names = lean_tool_names([
         n for n in _bundle_package_names()
         if get_package(n).missing_reason(current_target()) is None
-    ]
+    ], build_env)
     from pm import prepare_tools, stage_tools
 
     with _phase(f"preparing {len(names)} pinned tools"):
